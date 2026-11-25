@@ -63,6 +63,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/projects/*-mockup.png`](./assets/projects/) | Bespoke 16:9 3D device, stationery suite (`03–06`), and campaign print (`07–08`) studio mockups |
 | [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images & live demo capture across projects `01`–`10` |
 | [`AGENTS.md`](./AGENTS.md) | Permanent workspace engineering, design, and pre-push privacy/secret-scrubbing rules |
+| [`.agents/skills/prepare-handoff/SKILL.md`](./.agents/skills/prepare-handoff/SKILL.md) | Cross-machine handoff routine (docs update, privacy scan, timestamped ZIP, Drive upload) |
 | [`scripts/check-sensitive.ps1`](./scripts/check-sensitive.ps1) | Windows pre-commit/pre-push scanner for secrets, local paths, and PII |
 | [`scripts/check-sensitive.sh`](./scripts/check-sensitive.sh) | Portable macOS/Linux pre-commit/pre-push sensitivity scanner |
 | [`scripts/release-version.sh`](./scripts/release-version.sh) | Archives a new immutable `Versions/vX.Y/` snapshot and updates `VERSION` |

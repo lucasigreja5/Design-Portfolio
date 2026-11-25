@@ -1,8 +1,8 @@
 # Conversation History & Design Decisions Log
 
 > **Project:** Lucas Igreja — Graphic Design & UI/UX Portfolio  
-> **Timeframe:** 2026-11-17 to 2026-11-24  
-> **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (536 sanitized user & assistant turns)
+> **Timeframe:** 2026-11-17 to 2026-11-25  
+> **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (622 sanitized user & assistant turns)
 
 This document preserves the full chronological context, audits, user feedback, and architectural decisions that shaped the portfolio so work can resume seamlessly on any machine.
 
@@ -182,6 +182,10 @@ This document preserves the full chronological context, audits, user feedback, a
   - Redesigned mobile `.modal-header` into a 2-row grid (title + `×` row 1, `← 01/08 →` row 2), stacked `.career-toggle` vertically without dangling `/`, and ensured `>= 44×44px` mobile touch targets.
   - Disabled `gdf-economia` and `gdf-clube` (`visible: false`, keeping assets intact) leaving `01`–`06` sequentially active (`#stickyCounterTotal` `/ 06`), archived `Versions/v0.9.6/`, and tagged `v0.9.6`.
 - **Handoff Tooling Update (`.agents/skills/prepare-handoff/SKILL.md`):** Updated handoff ZIP naming convention to `<project>-handoff-<ddmmyy>-<HHMM>.zip`.
+
+### Privacy Policy, Pre-Push Scanner & Handoff Sync (`316b1ce`)
+- **Workspace Privacy Rules & Scanners (`AGENTS.md`, `scripts/check-sensitive.ps1`, `scripts/check-sensitive.sh`, `HANDOFF.md`, `.agents/skills/prepare-handoff/SKILL.md`):** Added permanent privacy/secret-scrubbing rules and cross-platform pre-commit/pre-push sensitivity scanners checking for API keys, OAuth tokens, private keys, local home paths, workplace cloud paths, private Drive URLs, and personal phone numbers.
+- **Handoff Refresh:** Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed docs locally on `main`, and archived a fresh timestamped handoff ZIP locally and in Google Drive `Antigravity/Handoffs`.
 
 
 
