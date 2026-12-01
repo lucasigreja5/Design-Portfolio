@@ -1,8 +1,8 @@
 # Conversation History & Design Decisions Log
 
 > **Project:** Lucas Igreja — Graphic Design & UI/UX Portfolio  
-> **Timeframe:** 2026-11-17 to 2026-11-25  
-> **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (622 sanitized user & assistant turns)
+> **Timeframe:** 2026-11-17 to 2026-12-01  
+> **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (sanitized user & assistant turns)
 
 This document preserves the full chronological context, audits, user feedback, and architectural decisions that shaped the portfolio so work can resume seamlessly on any machine.
 
@@ -186,6 +186,14 @@ This document preserves the full chronological context, audits, user feedback, a
 ### Privacy Policy, Pre-Push Scanner & Handoff Sync (`316b1ce`)
 - **Workspace Privacy Rules & Scanners (`AGENTS.md`, `scripts/check-sensitive.ps1`, `scripts/check-sensitive.sh`, `HANDOFF.md`, `.agents/skills/prepare-handoff/SKILL.md`):** Added permanent privacy/secret-scrubbing rules and cross-platform pre-commit/pre-push sensitivity scanners checking for API keys, OAuth tokens, private keys, local home paths, workplace cloud paths, private Drive URLs, and personal phone numbers.
 - **Handoff Refresh:** Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed docs locally on `main`, and archived a fresh timestamped handoff ZIP locally and in Google Drive `Antigravity/Handoffs`.
+
+---
+
+## Session 9 (2026-12-01, Windows) — Multi-Project Handoff Routine Update
+
+- **Updated `.agents/skills/prepare-handoff/SKILL.md`:** Added Section `0. Pre-Check` (skip when clean and already archived), PowerShell `-NoProfile` / `.ps1` script guidance, multi-project support (handling projects with `PROJECT_HANDOFF.md` or without `scripts/check-sensitive.ps1`), and explicit `.env` / `.env.local` / `.DS_Store` / `*.zip` exclusions.
+- **Handoff Refresh:** Updated `docs/CONVERSATION_HISTORY.md` and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed locally on `main`, and built `DesignPortfolio-handoff-011226-<HHMM>.zip`.
+
 
 
 
