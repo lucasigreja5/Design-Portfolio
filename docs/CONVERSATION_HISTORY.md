@@ -1,7 +1,7 @@
 # Conversation History & Design Decisions Log
 
 > **Project:** Lucas Igreja — Graphic Design & UI/UX Portfolio  
-> **Timeframe:** 2026-11-17 to 2026-12-01  
+> **Timeframe:** 2026-11-17 to 2026-12-04  
 > **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (sanitized user & assistant turns)
 
 This document preserves the full chronological context, audits, user feedback, and architectural decisions that shaped the portfolio so work can resume seamlessly on any machine.
@@ -193,6 +193,14 @@ This document preserves the full chronological context, audits, user feedback, a
 
 - **Updated `.agents/skills/prepare-handoff/SKILL.md`:** Added Section `0. Pre-Check` (skip when clean and already archived), PowerShell `-NoProfile` / `.ps1` script guidance, multi-project support (handling projects with `PROJECT_HANDOFF.md` or without `scripts/check-sensitive.ps1`), and explicit `.env` / `.env.local` / `.DS_Store` / `*.zip` exclusions.
 - **Handoff Refresh:** Updated `docs/CONVERSATION_HISTORY.md` and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed locally on `main`, and built `DesignPortfolio-handoff-011226-<HHMM>.zip`.
+
+---
+
+## Session 10 (2026-12-04, Windows) — Live Olivia's Coffee Beans Portfolio Refresh & Handoff
+
+- **Live Demo Gallery & 3D Studio Mockup (`f59a162`):** Replaced the 6 legacy Figma images under `assets/projects/behance/olivias-coffee/` with 10 scrollbar-cropped PNG screenshots (`01-desktop-hero.png`–`10-mobile-checkout.png`, `1012×640` desktop and `375×844` mobile) captured from `https://lucasigreja5.github.io/Olivia-Coffee-Beans/`, and regenerated `assets/projects/olivias-coffee-mockup.png` (`1376×768`) showcasing the live `"ECO-FIRST ESPRESSO"` hero screens.
+- **Updated Project Metadata & Bilingual Copy (`js/data/projects.js`):** Switched `olivias-coffee` `liveDemoUrl` to `https://lucasigreja5.github.io/Olivia-Coffee-Beans/` (`OPEN LIVE DEMO` / `ABRIR DEMO AO VIVO`), expanded `gallery` to 11 slides, updated `tools` (`Figma`, `Mobile & Desktop UI`, `Interactive Web Build`, `Gemini AI`), and rewrote `en`/`pt` `context`, `approach`, and `outcome` copy.
+- **Verification & Handoff Refresh:** Ran `scripts/check-sensitive.ps1` (`[PASS] 0 sensitive data issues found` across 44 files) and verified live at `http://localhost:4173/` (`0` console/page/HTTP errors, `11/11` thumbnails loaded, `0` horizontal overflow). Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, re-verified `[PASS]` with `scripts/check-sensitive.ps1`, committed locally on `main`, and archived `DesignPortfolio-0.9.6-041226-<HHMM>.zip`.
 
 
 
