@@ -332,9 +332,9 @@
         category: 'uiux',
         year: '2026',
         behanceUrl: 'https://www.behance.net/gallery/249639151/UIUX-Design-Olivias-Coffee-Beans',
-        liveDemoUrl: 'https://www.figma.com/proto/V78KcA8hZVRIvB6y1Hh7T4/Ol%C3%ADvia-s-Coffee-Beans-Ecom-v1?node-id=42-91&p=f&viewport=172%2C240%2C0.11&t=itM93N8f9OIZUUG8-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=42%3A91&page-id=42%3A88',
-        liveDemoLabelEn: 'OPEN FIGMA PROTOTYPE',
-        liveDemoLabelPt: 'ABRIR PROTÓTIPO FIGMA',
+        liveDemoUrl: 'https://lucasigreja5.github.io/Olivia-Coffee-Beans/',
+        liveDemoLabelEn: 'OPEN LIVE DEMO',
+        liveDemoLabelPt: 'ABRIR DEMO AO VIVO',
         image: 'assets/projects/olivias-coffee-mockup.png',
         gallery: [
           {
@@ -343,63 +343,83 @@
             labelPt: '01 · Mockup 3D do Produto'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/01-cover.png',
-            labelEn: '02 · Eco-First Espresso Cover',
-            labelPt: '02 · Capa Eco-First Espresso'
+            src: 'assets/projects/behance/olivias-coffee/01-desktop-hero.png',
+            labelEn: '02 · Live Hero & Navigation',
+            labelPt: '02 · Hero & Navegação ao Vivo'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/02-desktop-home.webp',
-            labelEn: '03 · Desktop Landing Page',
-            labelPt: '03 · Landing Page Desktop'
+            src: 'assets/projects/behance/olivias-coffee/02-desktop-roasts.png',
+            labelEn: '03 · Roasts & Flights Catalog',
+            labelPt: '03 · Catálogo de Torras & Kits'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/03-desktop-commitments.webp',
-            labelEn: '04 · Sustainability Commitments',
-            labelPt: '04 · Compromissos Sustentáveis'
+            src: 'assets/projects/behance/olivias-coffee/03-desktop-configurator.png',
+            labelEn: '04 · Bag & Subscription Configurator',
+            labelPt: '04 · Configurador de Pacote & Assinatura'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/04-desktop-checkout.webp',
-            labelEn: '05 · Desktop Checkout Flow',
-            labelPt: '05 · Fluxo de Checkout Desktop'
+            src: 'assets/projects/behance/olivias-coffee/04-desktop-quiz.png',
+            labelEn: '05 · 30-Sec Coffee Match Quiz',
+            labelPt: '05 · Quiz de Café em 30s'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/05-mobile-home.webp',
-            labelEn: '06 · Mobile Storefront UI',
-            labelPt: '06 · Interface Mobile'
+            src: 'assets/projects/behance/olivias-coffee/05-desktop-impact.png',
+            labelEn: '06 · Seed-to-Cup Impact Tracker',
+            labelPt: '06 · Rastreador de Impacto Semente-à-Xícara'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/06-mobile-checkout.webp',
-            labelEn: '07 · Mobile Checkout UI',
-            labelPt: '07 · Checkout Mobile'
+            src: 'assets/projects/behance/olivias-coffee/06-desktop-story.png',
+            labelEn: '07 · Brewing Social Equity Story',
+            labelPt: '07 · História & Equidade Social'
+          },
+          {
+            src: 'assets/projects/behance/olivias-coffee/07-desktop-checkout.png',
+            labelEn: '08 · Desktop Checkout & Cart Flow',
+            labelPt: '08 · Fluxo de Checkout Desktop'
+          },
+          {
+            src: 'assets/projects/behance/olivias-coffee/08-mobile-home.png',
+            labelEn: '09 · Mobile Storefront Hero',
+            labelPt: '09 · Hero da Loja Mobile'
+          },
+          {
+            src: 'assets/projects/behance/olivias-coffee/09-mobile-shop.png',
+            labelEn: '10 · Mobile Roast Catalog',
+            labelPt: '10 · Catálogo Mobile de Torras'
+          },
+          {
+            src: 'assets/projects/behance/olivias-coffee/10-mobile-checkout.png',
+            labelEn: '11 · Mobile Checkout UI',
+            labelPt: '11 · Checkout Mobile'
           }
         ],
         coverStyle: 'olivias-coffee',
-        tools: ['Figma', 'Wireframing', 'Mobile & Desktop UI', 'Gemini AI'],
+        tools: ['Figma', 'Mobile & Desktop UI', 'Interactive Web Build', 'Gemini AI'],
         en: {
           title: "OLIVIA'S COFFEE BEANS",
           subtitle: 'Eco-First Specialty Coffee E-Commerce',
           categoryLabel: 'UI/UX & WEB DESIGN',
           era: '2026 · DIGITAL PRODUCT',
-          role: 'UI/UX Designer',
+          role: 'Product & UI/UX Designer',
           context:
-            'Cross-device digital commerce experience created for a specialty coffee roastery focused on sustainable sourcing ("Eco-First Espresso").',
+            'Originally conceived as a cross-device Figma UI/UX prototype for an eco-first Brazilian specialty roastery, Olivia’s Coffee Beans was later expanded with AI-assisted engineering into a complete, live interactive storefront.',
           approach:
-            'Progressed systematically from low-fidelity structural wireframes into synchronized mobile and desktop prototypes, pairing deep forest-green tones with warm cream typography and a geometric cat-ear coffee emblem.',
+            'Built out from synchronized mobile and desktop wireframes into a forest-green glassmorphic web app combining custom photography, bilingual EN/PT and USD/BRL conversion, a 3-step roast match quiz, and live bag size, grind, and subscription pricing.',
           outcome:
-            'Established responsive component parity across smartphone and desktop storefronts with intuitive bean origin filtering and streamlined checkout.'
+            'Delivered a 7-SKU end-to-end e-commerce experience complete with rolling odometer totals, a Seed-to-Cup impact tracker, promo-code cart drawer, and simulated checkout.'
         },
         pt: {
           title: "OLIVIA'S COFFEE BEANS",
           subtitle: 'E-Commerce Mobile & Desktop de Café Especial',
           categoryLabel: 'UI/UX & WEB DESIGN',
           era: '2026 · PRODUTO DIGITAL',
-          role: 'UI/UX Designer',
+          role: 'Designer de Produto & UI/UX',
           context:
-            'Experiência de comércio digital multiplataforma criada para uma torrefação de cafés especiais com foco em sustentabilidade ("Eco-First Espresso").',
+            'Concebido originalmente como um protótipo de UI/UX multiplataforma no Figma para uma torrefação brasileira sustentável, o Olívia’s Coffee Beans foi expandido com apoio de IA em uma loja web interativa completa.',
           approach:
-            'Evoluiu sistematicamente de wireframes estruturais para protótipos sincronizados de mobile e desktop, unindo verde-floresta profundo, tipografia creme e símbolo geométrico autoral.',
+            'Evoluiu de wireframes mobile e desktop sincronizados para uma aplicação com estética glassmórfica em verde-floresta, trazendo alternância bilíngue EN/PT e USD/BRL, quiz de recomendação em 3 etapas e configurador de moagem, peso e assinatura.',
           outcome:
-            'Garantiu consistência de componentes entre telas desktop e mobile com navegação intuitiva por origem de grãos e fluxo de compra simplificado.'
+            'Entregou uma experiência de e-commerce ponta a ponta com 7 produtos, totais animados, rastreador de impacto Semente-à-Xícara, gaveta de carrinho com cupons e checkout simulado.'
         }
       },
       {
