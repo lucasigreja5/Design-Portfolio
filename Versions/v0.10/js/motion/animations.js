@@ -426,6 +426,7 @@
     getActiveProjectIndex: () => getActiveIdxFn(),
     revealUpTo,
     refreshNavSpy: () => refreshNavSpyFn && refreshNavSpyFn(),
-    setModalOpen
+    setModalOpen,
+    syncCarouselVideos: () => syncCarouselVideosFn()
   };
 })(window);

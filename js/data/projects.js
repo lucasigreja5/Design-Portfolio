@@ -255,10 +255,12 @@
         liveDemoLabelPt: 'ABRIR DEMO AO VIVO',
         image: 'assets/projects/sonar-bsb-mockup.png',
         video: 'assets/projects/videos/sonar-bsb-reel.mp4',
+        videoMobile: 'assets/projects/videos/sonar-bsb-reel-mobile.mp4',
         gallery: [
           {
             type: 'video',
             src: 'assets/projects/videos/sonar-bsb-reel.mp4',
+            mobileSrc: 'assets/projects/videos/sonar-bsb-reel-mobile.mp4',
             poster: 'assets/projects/sonar-bsb-mockup.png',
             labelEn: '01 · Editorial Showcase Reel',
             labelPt: '01 · Reel Editorial do Projeto'
@@ -345,10 +347,12 @@
         liveDemoLabelPt: 'ABRIR DEMO AO VIVO',
         image: 'assets/projects/olivias-coffee-mockup.png',
         video: 'assets/projects/videos/olivias-coffee-reel.mp4',
+        videoMobile: 'assets/projects/videos/olivias-coffee-reel-mobile.mp4',
         gallery: [
           {
             type: 'video',
             src: 'assets/projects/videos/olivias-coffee-reel.mp4',
+            mobileSrc: 'assets/projects/videos/olivias-coffee-reel-mobile.mp4',
             poster: 'assets/projects/olivias-coffee-mockup.png',
             labelEn: '01 · Editorial Showcase Reel',
             labelPt: '01 · Reel Editorial do Projeto'

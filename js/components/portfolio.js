@@ -118,6 +118,55 @@
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
+  function isMobileVideoMode() {
+    return Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+  }
+
+  function resolveVideoSrc(desktopSrc, mobileSrc) {
+    if (mobileSrc && isMobileVideoMode()) return mobileSrc;
+    return desktopSrc || '';
+  }
+
+  function syncResponsiveVideos() {
+    const useMobile = isMobileVideoMode();
+    document.querySelectorAll('.project-video[data-src-desktop]').forEach((video) => {
+      const targetSrc = resolveVideoSrc(video.dataset.srcDesktop, video.dataset.srcMobile);
+      if (!targetSrc || video.getAttribute('src') === targetSrc) return;
+      const wasPlaying = !video.paused;
+      video.src = targetSrc;
+      video.load();
+      if (wasPlaying) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    });
+
+    const heroVideoEl = document.getElementById('modalHeroVideo');
+    const heroStageEl = heroVideoEl?.closest('.modal-hero-stage');
+    if (heroVideoEl && !heroVideoEl.hidden && heroVideoEl.dataset.srcDesktop) {
+      const targetSrc = resolveVideoSrc(heroVideoEl.dataset.srcDesktop, heroVideoEl.dataset.srcMobile);
+      const usePortrait = Boolean(heroVideoEl.dataset.srcMobile && useMobile && !prefersReducedMotion());
+      heroStageEl?.classList.toggle('is-portrait-video', usePortrait);
+      if (targetSrc && heroVideoEl.getAttribute('src') !== targetSrc) {
+        const wasPlaying = !heroVideoEl.paused;
+        heroVideoEl.src = targetSrc;
+        heroVideoEl.load();
+        if (wasPlaying) {
+          const playPromise = heroVideoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        }
+      }
+    } else {
+      heroStageEl?.classList.remove('is-portrait-video');
+    }
+
+    global.PortfolioMotion?.syncCarouselVideos?.();
+  }
+
   function pauseModalVideo() {
     const heroVideoEl = document.getElementById('modalHeroVideo');
     if (heroVideoEl && typeof heroVideoEl.pause === 'function') {
@@ -129,7 +178,8 @@
   function renderCoverVisual(project, currentLang) {
     const loc = project[currentLang];
     if (project.video && !prefersReducedMotion()) {
-      return `<video class="project-photo project-video" src="${project.video}" poster="${project.image || ''}" muted loop playsinline preload="metadata" aria-label="${loc.title}"></video>`;
+      const initialSrc = resolveVideoSrc(project.video, project.videoMobile);
+      return `<video class="project-photo project-video" src="${initialSrc}" data-src-desktop="${project.video}" data-src-mobile="${project.videoMobile || ''}" poster="${project.image || ''}" muted loop playsinline preload="metadata" aria-label="${loc.title}"></video>`;
     }
     if (project.image) {
       return `<img src="${project.image}" alt="${loc.title}" class="project-photo" loading="lazy" />`;
@@ -702,6 +752,7 @@
     if (heroImgEl && thumbBtns.length && Array.isArray(project.gallery)) {
       let activeGalleryIdx = 0;
 
+      const heroStageEl = bodyEl.querySelector('.modal-hero-stage');
       const showGallerySlide = (nextIdx) => {
         const count = project.gallery.length;
         const wrappedIdx = ((nextIdx % count) + count) % count;
@@ -710,8 +761,13 @@
         activeGalleryIdx = wrappedIdx;
         const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
         if (item.type === 'video' && heroVideoEl && !prefersReducedMotion()) {
+          const videoSrc = resolveVideoSrc(item.src, item.mobileSrc);
+          const usePortraitStage = Boolean(item.mobileSrc && isMobileVideoMode());
+          heroStageEl?.classList.toggle('is-portrait-video', usePortraitStage);
           heroImgEl.hidden = true;
-          heroVideoEl.src = item.src;
+          heroVideoEl.dataset.srcDesktop = item.src || '';
+          heroVideoEl.dataset.srcMobile = item.mobileSrc || '';
+          heroVideoEl.src = videoSrc;
           heroVideoEl.poster = item.poster || project.image || '';
           heroVideoEl.setAttribute('aria-label', `${loc.title} — ${label}`);
           heroVideoEl.hidden = false;
@@ -725,6 +781,7 @@
             playPromise.catch(() => {});
           }
         } else {
+          heroStageEl?.classList.remove('is-portrait-video');
           if (heroVideoEl) {
             heroVideoEl.pause();
             heroVideoEl.hidden = true;
@@ -890,6 +947,11 @@
           openProjectModal(currentModalProjectId, lastFocusedEl);
         }
       });
+    }
+
+    const mobileVideoQuery = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+    if (mobileVideoQuery && typeof mobileVideoQuery.addEventListener === 'function') {
+      mobileVideoQuery.addEventListener('change', syncResponsiveVideos);
     }
 
     // Modal backdrop + Esc + Tab focus trap + ArrowLeft/ArrowRight navigation
