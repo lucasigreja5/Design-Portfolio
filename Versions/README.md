@@ -26,7 +26,7 @@ Excluded from snapshots: `.git/`, `Versions/` (prevents recursion), `docs/`, `sc
 
 | Version | Date | Archive | Git Tag | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| **v0.11** | 2026-12-07 | [`./v0.11/`](./v0.11/VERSION_INFO.md) | `v0.11` | Dual desktop (`1280×720`) & mobile (`720×900` `4:5`) `21.00s` · `60 fps` 6-project Hero Banner showreels with automatic `(max-width: 767px)` switching and off-screen `IntersectionObserver` control |
+| **v0.11** | 2026-12-07 | [`./v0.11/`](./v0.11/VERSION_INFO.md) | `v0.11` | Dual desktop (`1280×720`) & mobile (`720×900` `4:5`) `12.00s` · `60 fps` 3D isometric multi-screen Hero Banner showreels (all 6 live projects animated) with `object-fit: cover`, `(max-width: 767px)` switching, and `IntersectionObserver` control |
 | **v0.10** | 2026-12-07 | [`./v0.10/`](./v0.10/VERSION_INFO.md) | `v0.10` | Editorial MP4 showcase reels for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal playback, reduced-motion fallback, and HTTP 206 Range server support |
 | **v0.9.6** | 2026-11-25 | [`./v0.9.6/`](./v0.9.6/VERSION_INFO.md) | `v0.9.6` | Usability, stability, accessibility, PT parity, scroll-lock, and mobile modal/touch polish ahead of v0.10 |
 | **v0.9.5** | 2026-11-25 | [`./v0.9.5/`](./v0.9.5/VERSION_INFO.md) | `v0.9.5` | Contact `EMAIL / BEHANCE / LINKEDIN` dimmed typographic row with lime hover/click highlight and centered copyright footer |

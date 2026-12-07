@@ -54,9 +54,9 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
 | [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card & hero video playback (`syncCarouselVideos`, `syncHeroVideo`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |
-| [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `12.00s`, `4.49 MB`) 3D isometric stacked multi-screen Hero Banner showreel across all 6 live projects |
-| [`assets/hero-showreel-mobile.mp4`](./assets/hero-showreel-mobile.mp4) | Mobile `720×900` (`4:5`, `60fps`, `12.00s`, `3.32 MB`) 3D isometric stacked multi-screen Hero Banner showreel |
-| [`assets/hero-banner.png`](./assets/hero-banner.png) | `2560×1440` Frame-0 isometric multi-screen Hero poster (`prefers-reduced-motion` static fallback & `<video poster>`) |
+| [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `12.00s`, `4.00 MB`) 3D isometric stacked multi-screen Hero Banner showreel across all 6 live projects |
+| [`assets/hero-showreel-mobile.mp4`](./assets/hero-showreel-mobile.mp4) | Mobile `720×900` (`4:5`, `60fps`, `12.00s`, `2.95 MB`) 3D isometric stacked multi-screen Hero Banner showreel |
+| [`assets/hero-banner.png`](./assets/hero-banner.png) | `2560×1440` (`2.25 MB`) Frame-0 isometric multi-screen Hero poster (`prefers-reduced-motion` static fallback & `<video poster>`) |
 | [`assets/discipline-uiux.png`](./assets/discipline-uiux.png) | `2752×1536` atmospheric wireframe glass background (`01 UI/UX DESIGN`) |
 | [`assets/discipline-branding.png`](./assets/discipline-branding.png) | `2752×1536` sculptural obsidian monoliths background (`02 BRAND IDENTITY`) |
 | [`assets/discipline-direction.png`](./assets/discipline-direction.png) | `2752×1536` chiaroscuro light-beam background (`03 ART DIRECTION`) |
