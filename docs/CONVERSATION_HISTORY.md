@@ -202,6 +202,19 @@ This document preserves the full chronological context, audits, user feedback, a
 - **Updated Project Metadata & Bilingual Copy (`js/data/projects.js`):** Switched `olivias-coffee` `liveDemoUrl` to `https://lucasigreja5.github.io/Olivia-Coffee-Beans/` (`OPEN LIVE DEMO` / `ABRIR DEMO AO VIVO`), expanded `gallery` to 11 slides, updated `tools` (`Figma`, `Mobile & Desktop UI`, `Interactive Web Build`, `Gemini AI`), and rewrote `en`/`pt` `context`, `approach`, and `outcome` copy.
 - **Verification & Handoff Refresh:** Ran `scripts/check-sensitive.ps1` (`[PASS] 0 sensitive data issues found` across 44 files) and verified live at `http://localhost:4173/` (`0` console/page/HTTP errors, `11/11` thumbnails loaded, `0` horizontal overflow). Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, re-verified `[PASS]` with `scripts/check-sensitive.ps1`, committed locally on `main`, and archived `DesignPortfolio-0.9.6-041226-<HHMM>.zip`.
 
+---
+
+## Session 11 (2026-12-07, Windows) — `v0.10` Showcase Reels & `v0.11` 3D Isometric Hero Showreel
+
+### `v0.10` — Dual Responsive `60 fps` Screen-Studio Showcase Reels (`1300d1a`..`3511d49`)
+- **Live Browser Walkthrough Reels (`assets/projects/videos/`):** Built and refined silent `60 fps` Screen-Studio walkthrough MP4s (H.264 High L4.0 `yuv420p`, `+faststart`, zero-overshoot spring zooms, frosted touch-tap ripples, virtual scroll, `#000000`-blended studio backdrops, and `Clash Display` + `#D4FF00` feature HUDs) for **`01 Sonar BSB`** (`sonar-bsb-reel.mp4` `1.72 MB` desktop `1280×720`, `sonar-bsb-reel-mobile.mp4` `1.51 MB` mobile `720×900` `4:5`, `13.00s`) and **`02 Olivia's Coffee Beans`** (`olivias-coffee-reel.mp4` `3.44 MB` desktop `1280×720`, `olivias-coffee-reel-mobile.mp4` `1.54 MB` mobile `720×900` `4:5`, `14.00s` with a `3.63s` `"Our Roasts & Flights"` browse scroll).
+- **Responsive Playback & Server Support (`js/data/projects.js`, `js/components/portfolio.js`, `js/motion/animations.js`, `css/components.css`, `css/modal.css`, `scripts/serve.ps1`):** Added automatic `(max-width: 767px)` desktop↔mobile video switching, `IntersectionObserver` + modal + tab-visibility pause sync, Slide `01` modal video autoplay, `prefers-reduced-motion` static fallbacks, and HTTP `206 Partial Content` byte-range streaming in `scripts/serve.ps1`. Archived `Versions/v0.10/` and tagged `v0.10`.
+
+### `v0.11` — Responsive Hero Banner Showreel & 3D Isometric Multi-Screen Upgrade (`96f170b` + Isometric Asset Update)
+- **Hero Video Integration (`index.html`, `css/components.css`, `js/components/portfolio.js`, `js/motion/animations.js`, `VERSION`):** Added `#heroBannerVideo` with `(max-width: 767px)` desktop↔mobile source switching, `.hero-media-frame.is-video-active` (`aspect-ratio: 4 / 5` on mobile, `#000000` `object-fit: contain`), `initHeroVideoObserver()` (`IntersectionObserver` `threshold: 0.15`), and `prefers-reduced-motion` static poster fallback (`?v=0.11`). Archived `Versions/v0.11/` and tagged `v0.11`.
+- **3D Isometric Stacked Multi-Screen Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`, `assets/hero-banner.png`):** Replaced the sequential 21s hero clip with `12.00s` · `60 fps` (`720` frames) true 3D isometric stacked multi-screen animations populated with live interactive views across all 6 portfolio projects (`Sonar BSB`, `Olivia's Coffee Beans`, `GDF CIC 2022`, `GDF UnDF`, `Volvo XC60`, `Volvo Brasília Design`), encoded as desktop `1280×720` (`4.49 MB`), mobile `720×900` `4:5` (`3.32 MB`), and Frame-0 `2560×1440` `hero-banner.png` (`2.25 MB`).
+- **Handoff Sync:** Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, and committed locally on `main`.
+
 
 
 

@@ -43,7 +43,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
-| [`VERSION`](./VERSION) | Active project version (`0.10`) |
+| [`VERSION`](./VERSION) | Active project version (`0.11`) |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes and version history (`0.1`, `0.2`, ...) |
 | [`Versions/`](./Versions/README.md) | Immutable runnable release snapshots (`Versions/v0.1/`, ...) & rollback guide |
 | [`css/tokens.css`](./css/tokens.css) | CSS Custom Properties matching `design.md` v2.0 1:1 |
@@ -54,9 +54,9 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
 | [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card & hero video playback (`syncCarouselVideos`, `syncHeroVideo`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |
-| [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `21.00s`, `4.30 MB`) 6-project Screen-Studio Hero Banner showreel |
-| [`assets/hero-showreel-mobile.mp4`](./assets/hero-showreel-mobile.mp4) | Mobile `720×900` (`4:5`, `60fps`, `21.00s`, `2.93 MB`) stacked-HUD Hero Banner showreel |
-| [`assets/hero-banner.png`](./assets/hero-banner.png) | Bespoke `2752×1536` Hero dark UI & brand collage (`prefers-reduced-motion` static fallback & `<video poster>`) |
+| [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `12.00s`, `4.49 MB`) 3D isometric stacked multi-screen Hero Banner showreel across all 6 live projects |
+| [`assets/hero-showreel-mobile.mp4`](./assets/hero-showreel-mobile.mp4) | Mobile `720×900` (`4:5`, `60fps`, `12.00s`, `3.32 MB`) 3D isometric stacked multi-screen Hero Banner showreel |
+| [`assets/hero-banner.png`](./assets/hero-banner.png) | `2560×1440` Frame-0 isometric multi-screen Hero poster (`prefers-reduced-motion` static fallback & `<video poster>`) |
 | [`assets/discipline-uiux.png`](./assets/discipline-uiux.png) | `2752×1536` atmospheric wireframe glass background (`01 UI/UX DESIGN`) |
 | [`assets/discipline-branding.png`](./assets/discipline-branding.png) | `2752×1536` sculptural obsidian monoliths background (`02 BRAND IDENTITY`) |
 | [`assets/discipline-direction.png`](./assets/discipline-direction.png) | `2752×1536` chiaroscuro light-beam background (`03 ART DIRECTION`) |
@@ -100,7 +100,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 ## Suggested Phase 3 Next Steps
 
-1. **Completed — Real Behance Imagery, Studio Mockups & Editorial Video Reels (`v0.9`–`v0.10`):** All 10 Behance galleries are downloaded in `assets/projects/behance/` and wired with bespoke 16:9 device (`01`–`02`), stationery suite (`03`–`07`), and campaign print (`08`–`09`) mockups (`gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial` toggled `visible: false` with full assets preserved). In `v0.10`, `sonar-bsb` (`1.19 MB`, `9.29s`, `1280x720`, `24fps`, H.264) and `olivias-coffee` (`0.96 MB`, `9.29s`, `1280x720`, `24fps`, H.264) gained local studio motion-graphics 3D mockup openers interleaved with `0.4s` `#000000` `Clash Display` flash-title beats and real UI showcase plates, smart `IntersectionObserver` carousel + modal Slide `01` autoplay, `prefers-reduced-motion` static poster fallback, `?v=0.10` cache bust, and HTTP `206` Range support in `scripts/serve.ps1`.
+1. **Completed — Real Behance Imagery, Studio Mockups & 60 fps Editorial / Isometric Video Reels (`v0.9`–`v0.11`):** All 10 Behance galleries are downloaded in `assets/projects/behance/` and wired with bespoke 16:9 device (`01`–`02`), stationery suite (`03`–`07`), and campaign print (`08`–`09`) mockups (`gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial` toggled `visible: false` with full assets preserved). In `v0.10`, `sonar-bsb` (`13.00s`) and `olivias-coffee` (`14.00s`) gained dual desktop (`1280×720`) and mobile (`720×900` `4:5`) `60 fps` Screen-Studio walkthrough reels with side-rail/top HUDs, automatic `(max-width: 767px)` source switching, `IntersectionObserver` playback control, `prefers-reduced-motion` fallbacks, and HTTP `206` Range support in `scripts/serve.ps1`. In `v0.11`, `#heroBannerVideo` launched with dual responsive `12.00s` · `60 fps` 3D isometric stacked multi-screen Hero Banner showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`) and Frame-0 `2560×1440` poster (`assets/hero-banner.png`) showcasing all 6 live projects.
 2. **Next Candidate (Portrait Asset):** Responsive `4:5` `#about` portrait layout (`index.html`, `css/components.css`) is staged with a dark architectural placeholder frame (pure high-contrast B&W candid workspace direction, sharp `0px` frame, no caption). Drop `assets/about-portrait.jpg` into place and swap out the placeholder when ready.
 3. **Optional `10 CAU/BR` Editorial Magazine Mockup:** If restoring `caubr-editorial` (`visible: true`), optionally swap `01-eleicoes-caubr.jpg` with a custom open-magazine spread mockup.
 4. **Custom Domain, Favicon & Social OG Image:** Add an SVG/PNG favicon and `og:image` meta tag inside [`index.html`](./index.html).
