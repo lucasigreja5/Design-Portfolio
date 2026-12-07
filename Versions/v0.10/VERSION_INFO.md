@@ -4,7 +4,7 @@
 - **Archived Date:** 2026-12-07
 - **Git Tag:** `v0.10`
 - **Base Commit:** `76580cf`
-- **Summary:** Continuous 60 fps Screen-Studio-style live walkthrough showcase reels (`1280×720`, `13.00s` H.264) with persistent left-side `Clash Display` feature HUD and seamless `#000000` `object-fit: contain` framing for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal video playback, reduced-motion fallback, and HTTP 206 Range server support
+- **Summary:** Continuous 60 fps Screen-Studio-style live walkthrough showcase reels (`1280×720`, `13.00s` Sonar BSB / `14.00s` Olivia's Coffee Beans H.264 with `"Our Roasts & Flights"` browse scroll) featuring persistent left-side `Clash Display` feature HUDs and seamless `#000000` `object-fit: contain` framing, smart carousel/modal video playback, reduced-motion fallback, and HTTP 206 Range server support
 
 ## Local Preview
 
