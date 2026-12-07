@@ -61,7 +61,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/hero-ambient.png`](./assets/hero-ambient.png) | Original Figma ambient curve artwork (`146,551` bytes, kept for reference) |
 | [`assets/projects/README.md`](./assets/projects/README.md) | Instructions for swapping bespoke covers with high-res Behance/Figma PNG/WebP exports |
 | [`assets/projects/*-mockup.png`](./assets/projects/) | Bespoke 16:9 3D device, stationery suite (`03–06`), and campaign print (`07–08`) studio mockups |
-| [`assets/projects/videos/`](./assets/projects/videos/) | Silent `1280×720` `60fps` (`13.0s`) H.264 Screen-Studio walkthrough showcase reels for `sonar-bsb` (`1.99 MB`) and `olivias-coffee` (`4.19 MB`) |
+| [`assets/projects/videos/`](./assets/projects/videos/) | Silent `1280×720` `60fps` (`14.95s`) H.264 Screen-Studio walkthrough reels with `Clash Display` feature flash titles for `sonar-bsb` (`2.02 MB`) and `olivias-coffee` (`3.98 MB`) |
 | [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images & live demo capture across projects `01`–`10` |
 | [`AGENTS.md`](./AGENTS.md) | Permanent workspace engineering, design, and pre-push privacy/secret-scrubbing rules |
 | [`.agents/skills/prepare-handoff/SKILL.md`](./.agents/skills/prepare-handoff/SKILL.md) | Cross-machine handoff routine (docs update, privacy scan, timestamped ZIP, Drive upload) |
