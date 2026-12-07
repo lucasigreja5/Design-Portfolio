@@ -127,7 +127,41 @@
     return desktopSrc || '';
   }
 
+  function syncHeroBannerVideo() {
+    const heroFrame = document.getElementById('heroMediaFrame');
+    const heroVideo = document.getElementById('heroBannerVideo');
+    const heroImg = document.getElementById('heroBannerImg');
+    if (!heroFrame || !heroVideo || !heroImg) return;
+
+    if (prefersReducedMotion()) {
+      if (!heroVideo.paused) heroVideo.pause();
+      heroVideo.hidden = true;
+      heroImg.hidden = false;
+      heroFrame.classList.remove('is-video-active');
+      global.PortfolioMotion?.syncHeroVideo?.();
+      return;
+    }
+
+    const targetSrc = resolveVideoSrc(heroVideo.dataset.srcDesktop, heroVideo.dataset.srcMobile);
+    if (targetSrc && heroVideo.getAttribute('src') !== targetSrc) {
+      const wasPlaying = !heroVideo.paused;
+      heroVideo.src = targetSrc;
+      heroVideo.load();
+      if (wasPlaying) {
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+    heroImg.hidden = true;
+    heroVideo.hidden = false;
+    heroFrame.classList.add('is-video-active');
+    global.PortfolioMotion?.syncHeroVideo?.();
+  }
+
   function syncResponsiveVideos() {
+    syncHeroBannerVideo();
     const useMobile = isMobileVideoMode();
     document.querySelectorAll('.project-video[data-src-desktop]').forEach((video) => {
       const targetSrc = resolveVideoSrc(video.dataset.srcDesktop, video.dataset.srcMobile);
@@ -889,6 +923,7 @@
 
   function init() {
     applyStaticCopy();
+    syncHeroBannerVideo();
     renderProjects();
     renderCareer();
     renderDisciplines();
@@ -941,6 +976,7 @@
     const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
       reducedMotionQuery.addEventListener('change', () => {
+        syncHeroBannerVideo();
         renderProjects();
         if (currentModalProjectId) {
           pauseModalVideo();

@@ -7,7 +7,7 @@ This folder preserves immutable, runnable snapshots of every released version of
 ## How Versioning Works
 
 - **Repository Root (`/`):** Always holds the active, deployable website so `http://localhost:4173/` and GitHub Pages (`/`) always serve the latest release.
-- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.10`).
+- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.11`).
 - **Release History ([`../CHANGELOG.md`](../CHANGELOG.md)):** Records what changed in each version.
 - **Version Archives (`Versions/vX.Y/`):** Frozen snapshots of the deployable site at each release milestone.
 - **GitHub Sync (Annotated Tags):** Every release has a matching Git tag (`v0.1`, `v0.2`, ...) visible in GitHub's **Tags / Releases** view.
@@ -26,6 +26,7 @@ Excluded from snapshots: `.git/`, `Versions/` (prevents recursion), `docs/`, `sc
 
 | Version | Date | Archive | Git Tag | Summary |
 | :--- | :--- | :--- | :--- | :--- |
+| **v0.11** | 2026-12-07 | [`./v0.11/`](./v0.11/VERSION_INFO.md) | `v0.11` | Dual desktop (`1280×720`) & mobile (`720×900` `4:5`) `21.00s` · `60 fps` 6-project Hero Banner showreels with automatic `(max-width: 767px)` switching and off-screen `IntersectionObserver` control |
 | **v0.10** | 2026-12-07 | [`./v0.10/`](./v0.10/VERSION_INFO.md) | `v0.10` | Editorial MP4 showcase reels for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal playback, reduced-motion fallback, and HTTP 206 Range server support |
 | **v0.9.6** | 2026-11-25 | [`./v0.9.6/`](./v0.9.6/VERSION_INFO.md) | `v0.9.6` | Usability, stability, accessibility, PT parity, scroll-lock, and mobile modal/touch polish ahead of v0.10 |
 | **v0.9.5** | 2026-11-25 | [`./v0.9.5/`](./v0.9.5/VERSION_INFO.md) | `v0.9.5` | Contact `EMAIL / BEHANCE / LINKEDIN` dimmed typographic row with lime hover/click highlight and centered copyright footer |

@@ -6,6 +6,22 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.11] - 2026-12-07
+
+**Git Tag:** `v0.11` · **Archive:** [`./Versions/v0.11/`](./Versions/v0.11/VERSION_INFO.md)
+
+### Added
+- **Dual 60 fps Hero Banner Overview Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`):**
+  - Produced silent `21.00s` · `60 fps` (`1,260` frames, H.264 High L4.0 `yuv420p`, `+faststart`, `3.50s` per project) six-project overview reels covering all live visible projects in [`js/data/projects.js`](./js/data/projects.js):
+    - **Desktop (`> 767px`, `1280×720`, `16:9` side-rail):** `assets/hero-showreel.mp4` (`4.30 MB` / `4,507,403` bytes) pairing a persistent `Clash Display` + `#D4FF00` `01–06 / 06` left editorial HUD with a right showcase stage featuring `01 SONAR BSB` (iPhone onboarding → feed scroll → event details → QR ticket), `02 OLIVIA'S COFFEE` (desktop `BUY NOW` → scroll through **Our Roasts & Flights** → Bag Configurator), `03 GDF — CIC 2022` (3D mockup glint → Behance brand system board), `04 GDF — UNDF` (stationery mockup glint → Behance institutional identity board), `05 VOLVO — NOVO XC60` (monumental wrap mockup glint → OOH vertical poster), and `06 VOLVO — BRASÍLIA` (print mockup glint → 2-up architectural Flyer V40 / XC40 spread), separated by `14`-frame micro-blur crossfades, cross-blended studio glows melted to `#000000`, and a `0.4s` blur-fade loop bookend.
+    - **Mobile (`<= 767px`, `720×900`, `4:5` stacked portrait):** `assets/hero-showreel-mobile.mp4` (`2.93 MB` / `3,076,539` bytes) pairing a stacked `01–06 / 06` `#D4FF00` top HUD with a centered vertical stage showcasing the native `390×844` mobile UIs for both **Sonar BSB** and **Olivia's Coffee Beans** plus full portrait Behance spreads for projects `03`–`06`.
+- **Responsive Hero Video Integration & Playback Control (`index.html`, `css/components.css`, `js/components/portfolio.js`, `js/motion/animations.js`):**
+  - Replaced the static default hero showcase with `#heroBannerVideo` (`data-src-desktop` / `data-src-mobile`, pure `#000000` `object-fit: contain` framing without dimming scrim overlay via `.hero-media-frame.is-video-active`, switching cleanly to `aspect-ratio: 4 / 5` on `<= 767px`).
+  - Wired `PortfolioUI.syncHeroBannerVideo()` and `(max-width: 767px)` responsive source switching alongside `PortfolioMotion.initHeroVideoObserver()` (`IntersectionObserver` `threshold: 0.15`, `visibilitychange`, and `setModalOpen(open)` pausing), while preserving `assets/hero-banner.png` as the `prefers-reduced-motion: reduce` fallback.
+  - Bumped all stylesheet and script cache-bust query strings in `index.html` from `?v=0.10` to `?v=0.11`.
+
+---
+
 ## [0.10] - 2026-12-07
 
 **Git Tag:** `v0.10` · **Archive:** [`./Versions/v0.10/`](./Versions/v0.10/VERSION_INFO.md)

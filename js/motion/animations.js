@@ -11,8 +11,10 @@
   let refreshNavSpyFn = null;
   let getActiveIdxFn = () => Math.max(0, lastActiveIdx);
   let isProjectsInView = typeof IntersectionObserver !== 'function';
+  let isHeroInView = typeof IntersectionObserver !== 'function';
   let isModalOpen = false;
   let syncCarouselVideosFn = () => {};
+  let syncHeroVideoFn = () => {};
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,6 +23,7 @@
   function setModalOpen(open) {
     isModalOpen = Boolean(open);
     syncCarouselVideosFn();
+    syncHeroVideoFn();
   }
 
   function refreshSticky(totalCount, initialIdx) {
@@ -413,9 +416,57 @@
     updateActiveNav();
   }
 
+  function initHeroVideoObserver() {
+    const heroFrame = document.getElementById('heroMediaFrame');
+    const heroVideo = document.getElementById('heroBannerVideo');
+    if (!heroFrame || !heroVideo) return;
+
+    function syncHeroVideo() {
+      const canPlay =
+        isHeroInView &&
+        !isModalOpen &&
+        !document.hidden &&
+        !prefersReducedMotion() &&
+        !heroVideo.hidden &&
+        Boolean(heroVideo.getAttribute('src'));
+
+      if (canPlay) {
+        if (heroVideo.paused) {
+          const playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        }
+      } else if (!heroVideo.paused) {
+        heroVideo.pause();
+      }
+    }
+
+    syncHeroVideoFn = syncHeroVideo;
+
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          isHeroInView = entry.isIntersecting;
+          syncHeroVideo();
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(heroFrame);
+    } else {
+      isHeroInView = true;
+    }
+
+    document.addEventListener('visibilitychange', syncHeroVideo);
+    syncHeroVideo();
+  }
+
   function init() {
     initHeroTilt();
     initGSAPMotion();
+    initHeroVideoObserver();
     refreshSticky();
     initNavScrollSpy();
   }
@@ -427,6 +478,7 @@
     revealUpTo,
     refreshNavSpy: () => refreshNavSpyFn && refreshNavSpyFn(),
     setModalOpen,
-    syncCarouselVideos: () => syncCarouselVideosFn()
+    syncCarouselVideos: () => syncCarouselVideosFn(),
+    syncHeroVideo: () => syncHeroVideoFn()
   };
 })(window);
