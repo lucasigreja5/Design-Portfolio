@@ -4,7 +4,7 @@
 - **Archived Date:** 2026-12-07
 - **Git Tag:** `v0.10`
 - **Base Commit:** `76580cf`
-- **Summary:** Editorial MP4 showcase reels for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal video playback, reduced-motion fallback, and HTTP 206 Range server support
+- **Summary:** Screen-Studio-style live walkthrough showcase reels (`1280×720`, `30fps` H.264) for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal video playback, reduced-motion fallback, and HTTP 206 Range server support
 
 ## Local Preview
 
