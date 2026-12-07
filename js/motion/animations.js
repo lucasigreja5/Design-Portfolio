@@ -10,9 +10,17 @@
   let numAnim = null;
   let refreshNavSpyFn = null;
   let getActiveIdxFn = () => Math.max(0, lastActiveIdx);
+  let isProjectsInView = typeof IntersectionObserver !== 'function';
+  let isModalOpen = false;
+  let syncCarouselVideosFn = () => {};
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function setModalOpen(open) {
+    isModalOpen = Boolean(open);
+    syncCarouselVideosFn();
   }
 
   function refreshSticky(totalCount, initialIdx) {
@@ -77,6 +85,7 @@
         const ratio = Math.min(1, Math.max(0.05, idxNum / currentProjectCount));
         progressEl.style.transform = `scaleX(${ratio})`;
       }
+      syncCarouselVideos();
     }
 
     function updateActiveCard(animate) {
@@ -138,6 +147,26 @@
     const currentIdx = () => (pendingTargetIdx !== null ? pendingTargetIdx : Math.max(0, lastActiveIdx));
     getActiveIdxFn = currentIdx;
 
+    function syncCarouselVideos() {
+      const canPlay = isProjectsInView && !isModalOpen && !document.hidden && !prefersReducedMotion();
+      const activeIdx = currentIdx();
+      cards.forEach((card, i) => {
+        const video = card.querySelector('.project-video');
+        if (!video) return;
+        if (canPlay && i === activeIdx) {
+          if (video.paused) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }
+    syncCarouselVideosFn = syncCarouselVideos;
+
     const onPrevClick = () => scrollToIndex(currentIdx() - 1);
     const onNextClick = () => scrollToIndex(currentIdx() + 1);
     const onTrackKeydown = (e) => {
@@ -149,12 +178,31 @@
         scrollToIndex(currentIdx() - 1);
       }
     };
+    const onVisibilityChange = () => syncCarouselVideos();
+
+    const projectsSection = document.getElementById('projects');
+    let projectsObserver = null;
+    if (typeof IntersectionObserver === 'function' && projectsSection) {
+      projectsObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          isProjectsInView = entry.isIntersecting;
+          syncCarouselVideos();
+        },
+        { threshold: 0.15 }
+      );
+      projectsObserver.observe(projectsSection);
+    } else {
+      isProjectsInView = true;
+    }
 
     track.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
     prevBtn?.addEventListener('click', onPrevClick);
     nextBtn?.addEventListener('click', onNextClick);
     track.addEventListener('keydown', onTrackKeydown);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     cleanupSticky = () => {
       track.removeEventListener('scroll', scheduleUpdate);
@@ -162,6 +210,16 @@
       prevBtn?.removeEventListener('click', onPrevClick);
       nextBtn?.removeEventListener('click', onNextClick);
       track.removeEventListener('keydown', onTrackKeydown);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (projectsObserver) {
+        projectsObserver.disconnect();
+        projectsObserver = null;
+      }
+      cards.forEach((card) => {
+        const video = card.querySelector('.project-video');
+        if (video && !video.paused) video.pause();
+      });
+      syncCarouselVideosFn = () => {};
       clearTimeout(settleTimer);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
@@ -367,6 +425,7 @@
     refreshSticky,
     getActiveProjectIndex: () => getActiveIdxFn(),
     revealUpTo,
-    refreshNavSpy: () => refreshNavSpyFn && refreshNavSpyFn()
+    refreshNavSpy: () => refreshNavSpyFn && refreshNavSpyFn(),
+    setModalOpen
   };
 })(window);

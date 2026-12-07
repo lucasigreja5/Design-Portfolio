@@ -254,46 +254,54 @@
         liveDemoLabelEn: 'OPEN LIVE DEMO',
         liveDemoLabelPt: 'ABRIR DEMO AO VIVO',
         image: 'assets/projects/sonar-bsb-mockup.png',
+        video: 'assets/projects/videos/sonar-bsb-reel.mp4',
         gallery: [
           {
+            type: 'video',
+            src: 'assets/projects/videos/sonar-bsb-reel.mp4',
+            poster: 'assets/projects/sonar-bsb-mockup.png',
+            labelEn: '01 · Editorial Showcase Reel',
+            labelPt: '01 · Reel Editorial do Projeto'
+          },
+          {
             src: 'assets/projects/sonar-bsb-mockup.png',
-            labelEn: '01 · 3D Product Mockup',
-            labelPt: '01 · Mockup 3D do Produto'
+            labelEn: '02 · 3D Product Mockup',
+            labelPt: '02 · Mockup 3D do Produto'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/01-cover.png',
-            labelEn: '02 · Overview Cover',
-            labelPt: '02 · Capa Geral'
+            labelEn: '03 · Overview Cover',
+            labelPt: '03 · Capa Geral'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/02-login.png',
-            labelEn: '03 · Login & Frequency Splash',
-            labelPt: '03 · Login & Splash Frequency'
+            labelEn: '04 · Login & Frequency Splash',
+            labelPt: '04 · Login & Splash Frequency'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/03-home.png',
-            labelEn: '04 · Discovery Feed (Behance)',
-            labelPt: '04 · Feed de Eventos (Behance)'
+            labelEn: '05 · Discovery Feed (Behance)',
+            labelPt: '05 · Feed de Eventos (Behance)'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/04-search.png',
-            labelEn: '05 · Event Search & Filters',
-            labelPt: '05 · Busca & Filtros'
+            labelEn: '06 · Event Search & Filters',
+            labelPt: '06 · Busca & Filtros'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/05-event-details.png',
-            labelEn: '06 · Event Details Screen',
-            labelPt: '06 · Detalhes do Evento'
+            labelEn: '07 · Event Details Screen',
+            labelPt: '07 · Detalhes do Evento'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/06-live-demo-modal.png',
-            labelEn: '07 · Live Interactive Build',
-            labelPt: '07 · Build Interativa ao Vivo'
+            labelEn: '08 · Live Interactive Build',
+            labelPt: '08 · Build Interativa ao Vivo'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/07-tickets.png',
-            labelEn: '08 · My Tickets & E-Tickets',
-            labelPt: '08 · Meus Ingressos & E-Tickets'
+            labelEn: '09 · My Tickets & E-Tickets',
+            labelPt: '09 · Meus Ingressos & E-Tickets'
           }
         ],
         coverStyle: 'sonar-bsb',
@@ -336,61 +344,69 @@
         liveDemoLabelEn: 'OPEN LIVE DEMO',
         liveDemoLabelPt: 'ABRIR DEMO AO VIVO',
         image: 'assets/projects/olivias-coffee-mockup.png',
+        video: 'assets/projects/videos/olivias-coffee-reel.mp4',
         gallery: [
           {
+            type: 'video',
+            src: 'assets/projects/videos/olivias-coffee-reel.mp4',
+            poster: 'assets/projects/olivias-coffee-mockup.png',
+            labelEn: '01 · Editorial Showcase Reel',
+            labelPt: '01 · Reel Editorial do Projeto'
+          },
+          {
             src: 'assets/projects/olivias-coffee-mockup.png',
-            labelEn: '01 · 3D Product Mockup',
-            labelPt: '01 · Mockup 3D do Produto'
+            labelEn: '02 · 3D Product Mockup',
+            labelPt: '02 · Mockup 3D do Produto'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/01-desktop-hero.png',
-            labelEn: '02 · Live Hero & Navigation',
-            labelPt: '02 · Hero & Navegação ao Vivo'
+            labelEn: '03 · Live Hero & Navigation',
+            labelPt: '03 · Hero & Navegação ao Vivo'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/02-desktop-roasts.png',
-            labelEn: '03 · Roasts & Flights Catalog',
-            labelPt: '03 · Catálogo de Torras & Kits'
+            labelEn: '04 · Roasts & Flights Catalog',
+            labelPt: '04 · Catálogo de Torras & Kits'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/03-desktop-configurator.png',
-            labelEn: '04 · Bag & Subscription Configurator',
-            labelPt: '04 · Configurador de Pacote & Assinatura'
+            labelEn: '05 · Bag & Subscription Configurator',
+            labelPt: '05 · Configurador de Pacote & Assinatura'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/04-desktop-quiz.png',
-            labelEn: '05 · 30-Sec Coffee Match Quiz',
-            labelPt: '05 · Quiz de Café em 30s'
+            labelEn: '06 · 30-Sec Coffee Match Quiz',
+            labelPt: '06 · Quiz de Café em 30s'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/05-desktop-impact.png',
-            labelEn: '06 · Seed-to-Cup Impact Tracker',
-            labelPt: '06 · Rastreador de Impacto Semente-à-Xícara'
+            labelEn: '07 · Seed-to-Cup Impact Tracker',
+            labelPt: '07 · Rastreador de Impacto Semente-à-Xícara'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/06-desktop-story.png',
-            labelEn: '07 · Brewing Social Equity Story',
-            labelPt: '07 · História & Equidade Social'
+            labelEn: '08 · Brewing Social Equity Story',
+            labelPt: '08 · História & Equidade Social'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/07-desktop-checkout.png',
-            labelEn: '08 · Desktop Checkout & Cart Flow',
-            labelPt: '08 · Fluxo de Checkout Desktop'
+            labelEn: '09 · Desktop Checkout & Cart Flow',
+            labelPt: '09 · Fluxo de Checkout Desktop'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/08-mobile-home.png',
-            labelEn: '09 · Mobile Storefront Hero',
-            labelPt: '09 · Hero da Loja Mobile'
+            labelEn: '10 · Mobile Storefront Hero',
+            labelPt: '10 · Hero da Loja Mobile'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/09-mobile-shop.png',
-            labelEn: '10 · Mobile Roast Catalog',
-            labelPt: '10 · Catálogo Mobile de Torras'
+            labelEn: '11 · Mobile Roast Catalog',
+            labelPt: '11 · Catálogo Mobile de Torras'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/10-mobile-checkout.png',
-            labelEn: '11 · Mobile Checkout UI',
-            labelPt: '11 · Checkout Mobile'
+            labelEn: '12 · Mobile Checkout UI',
+            labelPt: '12 · Checkout Mobile'
           }
         ],
         coverStyle: 'olivias-coffee',

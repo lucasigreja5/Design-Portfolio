@@ -114,9 +114,23 @@
     return visible.filter((p) => p.category === activeFilter);
   }
 
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function pauseModalVideo() {
+    const heroVideoEl = document.getElementById('modalHeroVideo');
+    if (heroVideoEl && typeof heroVideoEl.pause === 'function') {
+      heroVideoEl.pause();
+    }
+  }
+
   /* Bespoke SVG/HTML cover art matching each of the 9 Behance projects */
   function renderCoverVisual(project, currentLang) {
     const loc = project[currentLang];
+    if (project.video && !prefersReducedMotion()) {
+      return `<video class="project-photo project-video" src="${project.video}" poster="${project.image || ''}" muted loop playsinline preload="metadata" aria-label="${loc.title}"></video>`;
+    }
     if (project.image) {
       return `<img src="${project.image}" alt="${loc.title}" class="project-photo" loading="lazy" />`;
     }
@@ -520,6 +534,7 @@
     if (!wasAlreadyOpen || triggerEl) {
       lastFocusedEl = triggerEl || document.activeElement;
     }
+    global.PortfolioMotion?.setModalOpen?.(true);
 
     const loc = project[lang];
     const m = DATA.copy[lang].modal;
@@ -605,24 +620,31 @@
                 </button>` : '';
           const thumbsHtml = gallery.map((item, idx) => {
             const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
+            const isVideo = item.type === 'video';
+            const thumbSrc = item.poster || item.src;
+            const playBadge = isVideo
+              ? '<span class="modal-thumb-play" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg></span>'
+              : '';
             return `
               <button
                 type="button"
-                class="modal-gallery-thumb${idx === 0 ? ' is-active' : ''}"
+                class="modal-gallery-thumb${idx === 0 ? ' is-active' : ''}${isVideo ? ' is-video-thumb' : ''}"
                 data-gallery-idx="${idx}"
                 role="tab"
                 aria-selected="${idx === 0 ? 'true' : 'false'}"
                 aria-label="${label}"
                 title="${label}"
               >
-                <img src="${item.src}" alt="${label}" loading="lazy" />
+                <img src="${thumbSrc}" alt="${label}" loading="lazy" />${playBadge}
               </button>
             `;
           }).join('');
+          const firstImgSrc = firstItem.type === 'video' ? (firstItem.poster || project.image || '') : firstItem.src;
           return `
             <div class="modal-hero-showcase">
               <div class="modal-hero-art modal-hero-stage">
-                <img id="modalHeroImg" class="modal-hero-img" src="${firstItem.src}" alt="${loc.title} — ${firstLabel}" />${stageControlsHtml}
+                <video id="modalHeroVideo" class="modal-hero-video" muted loop playsinline preload="metadata" hidden></video>
+                <img id="modalHeroImg" class="modal-hero-img" src="${firstImgSrc}" alt="${loc.title} — ${firstLabel}" />${stageControlsHtml}
               </div>
               <div class="modal-gallery-strip" role="tablist" aria-label="${m.galleryHint || 'Project Gallery'}">
                 ${thumbsHtml}
@@ -665,9 +687,13 @@
     closeBtn?.addEventListener('click', closeModal);
 
     bodyEl.querySelectorAll('[data-modal-jump]').forEach((btn) => {
-      btn.addEventListener('click', () => openProjectModal(btn.dataset.modalJump, lastFocusedEl, btn.id));
+      btn.addEventListener('click', () => {
+        pauseModalVideo();
+        openProjectModal(btn.dataset.modalJump, lastFocusedEl, btn.id);
+      });
     });
 
+    const heroVideoEl = document.getElementById('modalHeroVideo');
     const heroImgEl = document.getElementById('modalHeroImg');
     const galleryPrevBtn = document.getElementById('modalGalleryPrevBtn');
     const galleryNextBtn = document.getElementById('modalGalleryNextBtn');
@@ -683,8 +709,30 @@
         if (!item) return;
         activeGalleryIdx = wrappedIdx;
         const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
-        heroImgEl.src = item.src;
-        heroImgEl.alt = `${loc.title} — ${label}`;
+        if (item.type === 'video' && heroVideoEl && !prefersReducedMotion()) {
+          heroImgEl.hidden = true;
+          heroVideoEl.src = item.src;
+          heroVideoEl.poster = item.poster || project.image || '';
+          heroVideoEl.setAttribute('aria-label', `${loc.title} — ${label}`);
+          heroVideoEl.hidden = false;
+          try {
+            heroVideoEl.currentTime = 0;
+          } catch (_err) {
+            // Ignore if media metadata is not ready yet
+          }
+          const playPromise = heroVideoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          if (heroVideoEl) {
+            heroVideoEl.pause();
+            heroVideoEl.hidden = true;
+          }
+          heroImgEl.src = item.type === 'video' ? (item.poster || project.image || '') : item.src;
+          heroImgEl.alt = `${loc.title} — ${label}`;
+          heroImgEl.hidden = false;
+        }
         thumbBtns.forEach((btn, i) => {
           const isCurrent = i === wrappedIdx;
           btn.classList.toggle('is-active', isCurrent);
@@ -694,6 +742,8 @@
           }
         });
       };
+
+      showGallerySlide(0);
 
       thumbBtns.forEach((thumb) => {
         thumb.addEventListener('click', () => {
@@ -743,11 +793,13 @@
   function closeModal() {
     const backdrop = document.getElementById('caseModalBackdrop');
     if (!backdrop || !backdrop.classList.contains('is-open')) return;
+    pauseModalVideo();
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     backdrop.removeAttribute('aria-labelledby');
     backdrop.inert = true;
     setScrollLock('modal', false);
+    global.PortfolioMotion?.setModalOpen?.(false);
     currentModalProjectId = null;
     activeModalGalleryStepper = null;
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
@@ -829,6 +881,17 @@
       tabs[nextIdx].focus();
     });
 
+    const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', () => {
+        renderProjects();
+        if (currentModalProjectId) {
+          pauseModalVideo();
+          openProjectModal(currentModalProjectId, lastFocusedEl);
+        }
+      });
+    }
+
     // Modal backdrop + Esc + Tab focus trap + ArrowLeft/ArrowRight navigation
     const backdrop = document.getElementById('caseModalBackdrop');
     backdrop?.addEventListener('click', (e) => {
@@ -852,6 +915,7 @@
           return;
         }
         const { prevProj, nextProj } = getModalNeighbors(currentModalProjectId);
+        pauseModalVideo();
         if (delta < 0) {
           openProjectModal(prevProj.id, lastFocusedEl, 'modalPrevBtn');
         } else {

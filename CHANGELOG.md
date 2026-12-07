@@ -6,6 +6,24 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.10] - 2026-12-07
+
+**Git Tag:** `v0.10` · **Archive:** [`./Versions/v0.10/`](./Versions/v0.10/VERSION_INFO.md)
+
+### Added
+- **Editorial MP4 Showcase Reels (`assets/projects/videos/sonar-bsb-reel.mp4`, `assets/projects/videos/olivias-coffee-reel.mp4`, `js/data/projects.js`):**
+  - Produced silent H.264 showcase reels for **01 Sonar BSB** (`1.19 MB`, `9.29s`, `1280x720`, `24fps`, H.264) and **02 Olivia's Coffee Beans** (`0.96 MB`, `9.29s`, `1280x720`, `24fps`, H.264), built as local studio motion-graphics 3D mockup openers interleaved with `0.4s` `#000000` `Clash Display` flash-title beats and real crisp UI showcase plates.
+  - Added `video` metadata and prepended Slide `01` video entries (`01 · Editorial Showcase Reel` / `01 · Reel Editorial do Projeto`) to `sonar-bsb` (renumbered slides `02`–`09`) and `olivias-coffee` (renumbered slides `02`–`12`), keeping each 3D static mockup as Slide `02`.
+- **Smart Carousel & Modal Video Playback (`js/motion/animations.js`, `js/components/portfolio.js`, `css/components.css`, `css/modal.css`):**
+  - Added `IntersectionObserver` (`#projects`, `threshold: 0.15`, fallback `true`), `visibilitychange`, and `setModalOpen(open)` synchronization via `syncCarouselVideos()` so only the active carousel card plays while `#projects` is in view, pausing offscreen cards, when a modal opens, or when the tab is hidden.
+  - Updated `openProjectModal()` with `#modalHeroVideo`, `showGallerySlide(idx)` Slide `01` video autoplay, `.modal-thumb-play` video indicator badge on gallery thumbnails (switching to `--accent-lime` on `.is-active`), and explicit `#modalHeroVideo` pause on modal project jumps and `closeModal()`.
+  - Implemented `prefers-reduced-motion: reduce` static `<img>` / poster fallback across both carousel covers and modal galleries without auto-playing `<video>`.
+- **HTTP Range & MP4/WebM Server Support (`scripts/serve.ps1`, `index.html`):**
+  - Added `.mp4` (`video/mp4`) and `.webm` (`video/webm`) MIME types, `Accept-Ranges: bytes`, HTTP `206 Partial Content` byte-range streaming (with `416` / `HEAD` handling and `try/catch` around aborted client streams) to `scripts/serve.ps1`.
+  - Bumped all stylesheet and script cache-bust query strings in `index.html` from `?v=0.9.6` to `?v=0.10`.
+
+---
+
 ## [0.9.6] - 2026-11-25
 
 **Git Tag:** `v0.9.6` · **Archive:** [`./Versions/v0.9.6/`](./Versions/v0.9.6/VERSION_INFO.md)

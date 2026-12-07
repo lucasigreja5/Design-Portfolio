@@ -1,7 +1,7 @@
 # Project Handoff — Lucas Igreja Portfolio
 
 > **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified**.  
-> **Current Version:** `v0.9.6` (Archived at [`Versions/v0.9.6/`](./Versions/v0.9.6/VERSION_INFO.md) & Git tag `v0.9.6`; prior `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
+> **Current Version:** `v0.10` (Archived at [`Versions/v0.10/`](./Versions/v0.10/VERSION_INFO.md) & Git tag `v0.10`; prior `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
 > **Runtime Requirement:** **Zero build dependencies.** Pure static HTML5 + CSS3 Custom Properties + Vanilla JS (`window.PORTFOLIO_DATA` / `window.PortfolioUI` / `window.PortfolioMotion`) + GSAP CDN with graceful fallback. Works via local HTTP server (`scripts/serve.ps1` / `scripts/serve.sh`), static hosts, or direct `file://`.
 
 ---
@@ -43,16 +43,16 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
-| [`VERSION`](./VERSION) | Active project version (`0.9.6`) |
+| [`VERSION`](./VERSION) | Active project version (`0.10`) |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes and version history (`0.1`, `0.2`, ...) |
 | [`Versions/`](./Versions/README.md) | Immutable runnable release snapshots (`Versions/v0.1/`, ...) & rollback guide |
 | [`css/tokens.css`](./css/tokens.css) | CSS Custom Properties matching `design.md` v2.0 1:1 |
 | [`css/base.css`](./css/base.css) | Reset, `.font-display`, `.font-mono`, `.micro-grid-bg`, sharp focus & reduced-motion guards |
-| [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero, About, sticky `01–06` Projects + bespoke covers, Disciplines band, Career, CTA, Footer |
-| [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal & Career Evolution Modal styles |
-| [`js/data/projects.js`](./js/data/projects.js) | Bilingual `copy` (`en`/`pt`), all 10 Behance projects (`01–06` visible), 3 disciplines, and 6 career evolution milestones |
-| [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, filters, discipline-only captions, modals, live `BRT` clock, `EN / PT` toggle |
-| [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, nav scroll-spy (`initNavScrollSpy`), custom desktop cursor |
+| [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero, About, sticky `01–06` Projects + bespoke covers & `.project-video`, Disciplines band, Career, CTA, Footer |
+| [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal, `#modalHeroVideo`, and `.modal-thumb-play` video badge styles |
+| [`js/data/projects.js`](./js/data/projects.js) | Bilingual `copy` (`en`/`pt`), all 10 Behance projects (`01–06` visible, `sonar-bsb` & `olivias-coffee` Slide `01` video reels), 3 disciplines, and 6 career evolution milestones |
+| [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, cover video/poster fallback, modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
+| [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card video playback (`syncCarouselVideos`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |
 | [`assets/hero-banner.png`](./assets/hero-banner.png) | Bespoke `2752×1536` Hero dark UI & brand showcase collage |
 | [`assets/discipline-uiux.png`](./assets/discipline-uiux.png) | `2752×1536` atmospheric wireframe glass background (`01 UI/UX DESIGN`) |
@@ -61,13 +61,14 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/hero-ambient.png`](./assets/hero-ambient.png) | Original Figma ambient curve artwork (`146,551` bytes, kept for reference) |
 | [`assets/projects/README.md`](./assets/projects/README.md) | Instructions for swapping bespoke covers with high-res Behance/Figma PNG/WebP exports |
 | [`assets/projects/*-mockup.png`](./assets/projects/) | Bespoke 16:9 3D device, stationery suite (`03–06`), and campaign print (`07–08`) studio mockups |
+| [`assets/projects/videos/`](./assets/projects/videos/) | Silent `1280x720` `24fps` H.264 editorial showcase reels for `sonar-bsb` (`1.19 MB`, `9.29s`) and `olivias-coffee` (`0.96 MB`, `9.29s`) |
 | [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images & live demo capture across projects `01`–`10` |
 | [`AGENTS.md`](./AGENTS.md) | Permanent workspace engineering, design, and pre-push privacy/secret-scrubbing rules |
 | [`.agents/skills/prepare-handoff/SKILL.md`](./.agents/skills/prepare-handoff/SKILL.md) | Cross-machine handoff routine (docs update, privacy scan, timestamped ZIP, Drive upload) |
 | [`scripts/check-sensitive.ps1`](./scripts/check-sensitive.ps1) | Windows pre-commit/pre-push scanner for secrets, local paths, and PII |
 | [`scripts/check-sensitive.sh`](./scripts/check-sensitive.sh) | Portable macOS/Linux pre-commit/pre-push sensitivity scanner |
 | [`scripts/release-version.sh`](./scripts/release-version.sh) | Archives a new immutable `Versions/vX.Y/` snapshot and updates `VERSION` |
-| [`scripts/serve.ps1`](./scripts/serve.ps1) | Zero-dependency Windows PowerShell static HTTP server (`localhost:4173`) |
+| [`scripts/serve.ps1`](./scripts/serve.ps1) | Zero-dependency Windows PowerShell static HTTP server (`localhost:4173`) with `video/mp4` + HTTP `206` Range support |
 | [`scripts/serve.sh`](./scripts/serve.sh) | Portable macOS/Linux static HTTP server script |
 | [`docs/CONVERSATION_HISTORY.md`](./docs/CONVERSATION_HISTORY.md) | Human- & agent-readable chronological decision log |
 | [`docs/history/conversation_log.json`](./docs/history/conversation_log.json) | Sanitized machine-readable JSON log of all `USER_INPUT` & `PLANNER_RESPONSE` turns |
@@ -97,8 +98,8 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 ## Suggested Phase 3 Next Steps
 
-1. **Completed — Real Behance Imagery & Studio Mockups (`v0.9`–`v0.9.6` + `f59a162`):** All 10 Behance galleries are downloaded in `assets/projects/behance/` and wired with bespoke 16:9 device (`01`–`02`), stationery suite (`03`–`07`), and campaign print (`08`–`09`) mockups (`gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial` toggled `visible: false` with full assets preserved). Project `02 Olivia's Coffee Beans` was refreshed (`f59a162`, `2026-12-04`) with 10 live screenshots from `https://lucasigreja5.github.io/Olivia-Coffee-Beans/`, a regenerated 3D studio cover mockup, live demo CTA (`OPEN LIVE DEMO` / `ABRIR DEMO AO VIVO`), and updated bilingual `EN/PT` copy.
-2. **In Progress (Unarchived Preview on `main`):** Responsive `4:5` `#about` portrait layout (`index.html`, `css/components.css`) is staged with a dark architectural placeholder frame (pure high-contrast B&W candid workspace direction, sharp `0px` frame, no caption). Drop `assets/about-portrait.jpg` into place, swap out the placeholder, and cut `v0.10`.
+1. **Completed — Real Behance Imagery, Studio Mockups & Editorial Video Reels (`v0.9`–`v0.10`):** All 10 Behance galleries are downloaded in `assets/projects/behance/` and wired with bespoke 16:9 device (`01`–`02`), stationery suite (`03`–`07`), and campaign print (`08`–`09`) mockups (`gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial` toggled `visible: false` with full assets preserved). In `v0.10`, `sonar-bsb` (`1.19 MB`, `9.29s`, `1280x720`, `24fps`, H.264) and `olivias-coffee` (`0.96 MB`, `9.29s`, `1280x720`, `24fps`, H.264) gained local studio motion-graphics 3D mockup openers interleaved with `0.4s` `#000000` `Clash Display` flash-title beats and real UI showcase plates, smart `IntersectionObserver` carousel + modal Slide `01` autoplay, `prefers-reduced-motion` static poster fallback, `?v=0.10` cache bust, and HTTP `206` Range support in `scripts/serve.ps1`.
+2. **Next Candidate (Portrait Asset):** Responsive `4:5` `#about` portrait layout (`index.html`, `css/components.css`) is staged with a dark architectural placeholder frame (pure high-contrast B&W candid workspace direction, sharp `0px` frame, no caption). Drop `assets/about-portrait.jpg` into place and swap out the placeholder when ready.
 3. **Optional `10 CAU/BR` Editorial Magazine Mockup:** If restoring `caubr-editorial` (`visible: true`), optionally swap `01-eleicoes-caubr.jpg` with a custom open-magazine spread mockup.
 4. **Custom Domain, Favicon & Social OG Image:** Add an SVG/PNG favicon and `og:image` meta tag inside [`index.html`](./index.html).
 5. **Deploy Statically:** Push via **GitHub Desktop** to `https://github.com/lucasigreja5/Design-Portfolio.git` and host on GitHub Pages, Netlify, Vercel, or Cloudflare Pages—no build command needed (publish root `.`).

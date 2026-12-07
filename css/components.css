@@ -748,6 +748,15 @@
   object-fit: cover;
 }
 
+.project-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  background: #000000;
+}
+
 .project-caption-bar {
   padding-top: var(--space-4);
   padding-right: 0;
