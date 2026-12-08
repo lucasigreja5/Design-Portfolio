@@ -6,6 +6,22 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.12.2] - 2026-12-08
+
+**Git Tag:** `v0.12.2` · **Archive:** [`./Versions/v0.12.2/`](./Versions/v0.12.2/VERSION_INFO.md)
+
+### Changed
+- **Human-Voice Bilingual Copy Overhaul (`index.html`, `js/data/projects.js` — `EN` & `PT-BR`):**
+  - Rewrote `#about` (`"I'm Lucas..."` / `"Sou o Lucas..."`), `#contact` CTA (`"HAVE A PROJECT OR ROLE IN MIND? LET'S TALK."`), footer bio, Disciplines (`UI/UX Design`, `Brand Identity`, `Art Direction`), all 8 Career rows, and all 10 Case Studies in plain, first-person designer language stripped of corporate/AI buzzwords (`?v=0.12.2`).
+- **Light-Mode Sonar BSB Reels (`assets/projects/videos/sonar-bsb-reel.mp4`, `sonar-bsb-reel-mobile.mp4`):**
+  - Re-captured live Light-Mode states from the interactive `Sonar BSB` build and re-rendered both `13.00s` · `60 fps` Desktop (`1280×720`, `1.93 MB`) and Mobile (`720×900`, `1.65 MB`) reels to align directly with the case study narrative.
+- **Six `1920×1080` Dark-Editorial Boards (`assets/projects/behance/sonar-bsb/board-01..03.png`, `olivias-coffee/board-01..03.png`):**
+  - Replaced plain app screenshots across `01 Sonar BSB` and `02 Olivia's Coffee Beans` with cohesive `1920×1080` architectural boards matching `03 CIC 2022`, `04 UnDF`, and `05 Champion Volvo` (and removed dev overlay pills).
+- **Updated Tools Metadata (`js/data/projects.js`):**
+  - Refined per-project `tools` lists across all 5 active projects (`Figma`, `Google Gemini`, `Google Antigravity`, `Adobe Illustrator`, `Adobe InDesign`, `Adobe Photoshop`).
+
+---
+
 ## [0.12.1] - 2026-12-08
 
 **Git Tag:** `v0.12.1` · **Archive:** [`./Versions/v0.12.1/`](./Versions/v0.12.1/VERSION_INFO.md)

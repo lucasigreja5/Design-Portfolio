@@ -47,7 +47,7 @@
         about: {
           heading: 'ABOUT',
           statement:
-            'I design clear, high-craft digital products and scalable visual systems. Backed by 12+ years in brand identity and art direction, I turn complex flows into structured UI, interactive Figma prototypes, and AI-accelerated front-end builds — collaborating with product teams worldwide.',
+            "I'm Lucas, a product and UI/UX designer with over 12 years of experience in branding and art direction. I like making complicated things feel obvious—whether that's an app flow, a visual identity, or a prototype brought to life with code and AI. Based in Brasília, working with teams everywhere.",
           ctaEvolution: 'CAREER EVOLUTION',
           ctaBehance: 'BEHANCE ARCHIVE ↗'
         },
@@ -73,12 +73,12 @@
           educationHeading: 'SPECIALIZATIONS & DEGREES'
         },
         cta: {
-          heading: "LOOKING FOR A PRODUCT DESIGNER WITH BRAND CRAFT? LET'S TALK.",
+          heading: 'HAVE A PROJECT OR ROLE IN MIND? LET’S TALK.',
           primaryBtn: 'GET IN CONTACT',
           copyEmail: 'COPY EMAIL · lucas.igreja@gmail.com'
         },
         footer: {
-          bio: 'Product & UI/UX Designer backed by 12+ years in brand systems and art direction. Crafting scalable interfaces, prototypes, and digital products.',
+          bio: 'Product & UI/UX Designer with 12+ years in branding and art direction. Making complex products and visual systems feel clear.',
           colMain: 'MAIN',
           colProjects: 'PROJECTS',
           colContact: 'CONTACT ME',
@@ -116,7 +116,7 @@
           nextBtn: 'NEXT PROJECT →',
           closeBtn: 'CLOSE [ESC]',
           evolutionTitle: 'CAREER EVOLUTION · 2013–2026',
-          evolutionSubtitle: '12+ years pairing brand systems and art direction with end-to-end UI/UX and interactive product design.',
+          evolutionSubtitle: 'Over 12 years moving from print and institutional brand systems into end-to-end UI/UX and interactive product design.',
           experienceHeading: 'PROFESSIONAL EXPERIENCE',
           educationHeading: 'SPECIALIZATIONS & DEGREES',
           languagesLabel: 'LANGUAGES: PORTUGUESE (NATIVE) · ENGLISH (FLUENT) · SPANISH (CONVERSATIONAL)'
@@ -160,7 +160,7 @@
         about: {
           heading: 'SOBRE',
           statement:
-            'Projeto produtos digitais claros e sistemas visuais escaláveis. Com mais de 12 anos em identidade visual e direção de arte, transformo fluxos complexos em interfaces estruturadas, protótipos interativos no Figma e builds front-end acelerados por IA — colaborando com times de produto no mundo todo.',
+            'Sou o Lucas, designer de produto e UI/UX com mais de 12 anos entre identidade visual e direção de arte. Gosto de fazer coisas complexas parecerem simples — seja um fluxo de aplicativo, uma identidade visual ou um protótipo levado ao código com IA. Em Brasília, trabalhando com times de qualquer lugar.',
           ctaEvolution: 'EVOLUÇÃO PROFISSIONAL',
           ctaBehance: 'ARQUIVO BEHANCE ↗'
         },
@@ -186,12 +186,12 @@
           educationHeading: 'ESPECIALIZAÇÕES & FORMAÇÃO'
         },
         cta: {
-          heading: 'PROCURANDO UM PRODUCT DESIGNER COM RIGOR VISUAL? VAMOS CONVERSAR.',
+          heading: 'TEM UM PROJETO OU UMA VAGA EM MENTE? VAMOS CONVERSAR.',
           primaryBtn: 'ENTRAR EM CONTATO',
           copyEmail: 'COPIAR E-MAIL · lucas.igreja@gmail.com'
         },
         footer: {
-          bio: 'Product & UI/UX Designer com mais de 12 anos em sistemas de marca e direção de arte. Criando interfaces escaláveis, protótipos e produtos digitais.',
+          bio: 'Designer de Produto & UI/UX com mais de 12 anos em branding e direção de arte. Tornando produtos complexos e sistemas visuais mais claros.',
           colMain: 'PRINCIPAL',
           colProjects: 'PROJETOS',
           colContact: 'CONTATO',
@@ -229,7 +229,7 @@
           nextBtn: 'PRÓXIMO PROJETO →',
           closeBtn: 'FECHAR [ESC]',
           evolutionTitle: 'EVOLUÇÃO PROFISSIONAL · 2013–2026',
-          evolutionSubtitle: 'Mais de 12 anos unindo sistemas de marca e direção de arte ao design de produto e UI/UX ponta a ponta.',
+          evolutionSubtitle: 'Mais de 12 anos passando por impresso e sistemas de marca institucionais até o design de produto e UI/UX ponta a ponta.',
           experienceHeading: 'EXPERIÊNCIA PROFISSIONAL',
           educationHeading: 'ESPECIALIZAÇÕES & FORMAÇÃO',
           languagesLabel: 'IDIOMAS: PORTUGUÊS (NATIVO) · INGLÊS (FLUENTE) · ESPANHOL (CONVERSAÇÃO)'
@@ -271,43 +271,23 @@
             labelPt: '02 · Reel Editorial do Projeto'
           },
           {
-            src: 'assets/projects/behance/sonar-bsb/01-cover.png',
-            labelEn: '03 · Overview Cover',
-            labelPt: '03 · Capa Geral'
+            src: 'assets/projects/behance/sonar-bsb/board-01-onboarding-discovery.png',
+            labelEn: '03 · Onboarding & Live Discovery',
+            labelPt: '03 · Onboarding & Descoberta ao Vivo'
           },
           {
-            src: 'assets/projects/behance/sonar-bsb/02-login.png',
-            labelEn: '04 · Login & Frequency Splash',
-            labelPt: '04 · Login & Splash Frequency'
+            src: 'assets/projects/behance/sonar-bsb/board-02-event-checkout.png',
+            labelEn: '04 · Event Details & Checkout Flow',
+            labelPt: '04 · Detalhes do Evento & Checkout'
           },
           {
-            src: 'assets/projects/behance/sonar-bsb/03-home.png',
-            labelEn: '05 · Discovery Feed (Behance)',
-            labelPt: '05 · Feed de Eventos (Behance)'
-          },
-          {
-            src: 'assets/projects/behance/sonar-bsb/04-search.png',
-            labelEn: '06 · Event Search & Filters',
-            labelPt: '06 · Busca & Filtros'
-          },
-          {
-            src: 'assets/projects/behance/sonar-bsb/05-event-details.png',
-            labelEn: '07 · Event Details Screen',
-            labelPt: '07 · Detalhes do Evento'
-          },
-          {
-            src: 'assets/projects/behance/sonar-bsb/06-live-demo-modal.png',
-            labelEn: '08 · Live Interactive Build',
-            labelPt: '08 · Build Interativa ao Vivo'
-          },
-          {
-            src: 'assets/projects/behance/sonar-bsb/07-tickets.png',
-            labelEn: '09 · My Tickets & E-Tickets',
-            labelPt: '09 · Meus Ingressos & E-Tickets'
+            src: 'assets/projects/behance/sonar-bsb/board-03-etickets-system.png',
+            labelEn: '05 · Digital E-Tickets & UI System',
+            labelPt: '05 · E-Tickets Digitais & Sistema Visual'
           }
         ],
         coverStyle: 'sonar-bsb',
-        tools: ['Figma', 'Design Systems', 'Motion Prototyping', 'AI-Assisted Build'],
+        tools: ['Figma', 'Google Gemini', 'Google Antigravity'],
         en: {
           title: 'SONAR BSB',
           subtitle: 'Underground Music Discovery & E-Ticketing App',
@@ -315,11 +295,11 @@
           era: '2026 · DIGITAL PRODUCT',
           role: 'Product & UI/UX Designer',
           context:
-            'Underground electronic events are often scattered across messaging groups and fragmented links, making discovery and ticket access slow on mobile. Sonar BSB consolidates browsing, filtering, checkout, and digital pass retrieval into one focused nightlife product.',
+            'Finding underground electronic nights in Brasília usually means digging through Instagram stories, messaging groups, and half-broken ticket links. I wanted one place where people could actually discover a lineup, grab a ticket in seconds, and pull up their QR pass at the door.',
           approach:
-            'Architected a high-contrast indigo and electric-lime identity anchored by a scannable light-mode event feed, modular filter chips, clear typographic hierarchy, and custom soundwave iconography. Every state — from onboarding and search to ticket confirmation — was built as a reusable Figma component system with fluid micro-interactions.',
+            'Most nightlife apps default to dark, cluttered screens that get hard to read in a hurry. I went the opposite way: a crisp light-mode feed paired with deep indigo and electric lime so the energy still hits, backed by custom soundwave icons and reusable Figma components for every step from onboarding to payment.',
           outcome:
-            'Shipped from end-to-end Figma prototype into a live, AI-assisted interactive web build featuring working event discovery, checkout flow, and QR e-ticket passes ready to test in the browser.'
+            'Instead of stopping at static slides, I used AI-assisted coding to turn the Figma prototype into a working web app. You can browse events, filter by sound, run through checkout, and open your QR e-ticket right in the browser.'
         },
         pt: {
           title: 'SONAR BSB',
@@ -328,11 +308,11 @@
           era: '2026 · PRODUTO DIGITAL',
           role: 'Product & UI/UX Designer',
           context:
-            'Eventos de música eletrônica costumam ficar espalhados em grupos e links fragmentados, tornando a descoberta e a compra lentas no celular. O Sonar BSB reúne curadoria, filtros, pagamento e acesso ao ingresso digital em um único produto mobile.',
+            'Encontrar festas de música eletrônica em Brasília geralmente significa garimpar stories no Instagram, grupos de mensagem e links quebrados de ingresso. Eu queria um só lugar para descobrir a programação, comprar em segundos e abrir o QR Code direto na portaria.',
           approach:
-            'Estruturado com identidade de alto contraste em índigo e verde-lima combinada a um feed claro e escaneável, filtros modulares, hierarquia tipográfica precisa e iconografia autoral de onda sonora. Cada tela — do onboarding à confirmação de compra — foi organizada em componentes reutilizáveis no Figma com micro-interações fluidas.',
+            'A maioria dos apps noturnos aposta em telas escuras e carregadas, difíceis de ler na pressa. Fui pelo caminho oposto: um feed claro e direto, combinado com índigo profundo e verde-lima para manter a energia da cena, com ícones próprios de onda sonora e componentes reutilizáveis no Figma do login ao pagamento.',
           outcome:
-            'Levado do protótipo completo no Figma a uma build web interativa ao vivo, acelerada por IA, com navegação funcional, fluxo de pagamento e visualização de e-ticket em QR Code testáveis direto no navegador.'
+            'Em vez de parar em telas estáticas, usei desenvolvimento assistido por IA para transformar o protótipo do Figma em uma build web funcional. Dá para explorar eventos, filtrar por estilo, simular o checkout e abrir o ingresso com QR Code direto no navegador.'
         }
       },
       {
@@ -363,58 +343,23 @@
             labelPt: '02 · Reel Editorial do Projeto'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/01-desktop-hero.png',
-            labelEn: '03 · Live Hero & Navigation',
-            labelPt: '03 · Hero & Navegação ao Vivo'
+            src: 'assets/projects/behance/olivias-coffee/board-01-storefront-catalog.png',
+            labelEn: '03 · Storefront Hero & Roast Catalog',
+            labelPt: '03 · Hero da Loja & Catálogo de Torras'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/02-desktop-roasts.png',
-            labelEn: '04 · Roasts & Flights Catalog',
-            labelPt: '04 · Catálogo de Torras & Kits'
+            src: 'assets/projects/behance/olivias-coffee/board-02-quiz-configurator.png',
+            labelEn: '04 · Barista Quiz & Bag Configurator',
+            labelPt: '04 · Quiz de Café & Configurador'
           },
           {
-            src: 'assets/projects/behance/olivias-coffee/03-desktop-configurator.png',
-            labelEn: '05 · Bag & Subscription Configurator',
-            labelPt: '05 · Configurador de Pacote & Assinatura'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/04-desktop-quiz.png',
-            labelEn: '06 · 30-Sec Coffee Match Quiz',
-            labelPt: '06 · Quiz de Café em 30s'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/05-desktop-impact.png',
-            labelEn: '07 · Seed-to-Cup Impact Tracker',
-            labelPt: '07 · Rastreador de Impacto Semente-à-Xícara'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/06-desktop-story.png',
-            labelEn: '08 · Brewing Social Equity Story',
-            labelPt: '08 · História & Equidade Social'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/07-desktop-checkout.png',
-            labelEn: '09 · Desktop Checkout & Cart Flow',
-            labelPt: '09 · Fluxo de Checkout Desktop'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/08-mobile-home.png',
-            labelEn: '10 · Mobile Storefront Hero',
-            labelPt: '10 · Hero da Loja Mobile'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/09-mobile-shop.png',
-            labelEn: '11 · Mobile Roast Catalog',
-            labelPt: '11 · Catálogo Mobile de Torras'
-          },
-          {
-            src: 'assets/projects/behance/olivias-coffee/10-mobile-checkout.png',
-            labelEn: '12 · Mobile Checkout UI',
-            labelPt: '12 · Checkout Mobile'
+            src: 'assets/projects/behance/olivias-coffee/board-03-responsive-checkout.png',
+            labelEn: '05 · Responsive Mobile & Live Checkout',
+            labelPt: '05 · Experiência Mobile & Checkout'
           }
         ],
         coverStyle: 'olivias-coffee',
-        tools: ['Figma', 'Responsive UI', 'E-Commerce UX', 'AI-Assisted Build'],
+        tools: ['Figma', 'Adobe Illustrator', 'Google Gemini', 'Google Antigravity'],
         en: {
           title: "OLIVIA'S COFFEE BEANS",
           subtitle: 'Specialty Coffee E-Commerce & Subscription Storefront',
@@ -422,11 +367,11 @@
           era: '2026 · DIGITAL PRODUCT',
           role: 'Product & UI/UX Designer',
           context:
-            'Direct-to-consumer specialty coffee stores frequently overwhelm first-time buyers with origin jargon, grind options, and subscription cadence. Olivia’s Coffee Beans was designed end-to-end to turn flavor discovery and custom bag configuration into a frictionless cross-device shopping flow.',
+            "Buying specialty coffee online gets complicated fast. Between roast levels, grind sizes, and subscription intervals, most people just guess and hope for the best. I designed Olivia's to make choosing a bag feel closer to talking with a good barista.",
           approach:
-            'Designed synchronized mobile and desktop layouts in Figma around a warm forest-green glassmorphic system, pairing editorial product photography with a guided 3-step roast match quiz, instant EN/PT and USD/BRL switching, and real-time bag weight, grind, and recurring discount pricing.',
+            'I built matching mobile and desktop layouts in Figma around warm forest greens and editorial photography. A 3-step quiz narrows down the right roast in under a minute, language and currency switch instantly between EN/PT and USD/BRL, and prices update live as you tweak bag weight, grind, or recurring delivery.',
           outcome:
-            'Translated directly into a live, AI-assisted interactive storefront covering 7 SKUs, animated price totals, a Seed-to-Cup sustainability impact tracker, slide-over promo cart drawer, and complete simulated checkout.'
+            'I took the designs straight into a live interactive storefront with AI assistance—complete with 7 coffees, real-time pricing, a Seed-to-Cup impact tracker, a slide-over cart with promo codes, and a full simulated checkout.'
         },
         pt: {
           title: "OLIVIA'S COFFEE BEANS",
@@ -435,11 +380,11 @@
           era: '2026 · PRODUTO DIGITAL',
           role: 'Product & UI/UX Designer',
           context:
-            'Lojas digitais de café especial costumam gerar atrito com termos técnicos, tipos de moagem e planos de assinatura confusos. O Olivia’s Coffee Beans foi projetado ponta a ponta para transformar a descoberta de sabores e a configuração de pacotes em uma jornada fluida no mobile e no desktop.',
+            "Comprar café especial online complica rápido. Entre perfis de torra, tipos de moagem e planos de assinatura, muita gente acaba escolhendo no chute. Desenhei o Olivia's para fazer a escolha do pacote parecer mais com uma boa conversa com um barista.",
           approach:
-            'Desenvolvido a partir de layouts responsivos sincronizados no Figma com estética glassmórfica em verde-floresta, combinando fotografia autoral, quiz guiado de recomendação em 3 passos, alternância instantânea EN/PT e USD/BRL e precificação dinâmica por peso, moagem e recorrência.',
+            'Criei layouts sincronizados para mobile e desktop no Figma com tons de verde-floresta e fotografia editorial. Um quiz em 3 passos indica a torra certa em segundos, idioma e moeda alternam na hora entre EN/PT e USD/BRL, e o valor atualiza ao vivo conforme o peso, a moagem ou a assinatura.',
           outcome:
-            'Convertido diretamente em uma loja web interativa ao vivo com apoio de IA, integrando catálogo de 7 produtos, totais animados, rastreador de impacto Semente-à-Xícara, gaveta de carrinho com cupons e checkout simulado completo.'
+            'Levei o projeto direto do Figma para uma loja web interativa ao vivo com apoio de IA, reunindo 7 cafés, cálculo dinâmico de preço, rastreador de impacto Semente-à-Xícara, gaveta de carrinho com cupons e checkout simulado completo.'
         }
       },
       {
@@ -483,7 +428,7 @@
           }
         ],
         coverStyle: 'gdf-cic',
-        tools: ['Adobe Illustrator', 'Brand Systems', 'Typography'],
+        tools: ['Adobe Illustrator', 'Adobe InDesign'],
         en: {
           title: 'GDF — CAPITAL IBERO-AMERICANA DAS CULTURAS',
           subtitle: 'Official Visual Identity System (CIC 2022)',
@@ -491,11 +436,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Brasília’s 2022 UCCI designation as Ibero-American Capital of Cultures required an official emblem capable of uniting film showcases, book fairs, museum exhibitions, performing arts, and international diplomatic institutions under one cohesive civic signature.',
+            'When Brasília was named the 2022 Ibero-American Capital of Cultures, the city needed one visual identity that could live across film festivals, book fairs, concerts, museum shows, and embassy events all year long.',
           approach:
-            'Pitched two modernist visual directions rooted in Brasília’s architectural heritage — a fine concrete cobogó geometric study and the winning system pairing a bold BSB 2022 block with Athos Bulcão’s modular azulejo pattern band across four positive and civic-cobalt reversed lockups.',
+            "I pitched two directions rooted in Brasília's modernist architecture: a fine geometric grid inspired by concrete cobogó blocks, and a bolder option pairing a heavy BSB 2022 wordmark with a blue-and-white tile strip nodding to Athos Bulcão.",
           outcome:
-            'Selected unanimously as the official mark by the curatorial committee and extended into continuous exhibition friezes, cultural merchandise, press and curatorial credentials, civic venue wayfinding, and international institutional communications.'
+            'The curatorial committee picked the Athos Bulcão direction. Its four positive and reversed lockups and modular tile band held up everywhere—from street banners and stage graphics to tote bags, curatorial badges, and exhibition catalogs.'
         },
         pt: {
           title: 'GDF — CAPITAL IBERO-AMERICANA DAS CULTURAS',
@@ -504,11 +449,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'A designação oficial de Brasília pela UCCI como Capital Ibero-Americana das Culturas 2022 exigia uma identidade visual capaz de unificar mostras de cinema, feiras do livro, exposições, espetáculos culturais e parceiros diplomáticos internacionais sob uma mesma assinatura cívica.',
+            'Quando Brasília recebeu o título de Capital Ibero-Americana das Culturas 2022, a cidade precisava de uma identidade visual capaz de acompanhar mostras de cinema, feiras do livro, shows, exposições e eventos diplomáticos o ano inteiro.',
           approach:
-            'Foram desenvolvidas duas rotas modernistas inspiradas na arquitetura de Brasília — um estudo linear baseado nos cobogós de concreto e a proposta vencedora, que combina o bloco BSB 2022 a uma faixa modular inspirada nos azulejos de Athos Bulcão em quatro assinaturas positivas e negativas em azul cívico.',
+            'Apresentei duas rotas inspiradas na arquitetura modernista da cidade: um estudo linear baseado nos cobogós de concreto e uma proposta mais marcante, juntando o bloco BSB 2022 a uma faixa de azulejos em azul e branco em homenagem a Athos Bulcão.',
           outcome:
-            'Escolhida como marca oficial pelo comitê curatorial e desdobrada em faixas modulares para eventos, ecobags e catálogos expositivos, credenciais curatoriais, sinalização de equipamentos culturais e comunicação institucional internacional.'
+            'O comitê curatorial escolheu a rota de Athos Bulcão. As quatro versões positivas e negativas e a faixa modular funcionaram em tudo — de banners urbanos e cenografia a ecobags, credenciais curatoriais e catálogos de exposição.'
         }
       },
       {
@@ -552,7 +497,7 @@
           }
         ],
         coverStyle: 'gdf-undf',
-        tools: ['Adobe Illustrator', 'Adobe InDesign', 'Adobe Photoshop', 'Brand Guidelines'],
+        tools: ['Adobe Illustrator', 'Adobe InDesign', 'Adobe Photoshop'],
         en: {
           title: 'GDF — UNDF',
           subtitle: 'Brand Evolution, Guidelines & Rollout (FUNAB → UnAD → UnDF)',
@@ -560,11 +505,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Originally initiated as a rebrand for FUNAB (Open University Foundation) and evolving through multiple visual studies into the interim UnAD name before solidifying as the permanent public university of the Federal District (UnDF), the project demanded an enduring visual system spanning governance and physical campus rollout.',
+            "Real branding projects rarely move in a straight line. This one started as a rebrand for FUNAB, went through several logo studies, briefly became UnAD, and finally settled as UnDF—the Federal District's public university.",
           approach:
-            'Iterated from isometric book concepts and geometric mosaic tests before locking a scalable mark of three forward-pointing chevron modules in a graduated navy-to-sky civic palette.',
+            'Early rounds tested isometric books and geometric mosaics before I stripped it back to something built to last: three forward-pointing chevrons in layered civic blues that stay sharp at any size.',
           outcome:
-            'Delivered the full end-to-end institutional implementation: production-ready stationery collateral (folder, A4 letterhead, envelopes, ID badge, business cards) alongside custom-embroidered campus apparel.'
+            'Once the mark was approved, I put together the brand manual and rolled it out across everyday campus life—folders, A4 letterheads, envelopes, ID badges, business cards, and embroidered caps, polos, and hoodies.'
         },
         pt: {
           title: 'GDF — UNDF',
@@ -573,11 +518,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'Iniciado originalmente como o redesign da FUNAB e passando por sucessivos estudos visuais até a nomenclatura intermediária UnAD antes de se consolidar como a Universidade do Distrito Federal (UnDF), o projeto exigia um sistema visual completo capaz de unir governança institucional e presença física de campus.',
+            'Projetos reais de marca raramente seguem uma linha reta. Este começou como o redesign da FUNAB, passou por vários estudos visuais, virou UnAD no meio do caminho e por fim se firmou como UnDF, a Universidade do Distrito Federal.',
           approach:
-            'Evoluiu de conceitos com livros isométricos e mosaicos geométricos até consolidar o símbolo de três módulos em chevron em azul institucional degradê.',
+            'As primeiras rodadas testaram livros isométricos e mosaicos geométricos até eu simplificar tudo para uma forma feita para durar: três módulos em chevron apontando para frente em tons de azul institucional, legíveis em qualquer tamanho.',
           outcome:
-            'Entregou todo o desdobramento institucional pronto para produção: enxoval completo de papelaria (pasta, timbrado A4, envelopes, crachá e cartão de visitas) e linha de vestuário acadêmico com aplicação bordada e estampada.'
+            'Com a marca fechada, montei o manual e desdobrei a identidade para o dia a dia do campus: pastas, timbrados, envelopes, crachás, cartões de visita e uma linha completa de bonés, polos e moletons bordados.'
         }
       },
       {
@@ -609,11 +554,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Merging multiple public finance and administrative bodies under the Secretariat of Economy required a single institutional mark clear enough for citizen-facing digital portals and formal government governance.',
+            'Merging several public finance and administrative agencies into one Secretariat of Economy meant none of the old logos could carry the combined department. It needed a direct mark built for everyday citizen portals as well as formal signage.',
           approach:
-            'Reinterpreted the regional crossed arrows inside a disciplined cobalt-blue spherical emblem, simplifying complex civic symbolism into clean geometry with reliable contrast at every scale.',
+            "I stripped the crossed regional arrows down to clean geometry inside a cobalt sphere—keeping the civic reference recognizable while making sure nothing broke at small screen sizes.",
           outcome:
-            'Delivered a durable institutional mark engineered for sharp legibility from 16px browser favicons and web headers to large-format press backdrops.'
+            'Delivered an institutional emblem that stays legible everywhere from 16px browser tabs to press walls and official documents.'
         },
         pt: {
           title: 'GDF — SECRETARIA DE ECONOMIA',
@@ -622,11 +567,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'A unificação de órgãos fiscais e administrativos na Secretaria de Economia exigia um símbolo institucional direto para portais digitais de atendimento ao cidadão e comunicação governamental.',
+            'A unificação de vários órgãos fiscais e administrativos na Secretaria de Economia exigia deixar as marcas antigas para trás. Era preciso um símbolo direto que funcionasse tanto em portais digitais de serviço quanto na sinalização institucional.',
           approach:
-            'Reinterpretou a cruz de Brasília dentro de um emblema esférico azul-cobalto de geometria rigorosa, simplificando o simbolismo cívico com contraste consistente em qualquer escala.',
+            'Reduzi as setas cruzadas de Brasília a uma geometria limpa dentro de uma esfera azul-cobalto — preservando a referência cívica sem perder leitura em telas pequenas.',
           outcome:
-            'Entregou um sistema visual durável, projetado para máxima legibilidade de favicons digitais a painéis institucionais de grande porte.'
+            'Entreguei um emblema institucional firme em qualquer escala, de favicons de 16px a painéis de imprensa e documentos oficiais.'
         }
       },
       {
@@ -663,11 +608,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'To drive adoption of a civil-servant benefits program among both citizens and retail partners, the Secretariat of Economy needed an approachable identity system and modular campaign kit.',
+            'To get local shops and public servants using a new benefits program, it could not look like a stiff government memo. It needed a warmer face and campaign graphics local stores would actually put in their windows.',
           approach:
-            'Combined overlapping shopping-bag shapes in warm orange and dual blues to form a subtle smile, supported by friendly geometric type and reusable social media templates.',
+            'I layered orange and blue shopping bag shapes to form a subtle smile, paired with friendly geometric type and simple social templates the comms team could turn around fast.',
           outcome:
-            'Rolled out across partner storefront badges and digital awareness campaigns with instant visual clarity and consistent cross-channel recall.'
+            'Rolled out across partner storefront stickers and social campaigns, giving the program a friendly presence from launch.'
         },
         pt: {
           title: 'GDF — CLUBE DE DESCONTO',
@@ -676,11 +621,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'Para impulsionar a adesão de servidores e estabelecimentos parceiros ao programa de benefícios, a Secretaria de Economia precisava de uma marca acessível e um kit modular de comunicação.',
+            'Para atrair comércios locais e servidores públicos para um novo programa de descontos, a marca não podia ter cara de comunicado oficial rígido. Precisava de um visual próximo e adesivos que as lojas realmente colocassem na vitrine.',
           approach:
-            'Combinou silhuetas sobrepostas de sacolas em laranja e dois tons de azul que formam um sorriso sutil, acompanhadas de tipografia geométrica amigável e templates reutilizáveis para redes sociais.',
+            'Sobrepus silhuetas de sacolas em laranja e tons de azul formando um sorriso discreto, com tipografia geométrica amigável e templates sociais práticos para o dia a dia da equipe.',
           outcome:
-            'Implementado em selos de estabelecimentos parceiros e campanhas digitais com reconhecimento imediato e consistência visual.'
+            'Foi para a rua em selos de estabelecimentos parceiros e campanhas digitais, garantindo uma cara acolhedora e fácil de reconhecer logo na largada.'
         }
       },
       {
@@ -712,11 +657,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Fábrica Social—a public vocational training initiative—needed a modern rebrand that replaced dated institutional graphics with an optimistic, scalable mark celebrating skilled craftsmanship.',
+            "Fábrica Social is a hands-on vocational training program, and its old branding looked stuck in another decade. The goal was to replace dated clip-art with something proud, clean, and modern for the students who train there.",
           approach:
-            'Rebuilt industrial gear geometry into a clean factory silhouette pairing interlocking cobalt gears with a warm amber gradient smokestack to signal collective effort and upward mobility.',
+            'I simplified industrial gears into a clean factory silhouette pairing cobalt blue circles with a warm amber chimney accent—honoring hands-on craftsmanship without heavy visual clutter.',
           outcome:
-            'Unified certificates, facility signage, and institutional communications under a cohesive, human-centered visual system.'
+            'Gave workshop signage, graduation certificates, and institutional materials one unified look.'
         },
         pt: {
           title: 'GDF — FÁBRICA SOCIAL',
@@ -725,11 +670,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'A Fábrica Social — programa público de qualificação profissional — precisava de um rebranding contemporâneo para substituir peças defasadas por uma marca otimista e escalável.',
+            'A Fábrica Social é um programa prático de capacitação profissional, mas sua marca antiga parecia parada em outra década. A ideia foi substituir gráficos datados por uma assinatura limpa que desse orgulho aos alunos.',
           approach:
-            'Transformou a geometria de engrenagens industriais em uma silhueta limpa de fábrica, unindo engrenagens azuis a uma chaminé em degradê âmbar que simboliza trabalho coletivo e evolução.',
+            'Simplifiquei engrenagens industriais em uma silhueta direta de fábrica, combinando azul cobalto com um toque âmbar na chaminé — valorizando o trabalho manual sem poluição visual.',
           outcome:
-            'Unificou certificados, sinalização de unidades e comunicação institucional sob um sistema visual humano e consistente.'
+            'Unificou a sinalização das oficinas, os certificados de conclusão e toda a comunicação da unidade sob uma mesma identidade.'
         }
       },
       {
@@ -778,7 +723,7 @@
           }
         ],
         coverStyle: 'volvo-xc60',
-        tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'OOH & Print'],
+        tools: ['Adobe Illustrator', 'Adobe InDesign', 'Adobe Photoshop'],
         en: {
           title: 'CHAMPION VOLVO',
           subtitle: 'Novo XC60 Launch OOH & Volvo Selekt Print System',
@@ -786,11 +731,11 @@
           era: '2015–2018 · CAMPAIGNS & PRINT',
           role: 'Art Director (G3 Comunicação)',
           context:
-            'Regional dealership and launch campaigns for Champion Volvo in Brasília spanning both the next-generation Novo XC60 outdoor rollout (Park Shopping building wrap) and the Volvo Selekt certified pre-owned program—each demanding strict fidelity to Volvo’s global Scandinavian equity.',
+            'Working on Volvo at G3 Comunicação meant sticking closely to strict Scandinavian brand rules while still making the work feel at home in Brasília. This case brings together two projects for Champion Volvo: the Novo XC60 launch and the Volvo Selekt certified pre-owned program.',
           approach:
-            'Built oversized OOH visual hierarchy balancing moody night automotive photography with condensed highway-legible display typography ("O carro que dirige com você"), paired with a two-variant Selekt editorial flyer system framing the V40 and XC40 against Brasília modernist landmarks (National Congress and National Museum) and a structured Approved Used Cars reverse.',
+            'For the XC60, the hero piece was a massive vertical wrap at Park Shopping, so the moody night photography and condensed headline had to read cleanly from passing traffic. For Volvo Selekt, the challenge was the opposite: used-car flyers usually look loud and cramped, so I treated them like print editorials, framing the V40 and XC40 against the National Congress and National Museum with generous breathing room and a clean spec sheet on the back.',
           outcome:
-            'Unified flagship launch presence and dealership print collateral under one disciplined brand system—delivering high-impact urban visibility while elevating certified pre-owned communication to luxury editorial standards.'
+            'Both campaigns landed under one calm, unmistakably Volvo visual standard—big urban presence for the launch, and dealership print pieces that actually felt worthy of the cars.'
         },
         pt: {
           title: 'CHAMPION VOLVO',
@@ -799,11 +744,11 @@
           era: '2015–2018 · CAMPANHAS & IMPRESSO',
           role: 'Diretor de Arte (G3 Comunicação)',
           context:
-            'Campanhas regionais da concessionária Champion Volvo em Brasília reunindo o lançamento do Novo XC60 (com grande empena externa no Park Shopping) e o programa de seminovos certificados Volvo Selekt — exigindo rigor total às diretrizes globais da marca escandinava.',
+            'Trabalhar com a Volvo na G3 Comunicação significava seguir à risca o guia escandinavo global sem perder a conexão com Brasília. Este case reúne dois projetos para a Champion Volvo: o lançamento do Novo XC60 e o programa de seminovos certificados Volvo Selekt.',
           approach:
-            'Equilibrou fotografia automotiva noturna em tons de ardósia com títulos condensados calibrados para leitura em grande formato ("O carro que dirige com você"), além de um sistema editorial em duas variações de frente posicionando o V40 e o XC40 diante de marcos modernistas de Brasília (Congresso Nacional e Museu Nacional) e verso estruturado de especificações.',
+            'No XC60, a peça principal era uma empena gigante no Park Shopping, então a foto noturna e o título condensado precisavam de leitura imediata no trânsito. Já no Volvo Selekt o desafio era o oposto: panfletos de seminovos costumam ser poluídos, então tratei o material como editorial impresso, colocando o V40 e o XC40 diante do Congresso e do Museu Nacional, com bastante respiro e um verso limpo de especificações.',
           outcome:
-            'Consolidou presença urbana de alto impacto e material impresso de concessionária sob um sistema visual coeso, preservando o posicionamento premium escandinavo tanto no lançamento quanto no programa de seminovos certificados.'
+            'As duas campanhas mantiveram a mesma calma e sobriedade da marca — impacto urbano real no lançamento e um impresso de concessionária à altura dos carros.'
         }
       },
       {
@@ -845,11 +790,11 @@
           era: '2015–2018 · CAMPAIGNS & PRINT',
           role: 'Art Director (G3 Comunicação)',
           context:
-            'Certified pre-owned automotive promotions often default to cluttered retail flyers. For Champion Volvo Selekt, the brief was to keep pre-owned inventory aligned with Volvo’s luxury Scandinavian positioning and UNESCO Creative City of Design heritage.',
+            'Used-car flyers usually end up loud and overcrowded. For Champion Volvo Selekt, we wanted certified pre-owned print pieces that still matched the calm of a Volvo showroom in Brasília.',
           approach:
-            'Built a disciplined two-variant editorial flyer system pairing the V40 and XC40 against iconic modernist landmarks—the National Congress and the National Museum dome—framed with generous negative space, crisp typographic grids, and a structured specification back.',
+            'I framed the V40 and XC40 against the National Congress and National Museum, left plenty of white space around the typography, and kept the certified program benefits tidy on the back.',
           outcome:
-            'Elevated dealership print collateral into a refined brand-first campaign system that preserved luxury equity while clearly communicating certified program benefits.'
+            'Turned standard dealership handouts into clean editorial pieces without losing clarity on the offer.'
         },
         pt: {
           title: 'CHAMPION VOLVO — BRASÍLIA DESIGN',
@@ -858,11 +803,11 @@
           era: '2015–2018 · CAMPANHAS & IMPRESSO',
           role: 'Diretor de Arte (G3 Comunicação)',
           context:
-            'Campanhas de seminovos costumam cair em panfletos promocionais poluídos. Para o Champion Volvo Selekt, o desafio foi alinhar os veículos certificados ao posicionamento premium escandinavo e ao título de Cidade Criativa do Design da UNESCO.',
+            'Panfletos de seminovos costumam ficar barulhentos e cheios demais. No Champion Volvo Selekt, a ideia foi criar um material impresso que mantivesse a tranquilidade e o padrão do showroom em Brasília.',
           approach:
-            'Desenvolveu um sistema editorial com duas variações de frente — posicionando o V40 diante do Congresso Nacional e o XC40 frente à cúpula do Museu Nacional — apoiado por respiro visual, grid tipográfico rigoroso e verso estruturado de especificações.',
+            'Coloquei o V40 e o XC40 diante do Congresso e do Museu Nacional, deixei bastante espaço em branco na composição e organizei os benefícios do programa certificado no verso.',
           outcome:
-            'Elevou o material impresso de concessionária ao padrão editorial de marca premium, comunicando os diferenciais do programa certificado com clareza.'
+            'Transformou o impresso tradicional de concessionária em uma peça editorial limpa sem perder a clareza da oferta.'
         }
       },
       {
@@ -914,11 +859,11 @@
           era: '2015–2018 · CAMPAIGNS & PRINT',
           role: 'Junior Graphic Designer (Agência Comunica)',
           context:
-            'National magazine advertising reports and election notices for the Brazilian Council of Architecture and Urbanism (CAU/BR), where dense regulatory copy had to stay structured and approachable in print.',
+            'Magazine ads and election notices for Brazil’s Architecture and Urbanism Council (CAU/BR) came packed with legal text and guidelines. The challenge was helping architects actually scan and read them in print.',
           approach:
-            'Established a repeatable multi-column editorial grid layering architectural cityscapes beneath cool cyan washes, pairing clear headline alerts with crisp white content modules for rapid scanning.',
+            'I built a repeatable multi-column grid pairing cyan-tinted architectural photography with direct headlines and clean white reading boxes.',
           outcome:
-            'Delivered a consistent, high-legibility institutional print series built for nationwide magazine distribution.'
+            'Shipped a consistent national print series that stayed legible across long, text-heavy notices.'
         },
         pt: {
           title: 'CAU/BR — INFORMES PUBLICITÁRIOS',
@@ -927,11 +872,11 @@
           era: '2015–2018 · CAMPANHAS & IMPRESSO',
           role: 'Designer Gráfico Júnior (Agência Comunica)',
           context:
-            'Série de informes publicitários e comunicados eleitorais em revista para o Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR), onde textos regulatórios densos precisavam manter alta legibilidade.',
+            'Os informes em revista e comunicados eleitorais do CAU/BR chegavam cheios de textos regulatórios extensos. O desafio era fazer com que arquitetos e urbanistas conseguissem ler tudo com conforto no impresso.',
           approach:
-            'Estruturou um grid editorial replicável em múltiplas colunas, combinando vistas arquitetônicas sob filtro ciano com chamadas diretas e blocos de leitura brancos de alto contraste.',
+            'Criei um grid replicável em múltiplas colunas unindo fotografia arquitetônica sob filtro ciano, chamadas diretas e blocos brancos bem organizados.',
           outcome:
-            'Entregou uma série impressa institucional coesa e de fácil escaneabilidade para veiculação nacional.'
+            'Entregou uma série nacional de anúncios coesa e fácil de percorrer mesmo nos comunicados mais densos.'
         }
       }
     ],
@@ -945,14 +890,14 @@
           primary: 'UI/UX',
           secondary: 'DESIGN',
           description:
-            'Turning complex product flows into intuitive, high-contrast interfaces. From information architecture and reusable Figma design systems to motion prototypes and AI-accelerated live web builds.',
+            'Designing apps and websites people can actually figure out without overthinking. I map out the structure, build clean component libraries in Figma, and use AI tools to turn static screens into working prototypes you can test in the browser.',
           deliverables: 'PRODUCT UI/UX · DESIGN SYSTEMS · PROTOTYPING · INTERACTION'
         },
         pt: {
           primary: 'UI/UX',
           secondary: 'DESIGN',
           description:
-            'Transformando fluxos complexos em interfaces intuitivas e de alto contraste. Da arquitetura de informação e design systems no Figma a protótipos com motion e builds web interativos acelerados por IA.',
+            'Desenhando aplicativos e sites fáceis de entender de primeira. Estruturo os fluxos, organizo bibliotecas de componentes no Figma e uso ferramentas de IA para tirar as telas do estático e testar protótipos reais no navegador.',
           deliverables: 'PRODUTO UI/UX · DESIGN SYSTEMS · PROTOTIPAÇÃO · INTERAÇÃO'
         }
       },
@@ -963,14 +908,14 @@
           primary: 'BRAND',
           secondary: 'IDENTITY',
           description:
-            'Designing scalable visual systems anchored by distinctive geometric marks, disciplined typography, and clear guidelines built to perform across digital products, public institutions, and physical touchpoints.',
+            'Creating identities that hold up in the real world, not just on a presentation slide. Simple marks, clear rules, and visual systems built to work everywhere from a tiny browser tab to a street banner or a cotton tote.',
           deliverables: 'BRAND SYSTEMS · LOGOTYPES · GUIDELINES · ICONOGRAPHY'
         },
         pt: {
           primary: 'IDENTIDADE',
           secondary: 'VISUAL',
           description:
-            'Criando sistemas visuais escaláveis com símbolos geométricos marcantes, tipografia rigorosa e diretrizes claras — preparados para produtos digitais, instituições públicas e aplicações físicas.',
+            'Criando identidades que funcionam na prática, não só no slide de apresentação. Símbolos diretos, regras claras e sistemas visuais prontos para rodar de um pequeno ícone no navegador até um banner na rua ou um produto físico.',
           deliverables: 'SISTEMAS DE MARCA · LOGOTIPOS · MANUAIS · ICONOGRAFIA'
         }
       },
@@ -981,14 +926,14 @@
           primary: 'ART',
           secondary: 'DIRECTION',
           description:
-            '12+ years directing campaigns, automotive launches, editorial systems, and large-format out-of-home pieces — bringing strict global brand governance and visual storytelling to every digital or print surface.',
+            'Over a decade directing campaigns, automotive launches, print editorials, and outdoor pieces. Knowing how to hold a tight visual standard under real deadlines is what still shapes every digital interface I design today.',
           deliverables: 'CAMPAIGNS · GLOBAL GUIDELINES · EDITORIAL · OOH & PRINT'
         },
         pt: {
           primary: 'DIREÇÃO',
           secondary: 'DE ARTE',
           description:
-            'Mais de 12 anos dirigindo campanhas, lançamentos automotivos, projetos editoriais e mídia exterior de grande formato — unindo governança de marca global e narrativa visual precisa.',
+            'Mais de uma década dirigindo campanhas, lançamentos automotivos, peças editoriais e mídia exterior. Saber manter o rigor visual em prazos reais é o que continua guiando cada interface digital que eu desenho hoje.',
           deliverables: 'CAMPANHAS · GUIAS GLOBAIS · EDITORIAL · OOH & IMPRESSO'
         }
       }
@@ -1003,12 +948,12 @@
         en: {
           role: 'UX & AI-Powered Product Design Certifications',
           org: 'Google · AI CERTs · IBM',
-          detail: 'Google UX Design Certification, AI CERTs AI-Powered UI/UX Design Certification, and IBM Generative AI for UI/UX Design Certification — uniting user research, Figma systems, and AI-accelerated product workflows.'
+          detail: 'Completed certifications in Google UX Design, AI-Powered UI/UX Design (AI CERTs), and Generative AI for UI/UX (IBM), bringing user research and AI-assisted prototyping directly into my daily workflow.'
         },
         pt: {
           role: 'Certificações em UX & Design de Produto com IA',
           org: 'Google · AI CERTs · IBM',
-          detail: 'Google UX Design Certification, AI CERTs AI-Powered UI/UX Design Certification e IBM Generative AI for UI/UX Design Certification — integrando pesquisa com usuários, sistemas no Figma e fluxos de produto com IA.'
+          detail: 'Certificações em Google UX Design, AI-Powered UI/UX Design (AI CERTs) e Generative AI for UI/UX (IBM), trazendo pesquisa com usuários e prototipação com IA para a minha rotina de trabalho.'
         }
       },
       {
@@ -1017,12 +962,12 @@
         en: {
           role: 'Postgraduate in Innovation & Agility',
           org: 'Gran Faculdade',
-          detail: 'Specialization in agile product delivery, iterative discovery, cross-functional collaboration, and innovation frameworks for digital teams.'
+          detail: 'Focused on how product teams actually ship—iterative discovery, agile workflows, and working smoothly with engineering and product.'
         },
         pt: {
           role: 'Pós-Graduação em Inovação e Agilidade',
           org: 'Gran Faculdade',
-          detail: 'Especialização em entrega ágil de produtos, descoberta iterativa, colaboração multidisciplinar e frameworks de inovação para times digitais.'
+          detail: 'Foco em como times de produto realmente entregam: descoberta iterativa, rituais ágeis e trabalho próximo entre design, produto e engenharia.'
         }
       },
       {
@@ -1031,12 +976,12 @@
         en: {
           role: 'Postgraduate in Strategic Management',
           org: 'Gran Faculdade',
-          detail: 'Specialization in business strategy, organizational alignment, metrics-driven prioritization, and connecting design decisions to measurable outcomes.'
+          detail: 'Studied business strategy and prioritization so design decisions connect to real goals instead of just looking good in isolation.'
         },
         pt: {
           role: 'Pós-Graduação em Gestão Estratégica',
           org: 'Gran Faculdade',
-          detail: 'Especialização em estratégia de negócios, alinhamento organizacional, priorização orientada a métricas e conexão entre decisões de design e resultados.'
+          detail: 'Estudo de estratégia de negócios e priorização para conectar decisões de design a resultados reais, e não só à estética isolada.'
         }
       },
       {
@@ -1046,13 +991,13 @@
           period: '2019 — PRESENT',
           role: 'Art Director',
           org: 'Governo do Distrito Federal — SECOM',
-          detail: 'Leading public-sector visual identity systems (CIC 2022, UnDF, Secretaria de Economia, Clube de Desconto, Fábrica Social) and cross-channel design governance across digital and institutional campaigns.'
+          detail: 'Designing public-sector visual identities and campaign systems used across the city, including Capital Ibero-Americana das Culturas 2022, UnDF, Secretaria de Economia, Clube de Desconto, and Fábrica Social.'
         },
         pt: {
           period: '2019 — ATUAL',
           role: 'Diretor de Arte',
           org: 'Governo do Distrito Federal — SECOM',
-          detail: 'Liderança de sistemas de identidade visual institucional (CIC 2022, UnDF, Secretaria de Economia, Clube de Desconto, Fábrica Social) e governança de design em campanhas digitais e multicanal.'
+          detail: 'Criação de identidades visuais e sistemas de campanha usados em toda a cidade, incluindo Capital Ibero-Americana das Culturas 2022, UnDF, Secretaria de Economia, Clube de Desconto e Fábrica Social.'
         }
       },
       {
@@ -1061,12 +1006,12 @@
         en: {
           role: 'Art Director',
           org: 'G3 Comunicação',
-          detail: 'Directed automotive and retail campaigns under strict international brand guidelines, including Champion Volvo Novo XC60 OOH launches and Volvo Selekt editorial print systems.'
+          detail: 'Directed automotive and retail campaigns under tight global brand guidelines, from the Novo XC60 outdoor launch to the Volvo Selekt print campaign in Brasília.'
         },
         pt: {
           role: 'Diretor de Arte',
           org: 'G3 Comunicação',
-          detail: 'Direção de arte para contas automotivas e varejo sob rigorosos guias globais de marca, incluindo o lançamento OOH do Volvo Novo XC60 e o sistema impresso Volvo Selekt.'
+          detail: 'Direção de arte para campanhas automotivas e de varejo sob guias globais rigorosos, do lançamento OOH do Novo XC60 à campanha impressa Volvo Selekt em Brasília.'
         }
       },
       {
@@ -1075,12 +1020,12 @@
         en: {
           role: 'Graphic Designer',
           org: 'Grupo Voetur',
-          detail: 'Owned visual communication systems, corporate collateral, and multi-brand design deliverables across logistics and corporate travel business units.'
+          detail: "Handled day-to-day visual communication, presentations, and print pieces across the group's logistics and corporate travel brands."
         },
         pt: {
           role: 'Designer Gráfico',
           org: 'Grupo Voetur',
-          detail: 'Responsável por comunicação visual, materiais corporativos e entregas multimarca para as unidades de logística e viagens corporativas do grupo.'
+          detail: 'Comunicação visual do dia a dia, apresentações e peças gráficas para as marcas de logística e viagens corporativas do grupo.'
         }
       },
       {
@@ -1089,12 +1034,12 @@
         en: {
           role: 'Junior Graphic Designer',
           org: 'Agência Comunica',
-          detail: 'Structured multi-column editorial layouts, print production workflows, and national magazine advertising series for institutional clients including CAU/BR.'
+          detail: 'Built multi-column magazine layouts, print production files, and national institutional ad series for clients like CAU/BR.'
         },
         pt: {
           role: 'Designer Gráfico Júnior',
           org: 'Agência Comunica',
-          detail: 'Diagramação editorial em múltiplas colunas, produção gráfica e séries de informes em revistas nacionais para contas institucionais como o CAU/BR.'
+          detail: 'Diagramação de revistas em múltiplas colunas, fechamento de arquivos gráficos e séries nacionais de anúncios institucionais para clientes como o CAU/BR.'
         }
       },
       {
@@ -1103,12 +1048,12 @@
         en: {
           role: 'B.A. in Advertising & Propaganda',
           org: 'UniCEUB (Centro Universitário de Brasília)',
-          detail: 'Foundational training in visual communication, brand strategy, and art direction, complemented by early studio internships at Cáritas Brasileira, Escola Superior da DPU, and Hangar 20.'
+          detail: 'Where I built my foundation in visual communication, typography, and art direction, alongside early design internships at Cáritas Brasileira, Escola Superior da DPU, and Hangar 20.'
         },
         pt: {
           role: 'Bacharelado em Publicidade e Propaganda',
           org: 'UniCEUB (Centro Universitário de Brasília)',
-          detail: 'Formação em comunicação visual, estratégia de marca e direção de arte, complementada por estágios iniciais na Cáritas Brasileira, Escola Superior da DPU e Hangar 20.'
+          detail: 'Onde construí minha base em comunicação visual, tipografia e direção de arte, somada aos primeiros estágios na Cáritas Brasileira, Escola Superior da DPU e Hangar 20.'
         }
       }
     ]
