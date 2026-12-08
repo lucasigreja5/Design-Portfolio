@@ -1,7 +1,7 @@
 # Project Handoff — Lucas Igreja Portfolio
 
 > **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified**.  
-> **Current Version:** `v0.12` (Archived at [`Versions/v0.12/`](./Versions/v0.12/VERSION_INFO.md) & Git tag `v0.12`; prior `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
+> **Current Version:** `v0.12.1` (Archived at [`Versions/v0.12.1/`](./Versions/v0.12.1/VERSION_INFO.md) & Git tag `v0.12.1`; prior `v0.12`, `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
 > **Runtime Requirement:** **Zero build dependencies.** Pure static HTML5 + CSS3 Custom Properties + Vanilla JS (`window.PORTFOLIO_DATA` / `window.PortfolioUI` / `window.PortfolioMotion`) + GSAP CDN with graceful fallback. Works via local HTTP server (`scripts/serve.ps1` / `scripts/serve.sh`), static hosts, or direct `file://`.
 
 ---
@@ -43,14 +43,14 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
-| [`VERSION`](./VERSION) | Active project version (`0.12`) |
+| [`VERSION`](./VERSION) | Active project version (`0.12.1`) |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes and version history (`0.1`, `0.2`, ...) |
 | [`Versions/`](./Versions/README.md) | Immutable runnable release snapshots (`Versions/v0.1/`, ...) & rollback guide |
 | [`css/tokens.css`](./css/tokens.css) | CSS Custom Properties matching `design.md` v2.0 1:1 |
 | [`css/base.css`](./css/base.css) | Reset, `.font-display`, `.font-mono`, `.micro-grid-bg`, sharp focus & reduced-motion guards |
-| [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero (`.hero-media-video` & `4:5` mobile `.hero-media-frame.is-video-active`), About, sticky `01–06` Projects + bespoke covers & `.project-video`, Disciplines band, Career, CTA, Footer |
+| [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero (`.hero-media-video` & `4:5` mobile `.hero-media-frame.is-video-active`), About, sticky `01–05` Projects + bespoke covers & hover-to-play `.project-video`, Disciplines band, Career, CTA, Footer |
 | [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal, `#modalHeroVideo`, `.modal-hero-stage.is-portrait-video`, and `.modal-thumb-play` video badge styles |
-| [`js/data/projects.js`](./js/data/projects.js) | Bilingual product-first `copy` (`en`/`pt`), all 10 Behance projects (`01–06` visible, `sonar-bsb` & `olivias-coffee` Slide `01` desktop + mobile video reels), 3 disciplines, and 8 career rows (4 Experience + 4 Specializations & Degrees) |
+| [`js/data/projects.js`](./js/data/projects.js) | Bilingual product-first `copy` (`en`/`pt`), all 10 Behance projects (`01–05` visible with Champion Volvo consolidated, dual desktop + mobile showcase reels on all 5 active projects), 3 disciplines, and 8 career rows (4 Experience + 4 Specializations & Degrees) |
 | [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
 | [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card & hero video playback (`syncCarouselVideos`, `syncHeroVideo`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |
@@ -63,7 +63,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/hero-ambient.png`](./assets/hero-ambient.png) | Original Figma ambient curve artwork (`146,551` bytes, kept for reference) |
 | [`assets/projects/README.md`](./assets/projects/README.md) | Instructions for swapping bespoke covers with high-res Behance/Figma PNG/WebP exports |
 | [`assets/projects/*-mockup.png`](./assets/projects/) | Bespoke 16:9 3D device, stationery suite (`03–06`), and campaign print (`07–08`) studio mockups |
-| [`assets/projects/videos/`](./assets/projects/videos/) | Dual desktop (`1280×720` `16:9` side-rail) and mobile (`720×900` `4:5` portrait) silent `60fps` H.264 showcase reels with `(max-width: 767px)` auto-switching for `sonar-bsb` (`1.72 MB` desktop / `1.51 MB` mobile, `13.00s`) and `olivias-coffee` (`3.44 MB` desktop / `1.54 MB` mobile, `14.00s` with `"Our Roasts & Flights"` browse scroll) |
+| [`assets/projects/videos/`](./assets/projects/videos/) | Dual desktop (`1280×720` `16:9` side-rail) and mobile (`720×900` `4:5` portrait) silent `60fps` H.264 showcase reels with `(max-width: 767px)` auto-switching across all 5 active projects (`sonar-bsb`, `olivias-coffee`, `gdf-cic`, `gdf-undf`, `champion-volvo`) |
 | [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images & live demo capture across projects `01`–`10` |
 | [`AGENTS.md`](./AGENTS.md) | Permanent workspace engineering, design, and pre-push privacy/secret-scrubbing rules |
 | [`.agents/skills/prepare-handoff/SKILL.md`](./.agents/skills/prepare-handoff/SKILL.md) | Cross-machine handoff routine (docs update, privacy scan, timestamped ZIP, Drive upload) |
@@ -87,7 +87,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 3. **Never Reintroduce Temporary Figma Asset URLs:** Always store images locally in `assets/`. Temporary `figma.com/api/mcp/asset/...` URLs expire after 7 days.
 4. **Dynamic DOM Re-render on Language Toggle:** Calling `toggleLanguage()` in `js/components/portfolio.js` re-renders `[data-i18n]` nodes, project cards, disciplines, footer project links, and any open modal, then calls `PortfolioMotion.refreshSticky()` so the `IntersectionObserver` re-attaches to the newly created `.project-card` elements.
 5. **Versioning Discipline:** Keep every prior `Versions/vX.Y/` directory immutable. When cutting a new version (`0.2`, `0.3`, ...), run `./scripts/release-version.sh <ver> "<summary>"`, update `CHANGELOG.md` and `Versions/README.md`, commit, create an annotated tag (`git tag -a v<ver> -m "..."`), and push via `git push origin main --follow-tags`.
-6. **Non-Destructive Project Visibility Toggle:** Each entry in `PORTFOLIO_DATA.projects` supports `visible: false` (currently set on `gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial`) so projects can be hidden without deleting Behance gallery data or local mockup/asset files. Visible numbering (`01`–`06`) updates dynamically via `getVisibleProjects()` in `js/components/portfolio.js`.
+6. **Non-Destructive Project Visibility Toggle:** Each entry in `PORTFOLIO_DATA.projects` supports `visible: false` (currently set on `gdf-economia`, `gdf-clube`, `gdf-fabrica`, `volvo-selekt`, and `caubr-editorial` after consolidating Volvo content into `05 Champion Volvo`) so projects can be hidden without deleting Behance gallery data or local mockup/asset files. Visible numbering (`01`–`05`) updates dynamically via `getVisibleProjects()` in `js/components/portfolio.js`.
 7. **Secrets, PII & Pre-Push Scrubbing (Mandatory):** Keep `.env` and `.env.local` git-ignored, scrub API keys, OAuth tokens, local home/workplace paths, personal phones, and private Drive URLs from `docs/` and `.agents/` before committing, and always run `scripts/check-sensitive.ps1` (Windows) or `./scripts/check-sensitive.sh` (macOS/Linux) prior to any GitHub push or handoff archive (see [`AGENTS.md`](./AGENTS.md)).
 
 ---

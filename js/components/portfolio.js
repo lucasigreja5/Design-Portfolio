@@ -213,7 +213,9 @@
     const loc = project[currentLang];
     if (project.video && !prefersReducedMotion()) {
       const initialSrc = resolveVideoSrc(project.video, project.videoMobile);
-      return `<video class="project-photo project-video" src="${initialSrc}" data-src-desktop="${project.video}" data-src-mobile="${project.videoMobile || ''}" poster="${project.image || ''}" muted loop playsinline preload="metadata" aria-label="${loc.title}"></video>`;
+      return `
+        <img src="${project.image || ''}" alt="${loc.title}" class="project-photo project-cover-img" loading="lazy" />
+        <video class="project-photo project-video is-hover-video" src="${initialSrc}" data-src-desktop="${project.video}" data-src-mobile="${project.videoMobile || ''}" poster="${project.image || ''}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`;
     }
     if (project.image) {
       return `<img src="${project.image}" alt="${loc.title}" class="project-photo" loading="lazy" />`;
@@ -449,6 +451,30 @@
     stack.querySelectorAll('[data-open-project]').forEach((btn) => {
       btn.addEventListener('click', () => {
         openProjectModal(btn.dataset.openProject, btn);
+      });
+    });
+
+    stack.querySelectorAll('.project-card').forEach((card) => {
+      const hoverVideo = card.querySelector('.project-video.is-hover-video');
+      if (!hoverVideo) return;
+      card.addEventListener('mouseenter', () => {
+        if (prefersReducedMotion() || document.getElementById('caseModalBackdrop')?.classList.contains('is-open')) {
+          return;
+        }
+        card.classList.add('is-video-hover');
+        try {
+          hoverVideo.currentTime = 0;
+        } catch (_err) {
+          // Ignore if metadata is not ready yet
+        }
+        const playPromise = hoverVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('is-video-hover');
+        if (!hoverVideo.paused) hoverVideo.pause();
       });
     });
 
@@ -792,6 +818,7 @@
         const wrappedIdx = ((nextIdx % count) + count) % count;
         const item = project.gallery[wrappedIdx];
         if (!item) return;
+        heroStageEl?.classList.remove('is-hover-preview');
         activeGalleryIdx = wrappedIdx;
         const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
         if (item.type === 'video' && heroVideoEl && !prefersReducedMotion()) {
@@ -835,6 +862,38 @@
       };
 
       showGallerySlide(0);
+
+      if (heroStageEl && heroVideoEl && project.video) {
+        heroStageEl.addEventListener('mouseenter', () => {
+          if (activeGalleryIdx !== 0 || prefersReducedMotion()) return;
+          const videoSrc = resolveVideoSrc(project.video, project.videoMobile);
+          const usePortraitStage = Boolean(project.videoMobile && isMobileVideoMode());
+          heroStageEl.classList.toggle('is-portrait-video', usePortraitStage);
+          if (heroVideoEl.getAttribute('src') !== videoSrc) {
+            heroVideoEl.src = videoSrc;
+          }
+          heroVideoEl.dataset.srcDesktop = project.video || '';
+          heroVideoEl.dataset.srcMobile = project.videoMobile || '';
+          heroVideoEl.poster = project.image || '';
+          heroVideoEl.hidden = false;
+          heroStageEl.classList.add('is-hover-preview');
+          try {
+            heroVideoEl.currentTime = 0;
+          } catch (_err) {
+            // Ignore if metadata is not ready yet
+          }
+          const playPromise = heroVideoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        });
+        heroStageEl.addEventListener('mouseleave', () => {
+          if (!heroStageEl.classList.contains('is-hover-preview')) return;
+          heroStageEl.classList.remove('is-hover-preview', 'is-portrait-video');
+          heroVideoEl.pause();
+          heroVideoEl.hidden = true;
+        });
+      }
 
       thumbBtns.forEach((thumb) => {
         thumb.addEventListener('click', () => {

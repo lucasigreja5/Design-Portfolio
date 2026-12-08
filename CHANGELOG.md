@@ -6,6 +6,22 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.12.1] - 2026-12-08
+
+**Git Tag:** `v0.12.1` · **Archive:** [`./Versions/v0.12.1/`](./Versions/v0.12.1/VERSION_INFO.md)
+
+### Changed
+- **Cover-First + Hover-to-Play Video UX (`css/components.css`, `css/modal.css`, `js/components/portfolio.js`, `js/motion/animations.js`, `js/data/projects.js`):**
+  - Standardized all video projects (`01 Sonar BSB`, `02 Olivia's Coffee Beans`, `03 GDF — CIC 2022`, `04 GDF — UNDF`, `05 Champion Volvo`) on a static Cover-First Slide `01` on both carousel cards and project modals, starting desktop/mobile MP4 playback cleanly on hover (`mouseenter`) and crossfading back on `mouseleave`, while placing full-stage autoplay reels on Slide `02` (`.is-video-thumb` play indicator badge).
+- **Upgraded `04 / GDF — UNDF` Case Study (`assets/projects/gdf-undf-mockup.png`, `assets/projects/behance/gdf-undf/*`, `assets/projects/videos/gdf-undf-reel*.mp4`):**
+  - Replaced cover with a bespoke dark-basalt studio brand-first showcase (`1344×756`), added three `1920×1080` editorial boards covering brand evolution (`FUNAB → UnAD → UnDF`), Brand Manual guidelines, and apparel/stationery rollout, plus dual `9.00s` · `60 fps` Desktop (`1280×720`) and Mobile (`720×900` `4:5`) reels.
+- **Consolidated `05 / CHAMPION VOLVO` (`index.html`, `js/data/projects.js`, `assets/projects/champion-volvo-mockup.png`, `assets/projects/behance/champion-volvo/*`, `assets/projects/videos/champion-volvo-reel*.mp4`):**
+  - Merged `volvo-xc60` and `volvo-selekt` into a single visible entry (`05 / CHAMPION VOLVO`, setting `volvo-selekt` `visible: false` with assets preserved; total visible projects updated to `01–05` in `#stickyCounterTotal`), added a dark-studio consolidated cover (`1344×756`), three `1920×1080` editorial boards, dual `9.00s` · `60 fps` reels, and bumped `index.html` asset cache-bust strings to `?v=0.12.1`.
+- **Upgraded `03 / GDF — CAPITAL IBERO-AMERICANA DAS CULTURAS` (`assets/projects/gdf-cic-mockup.png`, `assets/projects/behance/gdf-cic/*`, `assets/projects/videos/gdf-cic-reel*.mp4`):**
+  - Replaced cover with an UnDF-style dark midnight-navy studio brand board showcase (`1344×756`), added three `1920×1080` boards (Cobogó vs. Athos Bulcão curatorial pitch, 4-lockup system specification, and citywide cultural rollout), and rendered dual `9.00s` · `60 fps` Desktop (`1280×720`) and Mobile (`720×900`) showcase reels.
+
+---
+
 ## [0.12] - 2026-12-08
 
 **Git Tag:** `v0.12` · **Archive:** [`./Versions/v0.12/`](./Versions/v0.12/VERSION_INFO.md)

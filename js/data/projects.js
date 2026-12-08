@@ -258,17 +258,17 @@
         videoMobile: 'assets/projects/videos/sonar-bsb-reel-mobile.mp4',
         gallery: [
           {
+            src: 'assets/projects/sonar-bsb-mockup.png',
+            labelEn: '01 · 3D Product Mockup',
+            labelPt: '01 · Mockup 3D do Produto'
+          },
+          {
             type: 'video',
             src: 'assets/projects/videos/sonar-bsb-reel.mp4',
             mobileSrc: 'assets/projects/videos/sonar-bsb-reel-mobile.mp4',
             poster: 'assets/projects/sonar-bsb-mockup.png',
-            labelEn: '01 · Editorial Showcase Reel',
-            labelPt: '01 · Reel Editorial do Projeto'
-          },
-          {
-            src: 'assets/projects/sonar-bsb-mockup.png',
-            labelEn: '02 · 3D Product Mockup',
-            labelPt: '02 · Mockup 3D do Produto'
+            labelEn: '02 · Editorial Showcase Reel',
+            labelPt: '02 · Reel Editorial do Projeto'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/01-cover.png',
@@ -350,17 +350,17 @@
         videoMobile: 'assets/projects/videos/olivias-coffee-reel-mobile.mp4',
         gallery: [
           {
+            src: 'assets/projects/olivias-coffee-mockup.png',
+            labelEn: '01 · 3D Product Mockup',
+            labelPt: '01 · Mockup 3D do Produto'
+          },
+          {
             type: 'video',
             src: 'assets/projects/videos/olivias-coffee-reel.mp4',
             mobileSrc: 'assets/projects/videos/olivias-coffee-reel-mobile.mp4',
             poster: 'assets/projects/olivias-coffee-mockup.png',
-            labelEn: '01 · Editorial Showcase Reel',
-            labelPt: '01 · Reel Editorial do Projeto'
-          },
-          {
-            src: 'assets/projects/olivias-coffee-mockup.png',
-            labelEn: '02 · 3D Product Mockup',
-            labelPt: '02 · Mockup 3D do Produto'
+            labelEn: '02 · Editorial Showcase Reel',
+            labelPt: '02 · Reel Editorial do Projeto'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/01-desktop-hero.png',
@@ -450,16 +450,36 @@
         year: '2022',
         behanceUrl: 'https://www.behance.net/gallery/258989415/GDF-Logomarca-Capital-Ibero-Americana-das-Culturas',
         image: 'assets/projects/gdf-cic-mockup.png',
+        video: 'assets/projects/videos/gdf-cic-reel.mp4',
+        videoMobile: 'assets/projects/videos/gdf-cic-reel-mobile.mp4',
         gallery: [
           {
             src: 'assets/projects/gdf-cic-mockup.png',
-            labelEn: '01 · Stationery Suite Mockup',
-            labelPt: '01 · Mockup de Papelaria'
+            labelEn: '01 · Brand Identity Showcase',
+            labelPt: '01 · Apresentação da Identidade'
           },
           {
-            src: 'assets/projects/behance/gdf-cic/01-brand-board.png',
-            labelEn: '02 · Identity Presentation Board',
-            labelPt: '02 · Prancha de Identidade'
+            type: 'video',
+            src: 'assets/projects/videos/gdf-cic-reel.mp4',
+            mobileSrc: 'assets/projects/videos/gdf-cic-reel-mobile.mp4',
+            poster: 'assets/projects/gdf-cic-mockup.png',
+            labelEn: '02 · Editorial Showcase Reel',
+            labelPt: '02 · Reel Editorial do Projeto'
+          },
+          {
+            src: 'assets/projects/behance/gdf-cic/02-concept-exploration.png',
+            labelEn: '03 · Concept Exploration — Cobogó vs. Athos Bulcão',
+            labelPt: '03 · Exploração Conceitual — Cobogó vs. Athos Bulcão'
+          },
+          {
+            src: 'assets/projects/behance/gdf-cic/03-brand-system-lockups.png',
+            labelEn: '04 · Official Brand System & Lockups',
+            labelPt: '04 · Sistema Oficial e Assinaturas'
+          },
+          {
+            src: 'assets/projects/behance/gdf-cic/04-cultural-applications.png',
+            labelEn: '05 · Pattern System & Cultural Rollout',
+            labelPt: '05 · Padrão Gráfico e Aplicações Culturais'
           }
         ],
         coverStyle: 'gdf-cic',
@@ -471,11 +491,11 @@
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Brasília’s 2022 designation as Ibero-American Capital of Cultures required a unified official emblem capable of representing dozens of cultural institutions, public events, and international diplomatic partners throughout the year.',
+            'Brasília’s 2022 UCCI designation as Ibero-American Capital of Cultures required an official emblem capable of uniting film showcases, book fairs, museum exhibitions, performing arts, and international diplomatic institutions under one cohesive civic signature.',
           approach:
-            'Built a modular identity system pairing a bold BSB 2022 typographic lockup with a geometric tile band inspired by Athos Bulcão’s modernist panels. High-contrast blue-and-white rules ensured instant legibility across horizontal, stacked, monochrome, and reversed applications.',
+            'Pitched two modernist visual directions rooted in Brasília’s architectural heritage — a fine concrete cobogó geometric study and the winning system pairing a bold BSB 2022 block with Athos Bulcão’s modular azulejo pattern band across four positive and civic-cobalt reversed lockups.',
           outcome:
-            'Selected as the winning official mark by the curatorial committee and rolled out across cultural programming, stage graphics, digital channels, and international institutional communications.'
+            'Selected unanimously as the official mark by the curatorial committee and extended into continuous exhibition friezes, cultural merchandise, press and curatorial credentials, civic venue wayfinding, and international institutional communications.'
         },
         pt: {
           title: 'GDF — CAPITAL IBERO-AMERICANA DAS CULTURAS',
@@ -484,11 +504,11 @@
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'O título de Brasília como Capital Ibero-Americana das Culturas 2022 exigia um sistema visual oficial capaz de unificar dezenas de equipamentos culturais, eventos públicos e parceiros diplomáticos internacionais ao longo de todo o ano.',
+            'A designação oficial de Brasília pela UCCI como Capital Ibero-Americana das Culturas 2022 exigia uma identidade visual capaz de unificar mostras de cinema, feiras do livro, exposições, espetáculos culturais e parceiros diplomáticos internacionais sob uma mesma assinatura cívica.',
           approach:
-            'Estruturado em um sistema modular que une o bloco tipográfico BSB 2022 a uma faixa geométrica inspirada nos painéis de Athos Bulcão. A paleta de alto contraste em azul e branco garantiu leitura imediata em versões horizontal, vertical, monocromática e negativa.',
+            'Foram desenvolvidas duas rotas modernistas inspiradas na arquitetura de Brasília — um estudo linear baseado nos cobogós de concreto e a proposta vencedora, que combina o bloco BSB 2022 a uma faixa modular inspirada nos azulejos de Athos Bulcão em quatro assinaturas positivas e negativas em azul cívico.',
           outcome:
-            'Escolhida como marca oficial vencedora pelo comitê curatorial e aplicada na programação cultural, cenografia, canais digitais e comunicação institucional internacional.'
+            'Escolhida como marca oficial pelo comitê curatorial e desdobrada em faixas modulares para eventos, ecobags e catálogos expositivos, credenciais curatoriais, sinalização de equipamentos culturais e comunicação institucional internacional.'
         }
       },
       {
@@ -499,45 +519,65 @@
         year: '2021',
         behanceUrl: 'https://www.behance.net/gallery/126763223/GDF-Logomarca-Universidade-do-Distrito-Federal-UnDF',
         image: 'assets/projects/gdf-undf-mockup.png',
+        video: 'assets/projects/videos/gdf-undf-reel.mp4',
+        videoMobile: 'assets/projects/videos/gdf-undf-reel-mobile.mp4',
         gallery: [
           {
             src: 'assets/projects/gdf-undf-mockup.png',
-            labelEn: '01 · Stationery Suite Mockup',
-            labelPt: '01 · Mockup de Papelaria'
+            labelEn: '01 · Brand Identity Showcase',
+            labelPt: '01 · Apresentação da Identidade'
           },
           {
-            src: 'assets/projects/behance/gdf-undf/01-brand-board.png',
-            labelEn: '02 · Identity Presentation Board',
-            labelPt: '02 · Prancha de Identidade'
+            type: 'video',
+            src: 'assets/projects/videos/gdf-undf-reel.mp4',
+            mobileSrc: 'assets/projects/videos/gdf-undf-reel-mobile.mp4',
+            poster: 'assets/projects/gdf-undf-mockup.png',
+            labelEn: '02 · Editorial Showcase Reel',
+            labelPt: '02 · Reel Editorial do Projeto'
+          },
+          {
+            src: 'assets/projects/behance/gdf-undf/02-evolution-board.png',
+            labelEn: '03 · Brand Evolution (FUNAB → UnAD → UnDF)',
+            labelPt: '03 · Evolução da Marca (FUNAB → UnAD → UnDF)'
+          },
+          {
+            src: 'assets/projects/behance/gdf-undf/03-manual-guidelines.png',
+            labelEn: '04 · Brand Manual — Grid, Palette & Typography',
+            labelPt: '04 · Manual da Marca — Grid, Cores & Tipografia'
+          },
+          {
+            src: 'assets/projects/behance/gdf-undf/04-merch-showcase.jpg',
+            labelEn: '05 · Institutional Apparel & Merchandise',
+            labelPt: '05 · Vestuário & Produtos Institucionais'
           }
         ],
         coverStyle: 'gdf-undf',
-        tools: ['Adobe Illustrator', 'Brand Systems', 'Typography'],
+        tools: ['Adobe Illustrator', 'Adobe InDesign', 'Adobe Photoshop', 'Brand Guidelines'],
         en: {
           title: 'GDF — UNDF',
-          subtitle: 'Founding Visual Identity for a Public University',
+          subtitle: 'Brand Evolution, Guidelines & Rollout (FUNAB → UnAD → UnDF)',
           categoryLabel: 'BRAND SYSTEM',
           era: '2019–2022 · BRAND SYSTEMS',
           role: 'Art Director (GDF / SECOM)',
           context:
-            'Launching the Federal District’s first state-level public university (UnDF) demanded a founding identity built to last decades—balancing institutional authority with modern academic momentum across digital and physical touchpoints.',
+            'Originally initiated as a rebrand for FUNAB (Open University Foundation) and evolving through multiple visual studies into the interim UnAD name before solidifying as the permanent public university of the Federal District (UnDF), the project demanded an enduring visual system spanning governance and physical campus rollout.',
           approach:
-            'Constructed a scalable geometric mark of three forward-pointing chevron modules graduating from deep navy to sky blue to represent progression, open knowledge, and public pillars, anchored by clean, authoritative sans-serif typography.',
+            'Iterated from isometric book concepts and geometric mosaic tests before locking a scalable mark of three forward-pointing chevron modules in a graduated navy-to-sky civic palette.',
           outcome:
-            'Adopted as the university’s permanent institutional identity system, scaling cleanly from web portals and digital badges to campus wayfinding, stationery, and academic publications.'
+            'Delivered the full end-to-end institutional implementation: production-ready stationery collateral (folder, A4 letterhead, envelopes, ID badge, business cards) alongside custom-embroidered campus apparel.'
         },
         pt: {
           title: 'GDF — UNDF',
-          subtitle: 'Identidade Fundadora de Universidade Pública',
+          subtitle: 'Evolução de Marca, Manual & Papelaria (FUNAB → UnAD → UnDF)',
           categoryLabel: 'SISTEMA DE MARCA',
           era: '2019–2022 · SISTEMAS DE MARCA',
           role: 'Diretor de Arte (GDF / SECOM)',
           context:
-            'A criação da primeira universidade pública distrital (UnDF) exigia uma identidade fundadora feita para durar décadas — equilibrando solidez institucional e visão acadêmica contemporânea em pontos de contato digitais e físicos.',
+            'Iniciado originalmente como o redesign da FUNAB e passando por sucessivos estudos visuais até a nomenclatura intermediária UnAD antes de se consolidar como a Universidade do Distrito Federal (UnDF), o projeto exigia um sistema visual completo capaz de unir governança institucional e presença física de campus.',
           approach:
-            'Desenvolvido com um símbolo geométrico escalável de três módulos em chevron apontando à frente, do azul-marinho ao azul-celeste, representando progresso, ensino e pilares públicos junto a uma tipografia sem serifa limpa e estruturada.',
+            'Evoluiu de conceitos com livros isométricos e mosaicos geométricos até consolidar o símbolo de três módulos em chevron em azul institucional degradê.',
           outcome:
-            'Adotada como sistema oficial permanente da instituição, operando com consistência de portais digitais e selos até sinalização de campus, papelaria e publicações acadêmicas.'
+            'Entregou todo o desdobramento institucional pronto para produção: enxoval completo de papelaria (pasta, timbrado A4, envelopes, crachá e cartão de visitas) e linha de vestuário acadêmico com aplicação bordada e estampada.'
         }
       },
       {
@@ -699,51 +739,76 @@
         category: 'editorial',
         year: '2018',
         behanceUrl: 'https://www.behance.net/gallery/116386015/Champion-Volvo-Novo-XC60',
-        image: 'assets/projects/volvo-xc60-mockup.png',
+        image: 'assets/projects/champion-volvo-mockup.png',
+        video: 'assets/projects/videos/champion-volvo-reel.mp4',
+        videoMobile: 'assets/projects/videos/champion-volvo-reel-mobile.mp4',
         gallery: [
           {
-            src: 'assets/projects/volvo-xc60-mockup.png',
-            labelEn: '01 · Campaign Print Mockup',
-            labelPt: '01 · Mockup de Campanha Impressa'
+            src: 'assets/projects/champion-volvo-mockup.png',
+            labelEn: '01 · Campaign & Print Mockup',
+            labelPt: '01 · Mockup de Campanha & Impresso'
+          },
+          {
+            type: 'video',
+            src: 'assets/projects/videos/champion-volvo-reel.mp4',
+            mobileSrc: 'assets/projects/videos/champion-volvo-reel-mobile.mp4',
+            poster: 'assets/projects/champion-volvo-mockup.png',
+            labelEn: '02 · Editorial Showcase Reel',
+            labelPt: '02 · Reel Editorial do Projeto'
+          },
+          {
+            src: 'assets/projects/behance/champion-volvo/01-xc60-ooh-board.png',
+            labelEn: '03 · Novo XC60 — Launch Campaign & Monumental OOH',
+            labelPt: '03 · Novo XC60 — Campanha de Lançamento & OOH'
           },
           {
             src: 'assets/projects/behance/volvo-xc60/01-ooh-campaign.png',
-            labelEn: '02 · Monumental OOH Artwork',
-            labelPt: '02 · Peça OOH Monumental'
+            labelEn: '04 · Novo XC60 — Full OOH Empena Artwork',
+            labelPt: '04 · Novo XC60 — Peça OOH Monumental'
+          },
+          {
+            src: 'assets/projects/behance/champion-volvo/02-selekt-front-spread.png',
+            labelEn: '05 · Volvo Selekt — Brasília Architectural Flyers',
+            labelPt: '05 · Volvo Selekt — Panfletos Brasília Design'
+          },
+          {
+            src: 'assets/projects/behance/champion-volvo/03-selekt-detail-verso.png',
+            labelEn: '06 · Volvo Selekt — Print System & Certified Reverse',
+            labelPt: '06 · Volvo Selekt — Sistema Impresso & Verso'
           }
         ],
         coverStyle: 'volvo-xc60',
-        tools: ['Adobe Photoshop', 'Adobe Illustrator', 'OOH & Print'],
+        tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'OOH & Print'],
         en: {
-          title: 'CHAMPION VOLVO — NOVO XC60',
-          subtitle: 'Regional Launch Campaign & Monumental OOH',
-          categoryLabel: 'ART DIRECTION & OOH',
+          title: 'CHAMPION VOLVO',
+          subtitle: 'Novo XC60 Launch OOH & Volvo Selekt Print System',
+          categoryLabel: 'ART DIRECTION & PRINT',
           era: '2015–2018 · CAMPAIGNS & PRINT',
           role: 'Art Director (G3 Comunicação)',
           context:
-            'Regional launch campaign for the next-generation Volvo XC60, translating Volvo’s global Scandinavian brand system across dealership collateral and a monumental outdoor building wrap (empena) at Park Shopping.',
+            'Regional dealership and launch campaigns for Champion Volvo in Brasília spanning both the next-generation Novo XC60 outdoor rollout (Park Shopping building wrap) and the Volvo Selekt certified pre-owned program—each demanding strict fidelity to Volvo’s global Scandinavian equity.',
           approach:
-            'Maintained strict adherence to Volvo’s international grid, typography, and color guidelines—balancing moody slate automotive photography with tight condensed display copy ("O carro que dirige com você") engineered for split-second readability from highway distance.',
+            'Built oversized OOH visual hierarchy balancing moody night automotive photography with condensed highway-legible display typography ("O carro que dirige com você"), paired with a two-variant Selekt editorial flyer system framing the V40 and XC40 against Brasília modernist landmarks (National Congress and National Museum) and a structured Approved Used Cars reverse.',
           outcome:
-            'Delivered high-impact urban presence and consistent brand governance across oversized out-of-home formats and point-of-sale materials.'
+            'Unified flagship launch presence and dealership print collateral under one disciplined brand system—delivering high-impact urban visibility while elevating certified pre-owned communication to luxury editorial standards.'
         },
         pt: {
-          title: 'CHAMPION VOLVO — NOVO XC60',
-          subtitle: 'Campanha de Lançamento & Mídia OOH Monumental',
-          categoryLabel: 'DIREÇÃO DE ARTE & OOH',
+          title: 'CHAMPION VOLVO',
+          subtitle: 'Lançamento Novo XC60 (OOH) & Sistema Impresso Volvo Selekt',
+          categoryLabel: 'DIREÇÃO DE ARTE & IMPRESSO',
           era: '2015–2018 · CAMPANHAS & IMPRESSO',
           role: 'Diretor de Arte (G3 Comunicação)',
           context:
-            'Campanha de lançamento regional para a nova geração do Volvo XC60, traduzindo o sistema global da marca escandinava em materiais de concessionária e em uma grande empena externa no Park Shopping.',
+            'Campanhas regionais da concessionária Champion Volvo em Brasília reunindo o lançamento do Novo XC60 (com grande empena externa no Park Shopping) e o programa de seminovos certificados Volvo Selekt — exigindo rigor total às diretrizes globais da marca escandinava.',
           approach:
-            'Aplicou rigorosamente o grid, a tipografia e as diretrizes globais da Volvo — equilibrando fotografia automotiva em tons de ardósia com títulos condensados ("O carro que dirige com você") calibrados para leitura instantânea à distância.',
+            'Equilibrou fotografia automotiva noturna em tons de ardósia com títulos condensados calibrados para leitura em grande formato ("O carro que dirige com você"), além de um sistema editorial em duas variações de frente posicionando o V40 e o XC40 diante de marcos modernistas de Brasília (Congresso Nacional e Museu Nacional) e verso estruturado de especificações.',
           outcome:
-            'Garantiu forte impacto urbano em mídia exterior de grande formato e consistência de marca no ponto de venda.'
+            'Consolidou presença urbana de alto impacto e material impresso de concessionária sob um sistema visual coeso, preservando o posicionamento premium escandinavo tanto no lançamento quanto no programa de seminovos certificados.'
         }
       },
       {
         id: 'volvo-selekt',
-        visible: true,
+        visible: false,
         index: '09',
         category: 'editorial',
         year: '2018',

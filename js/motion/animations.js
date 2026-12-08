@@ -152,18 +152,13 @@
 
     function syncCarouselVideos() {
       const canPlay = isProjectsInView && !isModalOpen && !document.hidden && !prefersReducedMotion();
-      const activeIdx = currentIdx();
-      cards.forEach((card, i) => {
+      cards.forEach((card) => {
         const video = card.querySelector('.project-video');
         if (!video) return;
-        if (canPlay && i === activeIdx) {
-          if (video.paused) {
-            const playPromise = video.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-              playPromise.catch(() => {});
-            }
-          }
-        } else if (!video.paused) {
+        if (!canPlay) {
+          card.classList.remove('is-video-hover');
+          if (!video.paused) video.pause();
+        } else if (!card.classList.contains('is-video-hover') && !video.paused) {
           video.pause();
         }
       });
@@ -219,6 +214,7 @@
         projectsObserver = null;
       }
       cards.forEach((card) => {
+        card.classList.remove('is-video-hover');
         const video = card.querySelector('.project-video');
         if (video && !video.paused) video.pause();
       });
