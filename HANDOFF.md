@@ -1,7 +1,7 @@
 # Project Handoff — Lucas Igreja Portfolio
 
 > **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified**.  
-> **Current Version:** `v0.11` (Archived at [`Versions/v0.11/`](./Versions/v0.11/VERSION_INFO.md) & Git tag `v0.11`; prior `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
+> **Current Version:** `v0.12` (Archived at [`Versions/v0.12/`](./Versions/v0.12/VERSION_INFO.md) & Git tag `v0.12`; prior `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
 > **Runtime Requirement:** **Zero build dependencies.** Pure static HTML5 + CSS3 Custom Properties + Vanilla JS (`window.PORTFOLIO_DATA` / `window.PortfolioUI` / `window.PortfolioMotion`) + GSAP CDN with graceful fallback. Works via local HTTP server (`scripts/serve.ps1` / `scripts/serve.sh`), static hosts, or direct `file://`.
 
 ---
@@ -43,14 +43,14 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
-| [`VERSION`](./VERSION) | Active project version (`0.11`) |
+| [`VERSION`](./VERSION) | Active project version (`0.12`) |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes and version history (`0.1`, `0.2`, ...) |
 | [`Versions/`](./Versions/README.md) | Immutable runnable release snapshots (`Versions/v0.1/`, ...) & rollback guide |
 | [`css/tokens.css`](./css/tokens.css) | CSS Custom Properties matching `design.md` v2.0 1:1 |
 | [`css/base.css`](./css/base.css) | Reset, `.font-display`, `.font-mono`, `.micro-grid-bg`, sharp focus & reduced-motion guards |
 | [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero (`.hero-media-video` & `4:5` mobile `.hero-media-frame.is-video-active`), About, sticky `01–06` Projects + bespoke covers & `.project-video`, Disciplines band, Career, CTA, Footer |
 | [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal, `#modalHeroVideo`, `.modal-hero-stage.is-portrait-video`, and `.modal-thumb-play` video badge styles |
-| [`js/data/projects.js`](./js/data/projects.js) | Bilingual `copy` (`en`/`pt`), all 10 Behance projects (`01–06` visible, `sonar-bsb` & `olivias-coffee` Slide `01` desktop + mobile video reels), 3 disciplines, and 6 career evolution milestones |
+| [`js/data/projects.js`](./js/data/projects.js) | Bilingual product-first `copy` (`en`/`pt`), all 10 Behance projects (`01–06` visible, `sonar-bsb` & `olivias-coffee` Slide `01` desktop + mobile video reels), 3 disciplines, and 8 career rows (4 Experience + 4 Specializations & Degrees) |
 | [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
 | [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card & hero video playback (`syncCarouselVideos`, `syncHeroVideo`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |

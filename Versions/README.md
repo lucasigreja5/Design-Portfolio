@@ -7,7 +7,7 @@ This folder preserves immutable, runnable snapshots of every released version of
 ## How Versioning Works
 
 - **Repository Root (`/`):** Always holds the active, deployable website so `http://localhost:4173/` and GitHub Pages (`/`) always serve the latest release.
-- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.11`).
+- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.12`).
 - **Release History ([`../CHANGELOG.md`](../CHANGELOG.md)):** Records what changed in each version.
 - **Version Archives (`Versions/vX.Y/`):** Frozen snapshots of the deployable site at each release milestone.
 - **GitHub Sync (Annotated Tags):** Every release has a matching Git tag (`v0.1`, `v0.2`, ...) visible in GitHub's **Tags / Releases** view.
@@ -26,6 +26,7 @@ Excluded from snapshots: `.git/`, `Versions/` (prevents recursion), `docs/`, `sc
 
 | Version | Date | Archive | Git Tag | Summary |
 | :--- | :--- | :--- | :--- | :--- |
+| **v0.12** | 2026-12-08 | [`./v0.12/`](./v0.12/VERSION_INFO.md) | `v0.12` | Product-first bilingual (`EN / PT-BR`) copy overhaul across Hero, About, all 10 Case Studies, Disciplines, Closing CTA, and 4-row `SPECIALIZATIONS & DEGREES` (Google UX, AI CERTs, IBM GenAI, 2x Gran Faculdade postgrads), plus `.hero-headline` 2-line Desktop clamp fix |
 | **v0.11** | 2026-12-07 | [`./v0.11/`](./v0.11/VERSION_INFO.md) | `v0.11` | Dual desktop (`1280×720`) & mobile (`720×900` `4:5`) `12.00s` · `60 fps` 3D isometric multi-screen Hero Banner showreels (all 6 live projects animated) with `object-fit: cover`, `(max-width: 767px)` switching, and `IntersectionObserver` control |
 | **v0.10** | 2026-12-07 | [`./v0.10/`](./v0.10/VERSION_INFO.md) | `v0.10` | Editorial MP4 showcase reels for Sonar BSB and Olivia's Coffee Beans, smart carousel/modal playback, reduced-motion fallback, and HTTP 206 Range server support |
 | **v0.9.6** | 2026-11-25 | [`./v0.9.6/`](./v0.9.6/VERSION_INFO.md) | `v0.9.6` | Usability, stability, accessibility, PT parity, scroll-lock, and mobile modal/touch polish ahead of v0.10 |

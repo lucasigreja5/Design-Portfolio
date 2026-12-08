@@ -371,12 +371,12 @@
 .hero-headline {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.6rem, 8.7vw, 8.25rem);
+  font-size: clamp(2.6rem, 7.2vw, 7rem);
   line-height: var(--leading-hero);
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--text-primary);
-  max-width: 1160px;
+  max-width: 100%;
 }
 
 .hero-line {

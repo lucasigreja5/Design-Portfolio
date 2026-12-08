@@ -6,6 +6,24 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.12] - 2026-12-08
+
+**Git Tag:** `v0.12` · **Archive:** [`./Versions/v0.12/`](./Versions/v0.12/VERSION_INFO.md)
+
+### Changed
+- **Product-First Bilingual Copy Overhaul (`index.html`, `js/data/projects.js` — `EN` & `PT-BR`):**
+  - Updated primary Hero headline to **`PRODUCT DESIGN / & VISUAL SYSTEMS`** (`EN`) and **`DESIGN DE PRODUTO / & SISTEMAS VISUAIS`** (`PT-BR`), matching updated page `<title>`, `<meta name="description">`, and OpenGraph tags (`?v=0.12` cache-bust).
+  - Rewrote the `#about` statement in confident first-person voice positioning Lucas Igreja as a Product & UI/UX Designer backed by 12+ years of brand systems and art direction, highlighting structured UI, interactive Figma prototypes, and AI-accelerated front-end builds for global product teams.
+  - Updated the Closing CTA (`#contact`) to **`LOOKING FOR A PRODUCT DESIGNER WITH BRAND CRAFT? LET'S TALK.`** (`EN`) / **`PROCURANDO UM PRODUCT DESIGNER COM RIGOR VISUAL? VAMOS CONVERSAR.`** (`PT-BR`), aligned footer bio, modal evolution subtitle, and all three Disciplines descriptions (`UI/UX Design`, `Brand Identity`, `Art Direction`).
+  - Reframed all 10 case studies (`01 Sonar BSB`, `02 Olivia's Coffee Beans`, `GDF` brand systems, `Champion Volvo` OOH/print systems, and `CAU/BR` editorial series) with crisp flowing narrative copy emphasizing end-to-end product architecture → AI-assisted live builds for `01`–`02` and scalable design-system/guideline rigor for `03`–`10`.
+- **Career Credentials Update (`js/data/projects.js`):**
+  - Tightened the 4 `PROFESSIONAL EXPERIENCE` rows (adding `CIC 2022` under `GDF — SECOM`).
+  - Upgraded `SPECIALIZATIONS & DEGREES` to 4 balanced rows: `2026` **UX & AI-Powered Product Design Certifications** (`Google UX Design`, `AI CERTs AI-Powered UI/UX Design`, `IBM Generative AI for UI/UX Design`), `2024 — 2026` **Postgraduate in Innovation & Agility** (`Gran Faculdade`), `2024 — 2026` **Postgraduate in Strategic Management** (`Gran Faculdade`), and `2010 — 2013` **B.A. in Advertising & Propaganda** (`UniCEUB`).
+- **Responsive Hero Typography Lock (`css/components.css`):**
+  - Expanded `.hero-headline` `max-width` from `1160px` to `100%` and tuned `font-size` to `clamp(2.6rem, 7.2vw, 7rem)` so both `EN` and `PT-BR` headlines lock cleanly onto 2 lines on Desktop (`1440×900`) while keeping balanced 4-line wrapping and zero overflow on Mobile (`390×844`).
+
+---
+
 ## [0.11] - 2026-12-07
 
 **Git Tag:** `v0.11` · **Archive:** [`./Versions/v0.11/`](./Versions/v0.11/VERSION_INFO.md)
