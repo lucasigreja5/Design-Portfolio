@@ -1,7 +1,7 @@
 # Conversation History & Design Decisions Log
 
 > **Project:** Lucas Igreja — Graphic Design & UI/UX Portfolio  
-> **Timeframe:** 2026-11-17 to 2026-12-04  
+> **Timeframe:** 2026-11-17 to 2026-12-09  
 > **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (sanitized user & assistant turns)
 
 This document preserves the full chronological context, audits, user feedback, and architectural decisions that shaped the portfolio so work can resume seamlessly on any machine.
@@ -244,6 +244,16 @@ This document preserves the full chronological context, audits, user feedback, a
 ### `v1.0` — Public Launch (`#about` Portrait & QA Cleanup)
 - **`#about` `4:5` Portrait (`assets/about-portrait.jpg`, `index.html`):** Integrated the candid high-contrast B&W portrait into `.about-portrait-frame`, replacing the `PORTRAIT · 4:5` placeholder and removing `assets/ProfilePicture/`.
 - **QA Cleanup & Public Release (`index.html`, `VERSION`, `CHANGELOG.md`, `Versions/v1.0/`):** Removed `js/dev/viewport-toggle.js`, bumped `?v=1.0`, verified live on `http://localhost:4173/` (`0` errors, `0px` overflow), passed `scripts/check-sensitive.ps1`, archived `Versions/v1.0/`, tagged `v1.0`, and pushed `main --follow-tags`.
+
+### GitHub Pages Custom Domain (`CNAME`) & HTTPS DNS Setup (`f359634`)
+- **HTTPS Readiness Audit & `CNAME` (`CNAME`, `index.html`, `design-system.html`, `css/*.css`, `js/**/*.js`):** Confirmed zero mixed-content `http://` or protocol-relative `//` URLs across the codebase and added `CNAME` (`lucas-igreja.me`) at the repository root (`scripts/check-sensitive.ps1` `[PASS]`, committed locally as `f359634`).
+- **Registrar DNS Troubleshooting:** Diagnosed GitHub Pages `InvalidCNAMEError` (`www.lucas-igreja.me` pointing to `lucas-igreja.me` instead of `lucasigreja5.github.io`) and HTTPS unavailability (GoDaddy `Parked` `A` record + leftover `HTTPS` record); verified against the authoritative registrar nameserver that `lucas-igreja.me` resolves solely to the four GitHub Pages IPs (`185.199.108.153`–`.111.153`).
+
+---
+
+## Session 13 (2026-12-09 Evening, Windows) — Cross-Machine Handoff Sync
+
+- **Handoff Refresh (`HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, `docs/history/conversation_log.json`):** Updated `HANDOFF.md` (`VERSION` `1.0`, `?v=1.0`, `CNAME`, `assets/about-portrait.jpg`), documented the `CNAME` + DNS verification work, and re-exported the sanitized `docs/history/conversation_log.json` through the end of the `v1.0` / custom-domain session.
 
 
 
