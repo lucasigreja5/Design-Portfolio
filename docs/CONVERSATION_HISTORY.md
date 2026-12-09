@@ -241,6 +241,10 @@ This document preserves the full chronological context, audits, user feedback, a
 - **Upgraded 3D Isometric Hero Banner Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`, `assets/hero-banner.png`, `index.html`):** Re-rendered `12.00s` · `60 fps` desktop (`1280×720`, `4.39 MB`) and mobile (`720×900`, `3.22 MB`) showreels plus `2560×1440` poster (`?v=0.13.1`), converting `6` additional floating decks into multi-state animations (`13/17` animated desktop, `12/16` mobile) with Light-Mode `Sonar BSB`, new `CIC`/`UnDF`/`Champion Volvo` studio covers, and cycling `v0.12.1`–`v0.13` editorial boards.
 - **UI/UX-First Bilingual Copy & Wordmark (`index.html`, `js/data/projects.js`):** Updated headline to `UI/UX DESIGN & VISUAL SYSTEMS` (`EN`) / `UI/UX DESIGN & SISTEMAS VISUAIS` (`PT-BR`), aligned metadata, `#about` bio, footer bio, certifications, and project labels around `UI/UX Designer`, and updated `.brand-wordmark` to `LUCAS-IGREJA.ME`; verified live (`0` errors, `0px` overflow), passed `scripts/check-sensitive.ps1`, archived `Versions/v0.13.1/`, tagged `v0.13.1`, and pushed `main --follow-tags`.
 
+### `v1.0` — Public Launch (`#about` Portrait & QA Cleanup)
+- **`#about` `4:5` Portrait (`assets/about-portrait.jpg`, `index.html`):** Integrated the candid high-contrast B&W portrait into `.about-portrait-frame`, replacing the `PORTRAIT · 4:5` placeholder and removing `assets/ProfilePicture/`.
+- **QA Cleanup & Public Release (`index.html`, `VERSION`, `CHANGELOG.md`, `Versions/v1.0/`):** Removed `js/dev/viewport-toggle.js`, bumped `?v=1.0`, verified live on `http://localhost:4173/` (`0` errors, `0px` overflow), passed `scripts/check-sensitive.ps1`, archived `Versions/v1.0/`, tagged `v1.0`, and pushed `main --follow-tags`.
+
 
 
 

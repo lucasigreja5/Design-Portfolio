@@ -6,6 +6,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.0] - 2026-12-09
+
+**Git Tag:** `v1.0` · **Archive:** [`./Versions/v1.0/`](./Versions/v1.0/VERSION_INFO.md)
+
+### Changed
+- **Real `#about` `4:5` Portrait (`assets/about-portrait.jpg`, `index.html`):**
+  - Integrated the candid high-contrast monochrome (`grayscale(100%) contrast(1.06)`) portrait into `.about-portrait-frame`, replacing the `PORTRAIT · 4:5` placeholder and removing the unused `assets/ProfilePicture/` source folder.
+- **Pre-v1.0 QA Cleanup & Production Asset Versioning (`index.html`, `VERSION`):**
+  - Removed `<script defer src="js/dev/viewport-toggle.js"></script>` and deleted `js/dev/viewport-toggle.js` so the floating QA viewport switcher is no longer rendered in production.
+  - Bumped CSS/JS asset query parameters to `?v=1.0` and updated `VERSION` to `1.0`.
+
+---
+
 ## [0.13.1] - 2026-12-09
 
 **Git Tag:** `v0.13.1` · **Archive:** [`./Versions/v0.13.1/`](./Versions/v0.13.1/VERSION_INFO.md)
