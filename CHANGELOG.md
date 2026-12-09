@@ -6,6 +6,21 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.13.1] - 2026-12-09
+
+**Git Tag:** `v0.13.1` · **Archive:** [`./Versions/v0.13.1/`](./Versions/v0.13.1/VERSION_INFO.md)
+
+### Changed
+- **Upgraded Animated `60 fps` 3D Isometric Hero Banner Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`, `assets/hero-banner.png`, `index.html`):**
+  - Expanded animated screen ratio to `13/17` cards on Desktop (`1280×720`, `4.39 MB`, `12.00s`, `60/1 fps`) and `12/16` cards on Mobile (`720×900`, `3.22 MB`, `12.00s`, `60/1 fps`) plus a `2560×1440` Frame-0 poster (`?v=0.13.1`).
+  - Integrated Light-Mode `Sonar BSB` flows (`01–08`), new `v0.12.1` dark-studio covers for `GDF CIC 2022`, `GDF UnDF`, and `Champion Volvo`, and synchronized cycling decks for `v0.12.1`–`v0.13` desktop and portrait editorial boards.
+- **UI/UX-First Bilingual Positioning (`index.html`, `js/data/projects.js` — `EN` & `PT-BR`):**
+  - Updated the Hero headline to **`UI/UX DESIGN / & VISUAL SYSTEMS`** (`EN`) and **`UI/UX DESIGN / & SISTEMAS VISUAIS`** (`PT-BR`), along with `<title>`, OpenGraph/meta descriptions, `#about` bio, footer bio, `modal.evolutionSubtitle`, `disciplines[0].deliverables`, `evolution[0]` certifications, and `01 Sonar BSB` / `02 Olivia's Coffee Beans` category/role/era metadata.
+- **Navbar Brand Wordmark (`index.html`):**
+  - Updated `.brand-wordmark` from `LUCAS IGREJA®` to **`LUCAS-IGREJA.ME`**.
+
+---
+
 ## [0.13] - 2026-12-09
 
 **Git Tag:** `v0.13` · **Archive:** [`./Versions/v0.13/`](./Versions/v0.13/VERSION_INFO.md)

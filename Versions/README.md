@@ -7,7 +7,7 @@ This folder preserves immutable, runnable snapshots of every released version of
 ## How Versioning Works
 
 - **Repository Root (`/`):** Always holds the active, deployable website so `http://localhost:4173/` and GitHub Pages (`/`) always serve the latest release.
-- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.13`).
+- **Current Version File ([`../VERSION`](../VERSION)):** Stores the active version string (`0.13.1`).
 - **Release History ([`../CHANGELOG.md`](../CHANGELOG.md)):** Records what changed in each version.
 - **Version Archives (`Versions/vX.Y/`):** Frozen snapshots of the deployable site at each release milestone.
 - **GitHub Sync (Annotated Tags):** Every release has a matching Git tag (`v0.1`, `v0.2`, ...) visible in GitHub's **Tags / Releases** view.
@@ -26,6 +26,7 @@ Excluded from snapshots: `.git/`, `Versions/` (prevents recursion), `docs/`, `sc
 
 | Version | Date | Archive | Git Tag | Summary |
 | :--- | :--- | :--- | :--- | :--- |
+| **v0.13.1** | 2026-12-09 | [`./v0.13.1/`](./v0.13.1/VERSION_INFO.md) | `v0.13.1` | Upgraded `60 fps` 3D isometric Hero showreels (`13/17` animated desktop / `12/16` mobile cards w/ Light-Mode Sonar & latest covers/boards), UI/UX-first EN/PT positioning, and `LUCAS-IGREJA.ME` header wordmark |
 | **v0.13** | 2026-12-09 | [`./v0.13/`](./v0.13/VERSION_INFO.md) | `v0.13` | Widened `1280px` editorial modal, `#galleryLightbox` fullscreen zoom/pan/swipe viewer, `15` responsive `1080×1350` (`4:5`) mobile portrait boards (`*-mobile.png`), and `3` re-rendered `720×900` `60 fps` mobile reels (`gdf-cic`, `gdf-undf`, `champion-volvo`) |
 | **v0.12.2** | 2026-12-08 | [`./v0.12.2/`](./v0.12.2/VERSION_INFO.md) | `v0.12.2` | Human-voice bilingual (`EN / PT-BR`) copy overhaul, Light-Mode Sonar BSB `60 fps` reels, 6 unified `1920×1080` product editorial boards (`Sonar BSB` & `Olivia's Coffee Beans`), and updated `TOOLS` lists across all 5 active projects |
 | **v0.12.1** | 2026-12-08 | [`./v0.12.1/`](./v0.12.1/VERSION_INFO.md) | `v0.12.1` | Upgraded UnDF (brand evolution, manual, merch, brand-first cover & 60 fps reels), consolidated Champion Volvo into `01–05` (`01–03` boards & 60 fps reels), upgraded CIC 2022 (brand-first cover, concept/system/rollout boards & 60 fps reels), and introduced Cover-First + Hover-to-Play video UX |

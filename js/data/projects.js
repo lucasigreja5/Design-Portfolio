@@ -37,17 +37,17 @@
           contactLinks: 'Contact links'
         },
         hero: {
-          eyebrowLeft: 'PRODUCT DESIGN & VISUAL SYSTEMS',
+          eyebrowLeft: 'UI/UX DESIGN & VISUAL SYSTEMS',
           eyebrowStatus: 'OPEN FOR WORK',
           eyebrowExp: '12+ YEARS',
-          titleLine1: 'PRODUCT DESIGN',
+          titleLine1: 'UI/UX DESIGN',
           titleLine2: '& VISUAL SYSTEMS',
           scrollCue: 'SCROLL TO EXPLORE ↓'
         },
         about: {
           heading: 'ABOUT',
           statement:
-            "I'm Lucas, a product and UI/UX designer with over 12 years of experience in branding and art direction. I like making complicated things feel obvious—whether that's an app flow, a visual identity, or a prototype brought to life with code and AI. Based in Brasília, working with teams everywhere.",
+            "I'm Lucas, a UI/UX designer with over 12 years of experience in branding and art direction. I like making complicated things feel obvious—whether that's an app flow, a visual identity, or a prototype brought to life with code and AI. Based in Brasília, working with teams everywhere.",
           ctaEvolution: 'CAREER EVOLUTION',
           ctaBehance: 'BEHANCE ARCHIVE ↗'
         },
@@ -78,7 +78,7 @@
           copyEmail: 'COPY EMAIL · lucas.igreja@gmail.com'
         },
         footer: {
-          bio: 'Product & UI/UX Designer with 12+ years in branding and art direction. Making complex products and visual systems feel clear.',
+          bio: 'UI/UX Designer with 12+ years in branding and art direction. Making complex interfaces and visual systems feel clear.',
           colMain: 'MAIN',
           colProjects: 'PROJECTS',
           colContact: 'CONTACT ME',
@@ -123,7 +123,7 @@
           lightboxHint: 'CLICK IMAGE TO ZOOM · DRAG TO PAN · ← / → NAVIGATE',
           lightboxHintMobile: 'DOUBLE-TAP OR PINCH TO ZOOM · SWIPE TO NAVIGATE',
           evolutionTitle: 'CAREER EVOLUTION · 2013–2026',
-          evolutionSubtitle: 'Over 12 years moving from print and institutional brand systems into end-to-end UI/UX and interactive product design.',
+          evolutionSubtitle: 'Over 12 years moving from print and institutional brand systems into end-to-end UI/UX and interactive interface design.',
           experienceHeading: 'PROFESSIONAL EXPERIENCE',
           educationHeading: 'SPECIALIZATIONS & DEGREES',
           languagesLabel: 'LANGUAGES: PORTUGUESE (NATIVE) · ENGLISH (FLUENT) · SPANISH (CONVERSATIONAL)'
@@ -157,17 +157,17 @@
           contactLinks: 'Links de contato'
         },
         hero: {
-          eyebrowLeft: 'DESIGN DE PRODUTO & SISTEMAS VISUAIS',
+          eyebrowLeft: 'UI/UX DESIGN & SISTEMAS VISUAIS',
           eyebrowStatus: 'DISPONÍVEL',
           eyebrowExp: '12+ ANOS',
-          titleLine1: 'DESIGN DE PRODUTO',
+          titleLine1: 'UI/UX DESIGN',
           titleLine2: '& SISTEMAS VISUAIS',
           scrollCue: 'ROLE PARA EXPLORAR ↓'
         },
         about: {
           heading: 'SOBRE',
           statement:
-            'Sou o Lucas, designer de produto e UI/UX com mais de 12 anos entre identidade visual e direção de arte. Gosto de fazer coisas complexas parecerem simples — seja um fluxo de aplicativo, uma identidade visual ou um protótipo levado ao código com IA. Em Brasília, trabalhando com times de qualquer lugar.',
+            'Sou o Lucas, UI/UX designer com mais de 12 anos entre identidade visual e direção de arte. Gosto de fazer coisas complexas parecerem simples — seja um fluxo de aplicativo, uma identidade visual ou um protótipo levado ao código com IA. Em Brasília, trabalhando com times de qualquer lugar.',
           ctaEvolution: 'EVOLUÇÃO PROFISSIONAL',
           ctaBehance: 'ARQUIVO BEHANCE ↗'
         },
@@ -198,7 +198,7 @@
           copyEmail: 'COPIAR E-MAIL · lucas.igreja@gmail.com'
         },
         footer: {
-          bio: 'Designer de Produto & UI/UX com mais de 12 anos em branding e direção de arte. Tornando produtos complexos e sistemas visuais mais claros.',
+          bio: 'UI/UX Designer com mais de 12 anos em branding e direção de arte. Tornando interfaces complexas e sistemas visuais mais claros.',
           colMain: 'PRINCIPAL',
           colProjects: 'PROJETOS',
           colContact: 'CONTATO',
@@ -243,7 +243,7 @@
           lightboxHint: 'CLIQUE NA IMAGEM PARA ZOOM · ARRASTE · ← / → NAVEGAR',
           lightboxHintMobile: 'TOQUE DUPLO OU PINÇA PARA ZOOM · DESLIZE PARA NAVEGAR',
           evolutionTitle: 'EVOLUÇÃO PROFISSIONAL · 2013–2026',
-          evolutionSubtitle: 'Mais de 12 anos passando por impresso e sistemas de marca institucionais até o design de produto e UI/UX ponta a ponta.',
+          evolutionSubtitle: 'Mais de 12 anos passando por impresso e sistemas de marca institucionais até UI/UX design e interfaces interativas ponta a ponta.',
           experienceHeading: 'EXPERIÊNCIA PROFISSIONAL',
           educationHeading: 'ESPECIALIZAÇÕES & FORMAÇÃO',
           languagesLabel: 'IDIOMAS: PORTUGUÊS (NATIVO) · INGLÊS (FLUENTE) · ESPANHOL (CONVERSAÇÃO)'
@@ -308,9 +308,9 @@
         en: {
           title: 'SONAR BSB',
           subtitle: 'Underground Music Discovery & E-Ticketing App',
-          categoryLabel: 'PRODUCT & UI/UX',
-          era: '2026 · DIGITAL PRODUCT',
-          role: 'Product & UI/UX Designer',
+          categoryLabel: 'UI/UX DESIGN',
+          era: '2026 · UI/UX DESIGN',
+          role: 'UI/UX Designer',
           context:
             'Finding underground electronic nights in Brasília usually means digging through Instagram stories, messaging groups, and half-broken ticket links. I wanted one place where people could actually discover a lineup, grab a ticket in seconds, and pull up their QR pass at the door.',
           approach:
@@ -321,9 +321,9 @@
         pt: {
           title: 'SONAR BSB',
           subtitle: 'App Mobile de Eventos & E-Ticketing',
-          categoryLabel: 'PRODUTO & UI/UX',
-          era: '2026 · PRODUTO DIGITAL',
-          role: 'Product & UI/UX Designer',
+          categoryLabel: 'UI/UX DESIGN',
+          era: '2026 · UI/UX DESIGN',
+          role: 'UI/UX Designer',
           context:
             'Encontrar festas de música eletrônica em Brasília geralmente significa garimpar stories no Instagram, grupos de mensagem e links quebrados de ingresso. Eu queria um só lugar para descobrir a programação, comprar em segundos e abrir o QR Code direto na portaria.',
           approach:
@@ -383,9 +383,9 @@
         en: {
           title: "OLIVIA'S COFFEE BEANS",
           subtitle: 'Specialty Coffee E-Commerce & Subscription Storefront',
-          categoryLabel: 'PRODUCT & E-COMMERCE',
-          era: '2026 · DIGITAL PRODUCT',
-          role: 'Product & UI/UX Designer',
+          categoryLabel: 'UI/UX & E-COMMERCE',
+          era: '2026 · UI/UX DESIGN',
+          role: 'UI/UX Designer',
           context:
             "Buying specialty coffee online gets complicated fast. Between roast levels, grind sizes, and subscription intervals, most people just guess and hope for the best. I designed Olivia's to make choosing a bag feel closer to talking with a good barista.",
           approach:
@@ -396,9 +396,9 @@
         pt: {
           title: "OLIVIA'S COFFEE BEANS",
           subtitle: 'E-Commerce & Assinatura de Café Especial',
-          categoryLabel: 'PRODUTO & E-COMMERCE',
-          era: '2026 · PRODUTO DIGITAL',
-          role: 'Product & UI/UX Designer',
+          categoryLabel: 'UI/UX & E-COMMERCE',
+          era: '2026 · UI/UX DESIGN',
+          role: 'UI/UX Designer',
           context:
             "Comprar café especial online complica rápido. Entre perfis de torra, tipos de moagem e planos de assinatura, muita gente acaba escolhendo no chute. Desenhei o Olivia's para fazer a escolha do pacote parecer mais com uma boa conversa com um barista.",
           approach:
@@ -921,14 +921,14 @@
           secondary: 'DESIGN',
           description:
             'Designing apps and websites people can actually figure out without overthinking. I map out the structure, build clean component libraries in Figma, and use AI tools to turn static screens into working prototypes you can test in the browser.',
-          deliverables: 'PRODUCT UI/UX · DESIGN SYSTEMS · PROTOTYPING · INTERACTION'
+          deliverables: 'UI/UX DESIGN · DESIGN SYSTEMS · PROTOTYPING · INTERACTION'
         },
         pt: {
           primary: 'UI/UX',
           secondary: 'DESIGN',
           description:
             'Desenhando aplicativos e sites fáceis de entender de primeira. Estruturo os fluxos, organizo bibliotecas de componentes no Figma e uso ferramentas de IA para tirar as telas do estático e testar protótipos reais no navegador.',
-          deliverables: 'PRODUTO UI/UX · DESIGN SYSTEMS · PROTOTIPAÇÃO · INTERAÇÃO'
+          deliverables: 'UI/UX DESIGN · DESIGN SYSTEMS · PROTOTIPAÇÃO · INTERAÇÃO'
         }
       },
       {
@@ -976,12 +976,12 @@
         category: 'education',
         period: '2026',
         en: {
-          role: 'UX & AI-Powered Product Design Certifications',
+          role: 'UI/UX & AI-Powered Design Certifications',
           org: 'Google · AI CERTs · IBM',
           detail: 'Completed certifications in Google UX Design, AI-Powered UI/UX Design (AI CERTs), and Generative AI for UI/UX (IBM), bringing user research and AI-assisted prototyping directly into my daily workflow.'
         },
         pt: {
-          role: 'Certificações em UX & Design de Produto com IA',
+          role: 'Certificações em UI/UX & Design com IA',
           org: 'Google · AI CERTs · IBM',
           detail: 'Certificações em Google UX Design, AI-Powered UI/UX Design (AI CERTs) e Generative AI for UI/UX (IBM), trazendo pesquisa com usuários e prototipação com IA para a minha rotina de trabalho.'
         }

@@ -237,6 +237,10 @@ This document preserves the full chronological context, audits, user feedback, a
 - **Responsive `4:5` Mobile Portrait Boards & Re-Rendered Reels (`assets/projects/behance/*/*-mobile.png`, `assets/projects/videos/*-reel-mobile.mp4`, `js/data/projects.js`, `js/components/portfolio.js`):** Generated `15` mobile-optimized `1080×1350` portrait boards (`mobileSrc`) across all 5 active projects (`sonar-bsb`, `olivias-coffee`, `gdf-cic`, `gdf-undf`, `champion-volvo`), wired `resolveImageSrc()` + `.is-portrait-media` switching, and re-rendered `720×900` `60 fps` mobile reels for `gdf-cic`, `gdf-undf`, and `champion-volvo`.
 - **Verification & Release Snapshot (2026-12-09):** Verified live across Mobile (`390×844`) and Desktop (`1440×900`) on `http://localhost:4173/` (`0` console/page/HTTP errors, `0px` horizontal overflow), passed `scripts/check-sensitive.ps1`, archived `Versions/v0.13/`, committed locally, and tagged `v0.13`.
 
+### `v0.13.1` — Upgraded Animated Hero Showreel, UI/UX-First Positioning & `LUCAS-IGREJA.ME` Wordmark
+- **Upgraded 3D Isometric Hero Banner Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`, `assets/hero-banner.png`, `index.html`):** Re-rendered `12.00s` · `60 fps` desktop (`1280×720`, `4.39 MB`) and mobile (`720×900`, `3.22 MB`) showreels plus `2560×1440` poster (`?v=0.13.1`), converting `6` additional floating decks into multi-state animations (`13/17` animated desktop, `12/16` mobile) with Light-Mode `Sonar BSB`, new `CIC`/`UnDF`/`Champion Volvo` studio covers, and cycling `v0.12.1`–`v0.13` editorial boards.
+- **UI/UX-First Bilingual Copy & Wordmark (`index.html`, `js/data/projects.js`):** Updated headline to `UI/UX DESIGN & VISUAL SYSTEMS` (`EN`) / `UI/UX DESIGN & SISTEMAS VISUAIS` (`PT-BR`), aligned metadata, `#about` bio, footer bio, certifications, and project labels around `UI/UX Designer`, and updated `.brand-wordmark` to `LUCAS-IGREJA.ME`; verified live (`0` errors, `0px` overflow), passed `scripts/check-sensitive.ps1`, archived `Versions/v0.13.1/`, tagged `v0.13.1`, and pushed `main --follow-tags`.
+
 
 
 

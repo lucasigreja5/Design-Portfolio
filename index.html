@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Igreja — Product Design &amp; Visual Systems</title>
-  <meta name="description" content="Lucas Igreja — Product &amp; UI/UX Designer with 12+ years in branding and art direction. Designing interfaces, visual systems, and interactive prototypes." />
-  <meta property="og:title" content="Lucas Igreja — Product Design &amp; Visual Systems" />
-  <meta property="og:description" content="Lucas Igreja — Product &amp; UI/UX Designer with 12+ years in branding and art direction. Making complex apps, brands, and prototypes feel obvious." />
+  <title>Lucas Igreja — UI/UX Design &amp; Visual Systems</title>
+  <meta name="description" content="Lucas Igreja — UI/UX Designer with 12+ years in branding and art direction. Designing interfaces, visual systems, and interactive prototypes." />
+  <meta property="og:title" content="Lucas Igreja — UI/UX Design &amp; Visual Systems" />
+  <meta property="og:description" content="Lucas Igreja — UI/UX Designer with 12+ years in branding and art direction. Making complex apps, brands, and prototypes feel obvious." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -15,10 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/tokens.css?v=0.13" />
-  <link rel="stylesheet" href="css/base.css?v=0.13" />
-  <link rel="stylesheet" href="css/components.css?v=0.13" />
-  <link rel="stylesheet" href="css/modal.css?v=0.13" />
+  <link rel="stylesheet" href="css/tokens.css?v=0.13.1" />
+  <link rel="stylesheet" href="css/base.css?v=0.13.1" />
+  <link rel="stylesheet" href="css/components.css?v=0.13.1" />
+  <link rel="stylesheet" href="css/modal.css?v=0.13.1" />
 </head>
 <body id="top">
   <!-- Sticky Minimal Navigation -->
@@ -26,7 +26,7 @@
     <div class="container site-header-inner">
       <a href="#top" class="brand-wordmark">
         <span class="brand-status-dot" aria-hidden="true"></span>
-        <span>LUCAS IGREJA®</span>
+        <span>LUCAS-IGREJA.ME</span>
       </a>
 
       <div class="nav-right">
@@ -82,7 +82,7 @@
       <div class="container">
         <div class="hero-title-wrap">
           <h1 class="hero-headline">
-            <span class="hero-line"><span class="hero-line-inner" data-i18n="hero.titleLine1">PRODUCT DESIGN</span></span>
+            <span class="hero-line"><span class="hero-line-inner" data-i18n="hero.titleLine1">UI/UX DESIGN</span></span>
             <span class="hero-line"><span class="hero-line-inner" data-i18n="hero.titleLine2">&amp; VISUAL SYSTEMS</span></span>
           </h1>
         </div>
@@ -92,17 +92,17 @@
         <video
           class="hero-media-video"
           id="heroBannerVideo"
-          data-src-desktop="assets/hero-showreel.mp4"
-          data-src-mobile="assets/hero-showreel-mobile.mp4"
-          poster="assets/hero-banner.png"
+          data-src-desktop="assets/hero-showreel.mp4?v=0.13.1"
+          data-src-mobile="assets/hero-showreel-mobile.mp4?v=0.13.1"
+          poster="assets/hero-banner.png?v=0.13.1"
           muted
           loop
           playsinline
           preload="metadata"
-          aria-label="Lucas Igreja portfolio showreel — interactive UI/UX products, brand systems, and campaign art direction"
+          aria-label="Lucas Igreja portfolio showreel — interactive UI/UX interfaces, brand systems, and campaign art direction"
           hidden
         ></video>
-        <img src="assets/hero-banner.png" alt="3D isometric showcase of Lucas Igreja's UI/UX products, brand identity systems, and art direction campaigns" class="hero-media-img" id="heroBannerImg" />
+        <img src="assets/hero-banner.png?v=0.13.1" alt="3D isometric showcase of Lucas Igreja's UI/UX interfaces, brand identity systems, and art direction campaigns" class="hero-media-img" id="heroBannerImg" />
         <div class="hero-media-scrim" aria-hidden="true"></div>
       </div>
     </section>
@@ -115,7 +115,7 @@
         <div class="about-grid">
           <div class="about-portrait-frame is-placeholder" aria-label="Portrait placeholder (4:5)" data-i18n-aria="aria.aboutPortrait">
             <!-- Drop real photo at assets/about-portrait.jpg and swap in:
-                 <img src="assets/about-portrait.jpg" alt="Lucas Igreja — Art Director &amp; UI/UX Designer" class="about-portrait-img" loading="lazy" /> -->
+                 <img src="assets/about-portrait.jpg" alt="Lucas Igreja — UI/UX Designer &amp; Art Director" class="about-portrait-img" loading="lazy" /> -->
             <div class="about-portrait-placeholder" aria-hidden="true">
               <span class="about-placeholder-crosshair"></span>
               <span class="font-mono about-placeholder-label">PORTRAIT · 4:5</span>
@@ -124,7 +124,7 @@
 
           <div class="about-content-right">
             <p class="about-statement" data-i18n="about.statement">
-              I'm Lucas, a product and UI/UX designer with over 12 years of experience in branding and art direction. I like making complicated things feel obvious—whether that's an app flow, a visual identity, or a prototype brought to life with code and AI. Based in Brasília, working with teams everywhere.
+              I'm Lucas, a UI/UX designer with over 12 years of experience in branding and art direction. I like making complicated things feel obvious—whether that's an app flow, a visual identity, or a prototype brought to life with code and AI. Based in Brasília, working with teams everywhere.
             </p>
           </div>
         </div>
@@ -268,11 +268,11 @@
   <!-- Motion Engine (GSAP CDN + Graceful Fallback) & App Scripts -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="js/data/projects.js?v=0.13"></script>
-  <script defer src="js/components/portfolio.js?v=0.13"></script>
-  <script defer src="js/motion/animations.js?v=0.13"></script>
-  <script defer src="js/main.js?v=0.13"></script>
+  <script defer src="js/data/projects.js?v=0.13.1"></script>
+  <script defer src="js/components/portfolio.js?v=0.13.1"></script>
+  <script defer src="js/motion/animations.js?v=0.13.1"></script>
+  <script defer src="js/main.js?v=0.13.1"></script>
   <!-- DEV ONLY (PRE-v1.0 QA): Viewport Preview Toggle — REMOVE BEFORE SHIPPING v1.0 -->
-  <script defer src="js/dev/viewport-toggle.js?v=0.13"></script>
+  <script defer src="js/dev/viewport-toggle.js?v=0.13.1"></script>
 </body>
 </html>

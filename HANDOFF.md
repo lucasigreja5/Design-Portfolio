@@ -1,7 +1,7 @@
 # Project Handoff — Lucas Igreja Portfolio
 
-> **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified** (`v0.13` released locally on `main` and archived under [`Versions/v0.13/`](./Versions/v0.13/VERSION_INFO.md)).  
-> **Current Version:** `v0.13` (Archived at [`Versions/v0.13/`](./Versions/v0.13/VERSION_INFO.md) & Git tag `v0.13`; prior `v0.12.2`, `v0.12.1`, `v0.12`, `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
+> **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified** (`v0.13.1` released on `main` and archived under [`Versions/v0.13.1/`](./Versions/v0.13.1/VERSION_INFO.md)).  
+> **Current Version:** `v0.13.1` (Archived at [`Versions/v0.13.1/`](./Versions/v0.13.1/VERSION_INFO.md) & Git tag `v0.13.1`; prior `v0.13`, `v0.12.2`, `v0.12.1`, `v0.12`, `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
 > **Runtime Requirement:** **Zero build dependencies.** Pure static HTML5 + CSS3 Custom Properties + Vanilla JS (`window.PORTFOLIO_DATA` / `window.PortfolioUI` / `window.PortfolioMotion`) + GSAP CDN with graceful fallback. Works via local HTTP server (`scripts/serve.ps1` / `scripts/serve.sh`), static hosts, or direct `file://`.
 
 ---
@@ -100,9 +100,10 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 ## Suggested Phase 3 Next Steps
 
-1. **Completed — Real Behance Imagery, Studio Mockups, Editorial Boards, `60 fps` Reels & Responsive Mobile Lightbox (`v0.9`–`v0.13`):**
-   - `v0.12`–`v0.12.2` completed the product-first human-voice bilingual copy overhaul, upgraded `03 GDF — CIC 2022` and `04 GDF — UnDF`, consolidated `05 Champion Volvo`, introduced Cover-First + Hover-to-Play video UX, re-rendered Light-Mode Sonar BSB `60 fps` reels, and unified all 5 active projects with `1920×1080` editorial boards.
+1. **Completed — Real Behance Imagery, Studio Mockups, Editorial Boards, `60 fps` Reels & Responsive Mobile Lightbox (`v0.9`–`v0.13.1`):**
+   - `v0.12`–`v0.12.2` completed the human-voice bilingual copy overhaul, upgraded `03 GDF — CIC 2022` and `04 GDF — UnDF`, consolidated `05 Champion Volvo`, introduced Cover-First + Hover-to-Play video UX, re-rendered Light-Mode Sonar BSB `60 fps` reels, and unified all 5 active projects with `1920×1080` editorial boards.
    - `v0.13` shipped the widened `1280px` editorial modal, `#galleryLightbox` fullscreen slide viewer with zoom/pan/swipe controls (`index.html`, `css/modal.css`, `js/components/portfolio.js`, `js/data/projects.js`), `15` responsive `1080×1350` (`4:5`) mobile portrait boards (`*-mobile.png`) across projects `01–05`, and `3` re-rendered `60 fps` mobile reels (`gdf-cic`, `gdf-undf`, `champion-volvo`), archived at `Versions/v0.13/` and tagged `v0.13`.
+   - `v0.13.1` upgraded the `12.00s` · `60 fps` 3D isometric Hero Banner showreels (`13/17` animated desktop / `12/16` mobile cards w/ Light-Mode Sonar UI, new studio covers, and cycling `v0.12.1`–`v0.13` boards), switched primary positioning to `UI/UX DESIGN & VISUAL SYSTEMS` (`EN`) / `UI/UX DESIGN & SISTEMAS VISUAIS` (`PT-BR`), and updated `.brand-wordmark` to `LUCAS-IGREJA.ME`, archived at `Versions/v0.13.1/` and tagged `v0.13.1`.
 2. **Next Candidate (Portrait Asset):** Responsive `4:5` `#about` portrait layout (`index.html`, `css/components.css`) is staged with a dark architectural placeholder frame (pure high-contrast B&W candid workspace direction, sharp `0px` frame, no caption). Drop `assets/about-portrait.jpg` into place and swap out the placeholder when ready.
 3. **Optional `10 CAU/BR` Editorial Magazine Mockup:** If restoring `caubr-editorial` (`visible: true`), optionally swap `01-eleicoes-caubr.jpg` with a custom open-magazine spread mockup.
 4. **Custom Domain, Favicon & Social OG Image:** Add an SVG/PNG favicon and `og:image` meta tag inside [`index.html`](./index.html).
