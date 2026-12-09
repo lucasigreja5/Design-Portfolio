@@ -6,6 +6,20 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [0.13] - 2026-12-09
+
+**Git Tag:** `v0.13` · **Archive:** [`./Versions/v0.13/`](./Versions/v0.13/VERSION_INFO.md)
+
+### Changed
+- **Widened `1280px` Editorial Case-Study Modal (`css/modal.css`, `index.html`):**
+  - Expanded `.modal-panel` (`min(1280px, 94vw)`) and `.modal-hero-stage` (`aspect-ratio: 16/9`, up to `min(70vh, 720px)`) on desktop/tablet, added responsive `.modal-hero-stage.is-portrait-media` (`aspect-ratio: 4/5`, `max-height: 64vh`) on `(max-width: 767px)`, and bumped active asset query strings to `?v=0.13`.
+- **Fullscreen Slide Lightbox (`#galleryLightbox` — `index.html`, `css/modal.css`, `js/components/portfolio.js`, `js/data/projects.js`):**
+  - Added `#modalStageExpandBtn` and `#galleryLightbox` supporting `1x ↔ 2.5x` click/double-tap/pinch zoom, clamped pan, arrow/swipe slide navigation synced with the modal gallery, bilingual (`EN / PT-BR`) controls/hints, and `Escape` isolation.
+- **15 Responsive `1080×1350` (`4:5`) Mobile Portrait Boards & 3 Re-Rendered `60 fps` Mobile Reels (`assets/projects/behance/*/*-mobile.png`, `assets/projects/videos/*-reel-mobile.mp4`, `js/data/projects.js`, `js/components/portfolio.js`):**
+  - Added mobile-tuned `4:5` portrait boards (`mobileSrc`) across all 5 active projects (`01 Sonar BSB`, `02 Olivia's Coffee Beans`, `03 GDF — CIC 2022`, `04 GDF — UnDF`, `05 Champion Volvo`), wired `portraitMobile: true` on `volvo-xc60/01-ooh-campaign.png`, added `resolveImageSrc()` viewport switching, and re-rendered `720×900` · `60 fps` (`9.00s`) mobile reels for `gdf-cic`, `gdf-undf`, and `champion-volvo`.
+
+---
+
 ## [0.12.2] - 2026-12-08
 
 **Git Tag:** `v0.12.2` · **Archive:** [`./Versions/v0.12.2/`](./Versions/v0.12.2/VERSION_INFO.md)
