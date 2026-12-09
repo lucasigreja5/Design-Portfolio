@@ -9,6 +9,8 @@
   let activeCareerTab = 'experience';
   let currentModalProjectId = null;
   let activeModalGalleryStepper = null;
+  let isLightboxOpen = false;
+  let activeLightboxController = null;
   let lastFocusedEl = null;
   let toastTimer = null;
   const activeScrollLocks = new Set();
@@ -24,6 +26,7 @@
 
   function preventLockedScroll(e, deltaY) {
     if (activeScrollLocks.size === 0) return;
+    if (e.target && e.target.closest && e.target.closest('.lightbox-thumbs')) return;
     const scroller = e.target && e.target.closest ? e.target.closest('.modal-panel, .mobile-drawer-panel') : null;
     if (!scroller) {
       e.preventDefault();
@@ -127,6 +130,11 @@
     return desktopSrc || '';
   }
 
+  function resolveImageSrc(desktopSrc, mobileSrc) {
+    if (mobileSrc && isMobileVideoMode()) return mobileSrc;
+    return desktopSrc || '';
+  }
+
   function syncHeroBannerVideo() {
     const heroFrame = document.getElementById('heroMediaFrame');
     const heroVideo = document.getElementById('heroBannerVideo');
@@ -178,8 +186,10 @@
     });
 
     const heroVideoEl = document.getElementById('modalHeroVideo');
-    const heroStageEl = heroVideoEl?.closest('.modal-hero-stage');
+    const heroImgEl = document.getElementById('modalHeroImg');
+    const heroStageEl = (heroVideoEl || heroImgEl)?.closest('.modal-hero-stage');
     if (heroVideoEl && !heroVideoEl.hidden && heroVideoEl.dataset.srcDesktop) {
+      heroStageEl?.classList.remove('is-portrait-media');
       const targetSrc = resolveVideoSrc(heroVideoEl.dataset.srcDesktop, heroVideoEl.dataset.srcMobile);
       const usePortrait = Boolean(heroVideoEl.dataset.srcMobile && useMobile && !prefersReducedMotion());
       heroStageEl?.classList.toggle('is-portrait-video', usePortrait);
@@ -188,17 +198,468 @@
         heroVideoEl.src = targetSrc;
         heroVideoEl.load();
         if (wasPlaying) {
-          const playPromise = heroVideoEl.play();
+          if (!isLightboxOpen) {
+            const playPromise = heroVideoEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          } else {
+            heroVideoEl.pause();
+          }
+        }
+      }
+    } else if (heroImgEl && !heroImgEl.hidden && heroImgEl.dataset.srcDesktop) {
+      heroStageEl?.classList.remove('is-portrait-video');
+      const targetImgSrc = resolveImageSrc(heroImgEl.dataset.srcDesktop, heroImgEl.dataset.srcMobile);
+      if (targetImgSrc && heroImgEl.getAttribute('src') !== targetImgSrc) {
+        heroImgEl.src = targetImgSrc;
+      }
+      const usePortraitMedia = Boolean((heroImgEl.dataset.srcMobile || heroImgEl.dataset.portraitMobile === 'true') && useMobile);
+      heroStageEl?.classList.toggle('is-portrait-media', usePortraitMedia);
+    } else {
+      heroStageEl?.classList.remove('is-portrait-video', 'is-portrait-media');
+    }
+
+    global.PortfolioMotion?.syncCarouselVideos?.();
+
+    const lbVideoEl = document.getElementById('lightboxVideo');
+    const lbImgEl = document.getElementById('lightboxImg');
+    if (isLightboxOpen && lbVideoEl && !lbVideoEl.hidden && lbVideoEl.dataset.srcDesktop) {
+      const lbSrc = resolveVideoSrc(lbVideoEl.dataset.srcDesktop, lbVideoEl.dataset.srcMobile);
+      if (lbSrc && lbVideoEl.getAttribute('src') !== lbSrc) {
+        const wasPlaying = !lbVideoEl.paused;
+        lbVideoEl.src = lbSrc;
+        lbVideoEl.load();
+        if (wasPlaying) {
+          const playPromise = lbVideoEl.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {});
           }
         }
       }
-    } else {
-      heroStageEl?.classList.remove('is-portrait-video');
+    } else if (isLightboxOpen && lbImgEl && !lbImgEl.hidden && lbImgEl.dataset.srcDesktop) {
+      const lbImgSrc = resolveImageSrc(lbImgEl.dataset.srcDesktop, lbImgEl.dataset.srcMobile);
+      if (lbImgSrc && lbImgEl.getAttribute('src') !== lbImgSrc) {
+        lbImgEl.src = lbImgSrc;
+      }
+    }
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('galleryLightbox');
+    if (!lb || !isLightboxOpen) return;
+    const returnEl = activeLightboxController ? activeLightboxController.returnFocusEl : null;
+    if (activeLightboxController && typeof activeLightboxController.destroy === 'function') {
+      activeLightboxController.destroy();
+    }
+    const lbVideo = document.getElementById('lightboxVideo');
+    if (lbVideo && typeof lbVideo.pause === 'function') {
+      lbVideo.pause();
+    }
+    lb.classList.remove('is-open', 'is-zoomed', 'is-dragging', 'is-video-slide');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.inert = true;
+    isLightboxOpen = false;
+    activeLightboxController = null;
+    setScrollLock('lightbox', false);
+    const modalHeroVid = document.getElementById('modalHeroVideo');
+    if (modalHeroVid && !modalHeroVid.hidden && !prefersReducedMotion()) {
+      const p = modalHeroVid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    if (returnEl && typeof returnEl.focus === 'function' && document.contains(returnEl)) {
+      returnEl.focus();
+    }
+  }
+
+  function openLightbox(project, startIdx, onSyncModalSlide, returnFocusEl) {
+    const lb = document.getElementById('galleryLightbox');
+    const gallery = Array.isArray(project?.gallery) ? project.gallery : null;
+    if (!lb || !gallery || !gallery.length) return;
+
+    const loc = project[lang];
+    const m = DATA.copy[lang].modal;
+    const prevGalleryLabel = lang === 'pt' ? 'Imagem anterior' : 'Previous image';
+    const nextGalleryLabel = lang === 'pt' ? 'Próxima imagem' : 'Next image';
+
+    const heroStageEl = document.querySelector('#caseModalContent .modal-hero-stage');
+    heroStageEl?.classList.remove('is-hover-preview', 'is-portrait-video', 'is-portrait-media');
+    pauseModalVideo();
+    const heroVideoEl = document.getElementById('modalHeroVideo');
+    if (heroVideoEl) heroVideoEl.hidden = true;
+
+    const totalPad = String(gallery.length).padStart(2, '0');
+    const dotsHtml = gallery.length > 1
+      ? gallery.map((item, idx) => {
+          const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
+          return `<button type="button" class="lightbox-dot-btn" data-lb-idx="${idx}" aria-label="${label}" title="${label}">${String(idx + 1).padStart(2, '0')}</button>`;
+        }).join('')
+      : '';
+
+    const navHtml = gallery.length > 1
+      ? `<button type="button" id="lightboxPrevBtn" class="lightbox-nav is-prev" aria-label="${prevGalleryLabel}">
+           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10.5 3.2 5.7 8l4.8 4.8" /></svg>
+         </button>
+         <button type="button" id="lightboxNextBtn" class="lightbox-nav is-next" aria-label="${nextGalleryLabel}">
+           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 3.2 10.3 8l-4.8 4.8" /></svg>
+         </button>`
+      : '';
+
+    lb.innerHTML = `
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightboxCounter">01 / ${totalPad}</span>
+          <span class="lightbox-caption" id="lightboxCaption"></span>
+        </div>
+        <div class="lightbox-controls">
+          <div class="lightbox-zoom-group" id="lightboxZoomGroup">
+            <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOutBtn" aria-label="${m.zoomOut || 'Zoom out'}">−</button>
+            <button type="button" class="lightbox-zoom-readout" id="lightboxZoomResetBtn" aria-label="${m.zoomReset || 'Reset zoom'}" title="${m.zoomReset || 'Reset zoom'}">100%</button>
+            <button type="button" class="lightbox-zoom-btn" id="lightboxZoomInBtn" aria-label="${m.zoomIn || 'Zoom in'}">+</button>
+          </div>
+          <span class="lightbox-divider" aria-hidden="true"></span>
+          <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="${m.lightboxClose || 'Close fullscreen view'}">
+            <span class="drawer-close-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-viewport" id="lightboxViewport">
+        <div class="lightbox-media-wrap" id="lightboxMediaWrap">
+          <video id="lightboxVideo" class="lightbox-video" controls muted loop playsinline preload="metadata" hidden></video>
+          <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+        </div>
+        ${navHtml}
+      </div>
+      <div class="lightbox-footer">
+        <span class="lightbox-hint lightbox-hint-desktop">${m.lightboxHint || 'CLICK IMAGE TO ZOOM · DRAG TO PAN · ← / → NAVIGATE'}</span>
+        <span class="lightbox-hint lightbox-hint-mobile">${m.lightboxHintMobile || 'DOUBLE-TAP OR PINCH TO ZOOM · SWIPE TO NAVIGATE'}</span>
+        ${dotsHtml ? `<div class="lightbox-thumbs" role="tablist" aria-label="${m.galleryHint || 'Project Gallery'}">${dotsHtml}</div>` : ''}
+      </div>
+    `;
+
+    let lbIdx = ((startIdx % gallery.length) + gallery.length) % gallery.length;
+    let zoom = 1;
+    let tx = 0;
+    let ty = 0;
+    let isPointerDown = false;
+    let didDrag = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragOriginTx = 0;
+    let dragOriginTy = 0;
+    let touchPinchStartDist = 0;
+    let touchPinchStartZoom = 1;
+    let touchSwipeStartX = 0;
+    let touchSwipeStartY = 0;
+    let lastTapTime = 0;
+    let didPinch = false;
+
+    const counterEl = document.getElementById('lightboxCounter');
+    const captionEl = document.getElementById('lightboxCaption');
+    const zoomGroupEl = document.getElementById('lightboxZoomGroup');
+    const zoomOutBtn = document.getElementById('lightboxZoomOutBtn');
+    const zoomResetBtn = document.getElementById('lightboxZoomResetBtn');
+    const zoomInBtn = document.getElementById('lightboxZoomInBtn');
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    const viewportEl = document.getElementById('lightboxViewport');
+    const mediaWrapEl = document.getElementById('lightboxMediaWrap');
+    const lbImgEl = document.getElementById('lightboxImg');
+    const lbVideoEl = document.getElementById('lightboxVideo');
+    const prevBtn = document.getElementById('lightboxPrevBtn');
+    const nextBtn = document.getElementById('lightboxNextBtn');
+    const dotBtns = lb.querySelectorAll('.lightbox-dot-btn');
+
+    function clampPan(nextTx, nextTy, targetZoom) {
+      if (!viewportEl || !lbImgEl || targetZoom <= 1.005) {
+        return { x: 0, y: 0 };
+      }
+      const vw = viewportEl.clientWidth;
+      const vh = viewportEl.clientHeight;
+      const iw = lbImgEl.offsetWidth * targetZoom;
+      const ih = lbImgEl.offsetHeight * targetZoom;
+      const maxX = Math.max(0, (iw - vw) / 2 + 24);
+      const maxY = Math.max(0, (ih - vh) / 2 + 24);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, nextTx)),
+        y: Math.max(-maxY, Math.min(maxY, nextTy))
+      };
     }
 
-    global.PortfolioMotion?.syncCarouselVideos?.();
+    function applyTransform(animate) {
+      if (!mediaWrapEl) return;
+      mediaWrapEl.classList.toggle('is-animating', Boolean(animate));
+      const clamped = clampPan(tx, ty, zoom);
+      tx = clamped.x;
+      ty = clamped.y;
+      mediaWrapEl.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
+      lb.classList.toggle('is-zoomed', zoom > 1.01);
+      if (zoomResetBtn) {
+        zoomResetBtn.textContent = `${Math.round(zoom * 100)}%`;
+      }
+      if (zoomOutBtn) zoomOutBtn.disabled = zoom <= 1.01;
+      if (zoomInBtn) zoomInBtn.disabled = zoom >= 2.49;
+    }
+
+    function setZoomLevel(nextZoom, focalClientX, focalClientY, animate) {
+      const clampedZoom = Math.max(1, Math.min(2.5, Number(nextZoom.toFixed(2))));
+      if (clampedZoom <= 1.01) {
+        zoom = 1;
+        tx = 0;
+        ty = 0;
+      } else {
+        if (typeof focalClientX === 'number' && typeof focalClientY === 'number' && viewportEl) {
+          const rect = viewportEl.getBoundingClientRect();
+          const dx = focalClientX - (rect.left + rect.width / 2);
+          const dy = focalClientY - (rect.top + rect.height / 2);
+          const factor = (clampedZoom - zoom) / Math.max(1, zoom);
+          tx = tx - dx * factor * 0.85;
+          ty = ty - dy * factor * 0.85;
+        }
+        zoom = clampedZoom;
+      }
+      applyTransform(animate);
+    }
+
+    function showLightboxSlide(nextIdx) {
+      const count = gallery.length;
+      lbIdx = ((nextIdx % count) + count) % count;
+      const item = gallery[lbIdx];
+      if (!item) return;
+
+      const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
+      if (counterEl) {
+        counterEl.textContent = `${String(lbIdx + 1).padStart(2, '0')} / ${totalPad}`;
+      }
+      if (captionEl) captionEl.textContent = label;
+
+      dotBtns.forEach((btn, i) => {
+        const active = i === lbIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+
+      zoom = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform(false);
+
+      const showVideo = item.type === 'video' && !prefersReducedMotion();
+      lb.classList.toggle('is-video-slide', showVideo);
+      if (zoomGroupEl) zoomGroupEl.hidden = showVideo;
+
+      if (showVideo && lbVideoEl && lbImgEl) {
+        const videoSrc = resolveVideoSrc(item.src, item.mobileSrc);
+        lbImgEl.hidden = true;
+        lbVideoEl.dataset.srcDesktop = item.src || '';
+        lbVideoEl.dataset.srcMobile = item.mobileSrc || '';
+        lbVideoEl.src = videoSrc;
+        lbVideoEl.poster = item.poster || project.image || '';
+        lbVideoEl.setAttribute('aria-label', `${loc.title} — ${label}`);
+        lbVideoEl.hidden = false;
+        try {
+          lbVideoEl.currentTime = 0;
+        } catch (_err) {
+          // Ignore seek errors before metadata loads
+        }
+        const p = lbVideoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else if (lbImgEl && lbVideoEl) {
+        lbVideoEl.pause();
+        lbVideoEl.hidden = true;
+        const desktopImg = item.type === 'video' ? (item.poster || project.image || '') : (item.src || '');
+        const mobileImg = item.type === 'video' ? '' : (item.mobileSrc || '');
+        lbImgEl.dataset.srcDesktop = desktopImg;
+        lbImgEl.dataset.srcMobile = mobileImg;
+        lbImgEl.src = resolveImageSrc(desktopImg, mobileImg);
+        lbImgEl.alt = `${loc.title} — ${label}`;
+        lbImgEl.hidden = false;
+      }
+
+      if (typeof onSyncModalSlide === 'function') {
+        onSyncModalSlide(lbIdx);
+      }
+    }
+
+    let downOnImg = false;
+
+    const onPointerDown = (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.target.closest('.lightbox-nav')) return;
+      if (lb.classList.contains('is-video-slide')) {
+        if (e.target === viewportEl) closeLightbox();
+        return;
+      }
+      if (e.target !== lbImgEl) {
+        if (zoom <= 1.01) closeLightbox();
+        return;
+      }
+      isPointerDown = true;
+      downOnImg = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragOriginTx = tx;
+      dragOriginTy = ty;
+      if (zoom > 1.01) {
+        lb.classList.add('is-dragging');
+        viewportEl.setPointerCapture?.(e.pointerId);
+      }
+    };
+
+    const onPointerMove = (e) => {
+      if (!isPointerDown || e.pointerType === 'touch' || zoom <= 1.01) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.hypot(dx, dy) >= 5) didDrag = true;
+      tx = dragOriginTx + dx;
+      ty = dragOriginTy + dy;
+      applyTransform(false);
+    };
+
+    const onPointerUp = (e) => {
+      if (!isPointerDown || e.pointerType === 'touch') return;
+      isPointerDown = false;
+      lb.classList.remove('is-dragging');
+      if (viewportEl.hasPointerCapture?.(e.pointerId)) {
+        viewportEl.releasePointerCapture(e.pointerId);
+      }
+      if (!didDrag && downOnImg) {
+        if (zoom <= 1.01) {
+          setZoomLevel(2, e.clientX, e.clientY, true);
+        } else {
+          setZoomLevel(1, null, null, true);
+        }
+      }
+      downOnImg = false;
+    };
+
+    const onWheel = (e) => {
+      if (lb.classList.contains('is-video-slide')) return;
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 0.25 : -0.25;
+      setZoomLevel(zoom + step, e.clientX, e.clientY, false);
+    };
+
+    const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    const onTouchStart = (e) => {
+      if (e.target.closest('.lightbox-nav') || lb.classList.contains('is-video-slide')) return;
+      if (e.touches.length === 2) {
+        didPinch = true;
+        touchPinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        touchPinchStartZoom = zoom;
+      } else if (e.touches.length === 1) {
+        didPinch = false;
+        didDrag = false;
+        touchSwipeStartX = e.touches[0].clientX;
+        touchSwipeStartY = e.touches[0].clientY;
+        dragStartX = touchSwipeStartX;
+        dragStartY = touchSwipeStartY;
+        dragOriginTx = tx;
+        dragOriginTy = ty;
+      }
+    };
+
+    const onTouchMove = (e) => {
+      if (lb.classList.contains('is-video-slide')) return;
+      if (e.touches.length === 2 && touchPinchStartDist > 0) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        setZoomLevel(touchPinchStartZoom * (dist / touchPinchStartDist), cx, cy, false);
+      } else if (e.touches.length === 1 && zoom > 1.01) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - dragStartX;
+        const dy = e.touches[0].clientY - dragStartY;
+        if (Math.hypot(dx, dy) >= 6) didDrag = true;
+        tx = dragOriginTx + dx;
+        ty = dragOriginTy + dy;
+        applyTransform(false);
+      }
+    };
+
+    const onTouchEnd = (e) => {
+      if (lb.classList.contains('is-video-slide') || didPinch) {
+        if (e.touches.length === 0) didPinch = false;
+        return;
+      }
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchSwipeStartX;
+      const dy = t.clientY - touchSwipeStartY;
+      if (zoom <= 1.01 && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) && gallery.length > 1) {
+        showLightboxSlide(lbIdx + (dx < 0 ? 1 : -1));
+        return;
+      }
+      if (!didDrag && Math.hypot(dx, dy) < 10 && e.target === lbImgEl) {
+        const now = Date.now();
+        if (now - lastTapTime < 300) {
+          lastTapTime = 0;
+          if (zoom <= 1.01) {
+            setZoomLevel(2, t.clientX, t.clientY, true);
+          } else {
+            setZoomLevel(1, null, null, true);
+          }
+        } else {
+          lastTapTime = now;
+        }
+      }
+    };
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    prevBtn?.addEventListener('click', () => showLightboxSlide(lbIdx - 1));
+    nextBtn?.addEventListener('click', () => showLightboxSlide(lbIdx + 1));
+    zoomInBtn?.addEventListener('click', () => setZoomLevel(zoom + 0.5, null, null, true));
+    zoomOutBtn?.addEventListener('click', () => setZoomLevel(zoom - 0.5, null, null, true));
+    zoomResetBtn?.addEventListener('click', () => setZoomLevel(zoom > 1.01 ? 1 : 2, null, null, true));
+    dotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => showLightboxSlide(Number(btn.dataset.lbIdx)));
+    });
+    viewportEl?.addEventListener('pointerdown', onPointerDown);
+    viewportEl?.addEventListener('pointermove', onPointerMove);
+    viewportEl?.addEventListener('pointerup', onPointerUp);
+    viewportEl?.addEventListener('pointercancel', onPointerUp);
+    viewportEl?.addEventListener('wheel', onWheel, { passive: false });
+    viewportEl?.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewportEl?.addEventListener('touchmove', onTouchMove, { passive: false });
+    viewportEl?.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    activeLightboxController = {
+      returnFocusEl: returnFocusEl || document.activeElement,
+      step: (delta) => showLightboxSlide(lbIdx + delta),
+      adjustZoom: (delta) => {
+        if (!lb.classList.contains('is-video-slide')) {
+          setZoomLevel(zoom + delta, null, null, true);
+        }
+      },
+      resetZoom: () => {
+        if (!lb.classList.contains('is-video-slide')) {
+          setZoomLevel(1, null, null, true);
+        }
+      },
+      destroy: () => {
+        viewportEl?.removeEventListener('pointerdown', onPointerDown);
+        viewportEl?.removeEventListener('pointermove', onPointerMove);
+        viewportEl?.removeEventListener('pointerup', onPointerUp);
+        viewportEl?.removeEventListener('pointercancel', onPointerUp);
+        viewportEl?.removeEventListener('wheel', onWheel);
+        viewportEl?.removeEventListener('touchstart', onTouchStart);
+        viewportEl?.removeEventListener('touchmove', onTouchMove);
+        viewportEl?.removeEventListener('touchend', onTouchEnd);
+      }
+    };
+
+    isLightboxOpen = true;
+    lb.inert = false;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    setScrollLock('lightbox', true);
+    showLightboxSlide(startIdx);
+    closeBtn?.focus();
   }
 
   function pauseModalVideo() {
@@ -721,13 +1182,19 @@
           const firstLabel = (lang === 'pt' ? firstItem.labelPt : firstItem.labelEn) || loc.title;
           const prevGalleryLabel = lang === 'pt' ? 'Imagem anterior' : 'Previous image';
           const nextGalleryLabel = lang === 'pt' ? 'Próxima imagem' : 'Next image';
-          const stageControlsHtml = gallery.length > 1 ? `
+          const expandSlideLabel = m.expandSlide || 'Expand slide fullscreen';
+          const stageControlsHtml = `
+                <button type="button" id="modalStageExpandBtn" class="modal-stage-expand" aria-label="${expandSlideLabel}" title="${expandSlideLabel}">
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                    <path d="M10 2.5h3.5V6M13.5 2.5 9.2 6.8M6 13.5H2.5V10M2.5 13.5l4.3-4.3" />
+                  </svg>
+                </button>` + (gallery.length > 1 ? `
                 <button type="button" id="modalGalleryPrevBtn" class="modal-stage-nav is-prev" aria-label="${prevGalleryLabel}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10.5 3.2 5.7 8l4.8 4.8" /></svg>
                 </button>
                 <button type="button" id="modalGalleryNextBtn" class="modal-stage-nav is-next" aria-label="${nextGalleryLabel}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 3.2 10.3 8l-4.8 4.8" /></svg>
-                </button>` : '';
+                </button>` : '');
           const thumbsHtml = gallery.map((item, idx) => {
             const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
             const isVideo = item.type === 'video';
@@ -749,12 +1216,14 @@
               </button>
             `;
           }).join('');
-          const firstImgSrc = firstItem.type === 'video' ? (firstItem.poster || project.image || '') : firstItem.src;
+          const firstImgDesktop = firstItem.type === 'video' ? (firstItem.poster || project.image || '') : (firstItem.src || '');
+          const firstImgMobile = firstItem.type === 'video' ? '' : (firstItem.mobileSrc || '');
+          const firstImgSrc = resolveImageSrc(firstImgDesktop, firstImgMobile);
           return `
             <div class="modal-hero-showcase">
               <div class="modal-hero-art modal-hero-stage">
                 <video id="modalHeroVideo" class="modal-hero-video" muted loop playsinline preload="metadata" hidden></video>
-                <img id="modalHeroImg" class="modal-hero-img" src="${firstImgSrc}" alt="${loc.title} — ${firstLabel}" />${stageControlsHtml}
+                <img id="modalHeroImg" class="modal-hero-img" src="${firstImgSrc}" data-src-desktop="${firstImgDesktop}" data-src-mobile="${firstImgMobile}" data-portrait-mobile="${firstItem.portraitMobile ? 'true' : ''}" alt="${loc.title} — ${firstLabel}" />${stageControlsHtml}
               </div>
               <div class="modal-gallery-strip" role="tablist" aria-label="${m.galleryHint || 'Project Gallery'}">
                 ${thumbsHtml}
@@ -805,6 +1274,7 @@
 
     const heroVideoEl = document.getElementById('modalHeroVideo');
     const heroImgEl = document.getElementById('modalHeroImg');
+    const expandStageBtn = document.getElementById('modalStageExpandBtn');
     const galleryPrevBtn = document.getElementById('modalGalleryPrevBtn');
     const galleryNextBtn = document.getElementById('modalGalleryNextBtn');
     const thumbBtns = bodyEl.querySelectorAll('.modal-gallery-thumb');
@@ -821,7 +1291,10 @@
         heroStageEl?.classList.remove('is-hover-preview');
         activeGalleryIdx = wrappedIdx;
         const label = (lang === 'pt' ? item.labelPt : item.labelEn) || loc.title;
-        if (item.type === 'video' && heroVideoEl && !prefersReducedMotion()) {
+        const showDedicatedVideo = item.type === 'video' && heroVideoEl && !prefersReducedMotion();
+        heroStageEl?.classList.toggle('is-zoomable', !showDedicatedVideo);
+        if (showDedicatedVideo) {
+          heroStageEl?.classList.remove('is-portrait-media');
           const videoSrc = resolveVideoSrc(item.src, item.mobileSrc);
           const usePortraitStage = Boolean(item.mobileSrc && isMobileVideoMode());
           heroStageEl?.classList.toggle('is-portrait-video', usePortraitStage);
@@ -837,9 +1310,13 @@
           } catch (_err) {
             // Ignore if media metadata is not ready yet
           }
-          const playPromise = heroVideoEl.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
+          if (!isLightboxOpen) {
+            const playPromise = heroVideoEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          } else {
+            heroVideoEl.pause();
           }
         } else {
           heroStageEl?.classList.remove('is-portrait-video');
@@ -847,7 +1324,14 @@
             heroVideoEl.pause();
             heroVideoEl.hidden = true;
           }
-          heroImgEl.src = item.type === 'video' ? (item.poster || project.image || '') : item.src;
+          const desktopImg = item.type === 'video' ? (item.poster || project.image || '') : (item.src || '');
+          const mobileImg = item.type === 'video' ? '' : (item.mobileSrc || '');
+          const usePortraitMedia = Boolean((mobileImg || item.portraitMobile) && isMobileVideoMode());
+          heroStageEl?.classList.toggle('is-portrait-media', usePortraitMedia);
+          heroImgEl.dataset.srcDesktop = desktopImg;
+          heroImgEl.dataset.srcMobile = mobileImg;
+          heroImgEl.dataset.portraitMobile = item.portraitMobile ? 'true' : '';
+          heroImgEl.src = resolveImageSrc(desktopImg, mobileImg);
           heroImgEl.alt = `${loc.title} — ${label}`;
           heroImgEl.hidden = false;
         }
@@ -863,11 +1347,26 @@
 
       showGallerySlide(0);
 
+      expandStageBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(project, activeGalleryIdx, showGallerySlide, expandStageBtn);
+      });
+
+      heroStageEl?.addEventListener('click', (e) => {
+        if (e.target.closest('.modal-stage-nav, #modalStageExpandBtn')) return;
+        const curItem = project.gallery[activeGalleryIdx];
+        if (!curItem) return;
+        if (curItem.type !== 'video' || prefersReducedMotion()) {
+          openLightbox(project, activeGalleryIdx, showGallerySlide, expandStageBtn || heroStageEl);
+        }
+      });
+
       if (heroStageEl && heroVideoEl && project.video) {
         heroStageEl.addEventListener('mouseenter', () => {
           if (activeGalleryIdx !== 0 || prefersReducedMotion()) return;
           const videoSrc = resolveVideoSrc(project.video, project.videoMobile);
           const usePortraitStage = Boolean(project.videoMobile && isMobileVideoMode());
+          heroStageEl.classList.remove('is-portrait-media');
           heroStageEl.classList.toggle('is-portrait-video', usePortraitStage);
           if (heroVideoEl.getAttribute('src') !== videoSrc) {
             heroVideoEl.src = videoSrc;
@@ -882,9 +1381,13 @@
           } catch (_err) {
             // Ignore if metadata is not ready yet
           }
-          const playPromise = heroVideoEl.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
+          if (!isLightboxOpen) {
+            const playPromise = heroVideoEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          } else {
+            heroVideoEl.pause();
           }
         });
         heroStageEl.addEventListener('mouseleave', () => {
@@ -941,6 +1444,7 @@
   }
 
   function closeModal() {
+    if (isLightboxOpen) closeLightbox();
     const backdrop = document.getElementById('caseModalBackdrop');
     if (!backdrop || !backdrop.classList.contains('is-open')) return;
     pauseModalVideo();
@@ -1055,6 +1559,39 @@
       if (e.target === backdrop) closeModal();
     });
     document.addEventListener('keydown', (e) => {
+      if (isLightboxOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+          return;
+        }
+        const lbEl = document.getElementById('galleryLightbox');
+        if (e.key === 'Tab') {
+          trapFocus(lbEl, e);
+          return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          activeLightboxController?.step?.(e.key === 'ArrowLeft' ? -1 : 1);
+          return;
+        }
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          activeLightboxController?.adjustZoom?.(0.5);
+          return;
+        }
+        if (e.key === '-') {
+          e.preventDefault();
+          activeLightboxController?.adjustZoom?.(-0.5);
+          return;
+        }
+        if (e.key === '0') {
+          e.preventDefault();
+          activeLightboxController?.resetZoom?.();
+          return;
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         closeModal();
         return;

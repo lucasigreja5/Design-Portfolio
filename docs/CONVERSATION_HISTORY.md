@@ -215,6 +215,29 @@ This document preserves the full chronological context, audits, user feedback, a
 - **3D Isometric Stacked Multi-Screen Showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`, `assets/hero-banner.png`):** Replaced the sequential 21s hero clip with `12.00s` · `60 fps` (`720` frames) true 3D isometric stacked multi-screen animations populated with live interactive views across all 6 portfolio projects (`Sonar BSB`, `Olivia's Coffee Beans`, `GDF CIC 2022`, `GDF UnDF`, `Volvo XC60`, `Volvo Brasília Design`), encoded as desktop `1280×720` (`4.49 MB`), mobile `720×900` `4:5` (`3.32 MB`), and Frame-0 `2560×1440` `hero-banner.png` (`2.25 MB`).
 - **Handoff Sync:** Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, and committed locally on `main`.
 
+---
+
+## Session 12 (2026-12-08, Windows) — `v0.12` Copy Overhaul, `v0.12.1` Brand Upgrades & Volvo Consolidation, `v0.12.2` Human-Voice & Light-Mode Reels, and `v0.13` Mobile Boards & Lightbox
+
+### `v0.12` — Product-First Bilingual Copy Overhaul & Career Credentials (`5dc6547`)
+- **Positioning & Copy (`index.html`, `js/data/projects.js` — `EN` & `PT-BR`):** Updated the Hero headline to **`PRODUCT DESIGN / & VISUAL SYSTEMS`** (`EN`) / **`DESIGN DE PRODUTO / & SISTEMAS VISUAIS`** (`PT-BR`), aligned SEO/OpenGraph metadata, rewrote `#about`, `#contact` CTA, Disciplines, and all 10 Case Studies in a product-first voice, and expanded `SPECIALIZATIONS & DEGREES` to 4 balanced rows (UX & AI certifications, 2× Gran Faculdade postgraduates, and UniCEUB B.A.).
+- **Responsive Hero Typography Lock (`css/components.css`):** Expanded `.hero-headline` `max-width: 100%` with `font-size: clamp(2.6rem, 7.2vw, 7rem)` for clean 2-line Desktop (`1440×900`) and 4-line Mobile (`390×844`) framing. Archived `Versions/v0.12/` and tagged `v0.12`.
+
+### `v0.12.1` — UnDF & CIC Upgrades, Champion Volvo Consolidation & Cover-First Hover-to-Play (`d1b643a`)
+- **Cover-First + Hover-to-Play Video UX (`css/components.css`, `css/modal.css`, `js/components/portfolio.js`, `js/motion/animations.js`, `js/data/projects.js`):** Standardized all 5 active projects (`01–05`) on a static Cover-First Slide `01` with desktop/mobile MP4 preview on hover (`mouseenter`) and full autoplay reels on Slide `02` (`.is-video-thumb`).
+- **Upgraded `04 / GDF — UNDF` & `03 / GDF — CIC 2022` (`assets/projects/`):** Replaced covers with brand-first dark studio showcases (`1344×756`), built three `1920×1080` editorial boards per project (`FUNAB → UnAD → UnDF` evolution, brand manual, merch; CIC Cobogó vs. Athos Bulcão pitch, 4-lockup system, cultural rollout), and rendered dual `9.00s` · `60 fps` desktop (`1280×720`) and mobile (`720×900`) reels.
+- **Consolidated `05 / CHAMPION VOLVO` (`index.html`, `js/data/projects.js`):** Merged `volvo-xc60` and `volvo-selekt` into a single visible `05 / CHAMPION VOLVO` entry (`volvo-selekt` set `visible: false`, `#stickyCounterTotal` updated to `01–05`), with unified studio cover (`1344×756`), three `1920×1080` boards, and dual `9.00s` · `60 fps` reels. Archived `Versions/v0.12.1/` and tagged `v0.12.1`.
+
+### `v0.12.2` — Human-Voice Bilingual Copy, Light-Mode Sonar BSB Reels & 6 Product Boards (`8945f4c`)
+- **Human-Voice Copy & Tools (`index.html`, `js/data/projects.js`):** Rewrote `#about`, `#contact`, footer bio, Disciplines, Career rows, and all 10 Case Studies in natural first-person designer prose; refined per-project `tools` across `01–05`.
+- **Light-Mode Sonar BSB Reels & 6 Product Boards (`assets/projects/videos/sonar-bsb-reel*.mp4`, `assets/projects/behance/sonar-bsb/board-01..03.png`, `olivias-coffee/board-01..03.png`):** Re-captured Sonar BSB in Light Mode (`13.00s` · `60 fps` desktop & mobile) and replaced plain app screenshots across `01 Sonar BSB` and `02 Olivia's Coffee Beans` with six `1920×1080` dark-editorial boards. Archived `Versions/v0.12.2/` and tagged `v0.12.2`.
+
+### `v0.13` (In-Progress Handoff) — Fullscreen Slide Lightbox & Responsive `4:5` Mobile Portrait Boards/Reels
+- **Fullscreen Slide Lightbox & Wider Editorial Modal (`index.html`, `css/modal.css`, `js/components/portfolio.js`, `js/data/projects.js`):** Expanded the case-study modal stage (`1280px`), added `#galleryLightbox` with click/double-tap/pinch zoom, drag pan, arrow/swipe slide navigation, bilingual hint/control strings, and bumped `index.html` asset query params to `?v=0.13`.
+- **Responsive `4:5` Mobile Portrait Boards & Re-Rendered Reels (`assets/projects/behance/*/*-mobile.png`, `assets/projects/videos/*-reel-mobile.mp4`, `js/data/projects.js`, `js/components/portfolio.js`):** Generated `15` mobile-optimized `1080×1350` portrait boards (`mobileSrc`) across all 5 active projects (`sonar-bsb`, `olivias-coffee`, `gdf-cic`, `gdf-undf`, `champion-volvo`) and re-rendered mobile `60 fps` reels for `gdf-cic`, `gdf-undf`, and `champion-volvo`.
+- **Handoff Sync (2026-12-09):** Updated `HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, and sanitized `docs/history/conversation_log.json`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed locally on `main` (pending final mobile browser QA before cutting `Versions/v0.13/`), and archived `DesignPortfolio-0.12.2-091226-<HHMM>.zip`.
+
+
 
 
 

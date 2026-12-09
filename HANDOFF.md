@@ -1,7 +1,7 @@
 # Project Handoff — Lucas Igreja Portfolio
 
-> **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified**.  
-> **Current Version:** `v0.12.2` (Archived at [`Versions/v0.12.2/`](./Versions/v0.12.2/VERSION_INFO.md) & Git tag `v0.12.2`; prior `v0.12.1`, `v0.12`, `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md))  
+> **Current Status:** **Phase 1 (Design System v2.0)** & **Phase 2 (Full Portfolio from Figma `10:57`)** are **complete and browser-verified** (`v0.12.2` released locally; **`v0.13`** fullscreen slide lightbox & responsive `4:5` mobile boards/reels implemented and committed for handoff, awaiting final mobile browser QA before cutting the `Versions/v0.13/` release snapshot).  
+> **Current Version:** `v0.12.2` (Archived at [`Versions/v0.12.2/`](./Versions/v0.12.2/VERSION_INFO.md) & Git tag `v0.12.2`; prior `v0.12.1`, `v0.12`, `v0.11`, `v0.10`, `v0.9.6`, `v0.9.5`, `v0.9.4`, `v0.9.3`, `v0.9.2`, `v0.9.1`, `v0.9`, `v0.8.2`, `v0.8.1`, `v0.8`, `v0.7.2`, `v0.7.1`, `v0.7`, `v0.6`, `v0.5.1`, `v0.5`, `v0.4.3`, `v0.4.1`, `v0.4`, `v0.3.1`, `v0.3`, `v0.2`, and `v0.1` preserved under [`Versions/`](./Versions/README.md); active `index.html` asset query strings bumped to `?v=0.13`)  
 > **Runtime Requirement:** **Zero build dependencies.** Pure static HTML5 + CSS3 Custom Properties + Vanilla JS (`window.PORTFOLIO_DATA` / `window.PortfolioUI` / `window.PortfolioMotion`) + GSAP CDN with graceful fallback. Works via local HTTP server (`scripts/serve.ps1` / `scripts/serve.sh`), static hosts, or direct `file://`.
 
 ---
@@ -40,7 +40,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 | File | Purpose |
 | :--- | :--- |
-| [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` |
+| [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` (`?v=0.13` cache-bust, `#galleryLightbox` dialog) |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
 | [`VERSION`](./VERSION) | Active project version (`0.12.2`) |
@@ -49,9 +49,9 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`css/tokens.css`](./css/tokens.css) | CSS Custom Properties matching `design.md` v2.0 1:1 |
 | [`css/base.css`](./css/base.css) | Reset, `.font-display`, `.font-mono`, `.micro-grid-bg`, sharp focus & reduced-motion guards |
 | [`css/components.css`](./css/components.css) | Header (with active `#D4FF00` nav spy), Hero (`.hero-media-video` & `4:5` mobile `.hero-media-frame.is-video-active`), About, sticky `01–05` Projects + bespoke covers & hover-to-play `.project-video`, Disciplines band, Career, CTA, Footer |
-| [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal, `#modalHeroVideo`, `.modal-hero-stage.is-portrait-video`, and `.modal-thumb-play` video badge styles |
-| [`js/data/projects.js`](./js/data/projects.js) | Human-voice bilingual `copy` (`en`/`pt`), all 10 Behance projects (`01–05` visible with `1920×1080` editorial boards & dual `60fps` reels across all 5 active projects), 3 disciplines, and 8 career rows (4 Experience + 4 Specializations & Degrees) |
-| [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
+| [`css/modal.css`](./css/modal.css) | Sharp `0px` Case-Study Modal (`1280px` stage), `#galleryLightbox` fullscreen zoom/pan viewer, `#modalHeroVideo`, `.modal-hero-stage.is-portrait-video`, and `.modal-thumb-play` video badge styles |
+| [`js/data/projects.js`](./js/data/projects.js) | Human-voice bilingual `copy` (`en`/`pt`), lightbox strings, `mobileSrc` `4:5` portrait board mappings (`01–05`), all 10 Behance projects (`01–05` visible with `1920×1080` / `1080×1350` editorial boards & dual `60fps` reels), 3 disciplines, and 8 career rows (4 Experience + 4 Specializations & Degrees) |
+| [`js/components/portfolio.js`](./js/components/portfolio.js) | Rendering engine, responsive `(max-width: 767px)` desktop↔mobile video & `mobileSrc` board switching (`syncHeroBannerVideo`, `syncResponsiveVideos`), `#galleryLightbox` zoom/pan/swipe controller, modal video gallery switcher, `prefers-reduced-motion` guard, `EN / PT` toggle |
 | [`js/motion/animations.js`](./js/motion/animations.js) | GSAP + ScrollTrigger reveals/zoom, carousel rail sync, `IntersectionObserver` active-card & hero video playback (`syncCarouselVideos`, `syncHeroVideo`), nav scroll-spy (`initNavScrollSpy`) |
 | [`js/main.js`](./js/main.js) | Entry bootstrap, mobile drawer, Back-to-Top scroll |
 | [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `12.00s`, `4.00 MB`) 3D isometric stacked multi-screen Hero Banner showreel across all 6 live projects |
@@ -64,7 +64,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/projects/README.md`](./assets/projects/README.md) | Instructions for swapping bespoke covers with high-res Behance/Figma PNG/WebP exports |
 | [`assets/projects/*-mockup.png`](./assets/projects/) | Bespoke 16:9 3D device, stationery suite (`03–06`), and campaign print (`07–08`) studio mockups |
 | [`assets/projects/videos/`](./assets/projects/videos/) | Dual desktop (`1280×720` `16:9` side-rail) and mobile (`720×900` `4:5` portrait) silent `60fps` H.264 showcase reels with `(max-width: 767px)` auto-switching across all 5 active projects (`sonar-bsb`, `olivias-coffee`, `gdf-cic`, `gdf-undf`, `champion-volvo`) |
-| [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images & live demo capture across projects `01`–`10` |
+| [`assets/projects/behance/`](./assets/projects/behance/) | Pulled full-resolution Behance gallery images, desktop (`1920×1080`) & mobile portrait (`1080×1350`) editorial boards across projects `01`–`10` |
 | [`AGENTS.md`](./AGENTS.md) | Permanent workspace engineering, design, and pre-push privacy/secret-scrubbing rules |
 | [`.agents/skills/prepare-handoff/SKILL.md`](./.agents/skills/prepare-handoff/SKILL.md) | Cross-machine handoff routine (docs update, privacy scan, timestamped ZIP, Drive upload) |
 | [`scripts/check-sensitive.ps1`](./scripts/check-sensitive.ps1) | Windows pre-commit/pre-push scanner for secrets, local paths, and PII |
@@ -100,7 +100,10 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 ## Suggested Phase 3 Next Steps
 
-1. **Completed — Real Behance Imagery, Studio Mockups & 60 fps Editorial / Isometric Video Reels (`v0.9`–`v0.11`):** All 10 Behance galleries are downloaded in `assets/projects/behance/` and wired with bespoke 16:9 device (`01`–`02`), stationery suite (`03`–`07`), and campaign print (`08`–`09`) mockups (`gdf-economia`, `gdf-clube`, `gdf-fabrica`, and `caubr-editorial` toggled `visible: false` with full assets preserved). In `v0.10`, `sonar-bsb` (`13.00s`) and `olivias-coffee` (`14.00s`) gained dual desktop (`1280×720`) and mobile (`720×900` `4:5`) `60 fps` Screen-Studio walkthrough reels with side-rail/top HUDs, automatic `(max-width: 767px)` source switching, `IntersectionObserver` playback control, `prefers-reduced-motion` fallbacks, and HTTP `206` Range support in `scripts/serve.ps1`. In `v0.11`, `#heroBannerVideo` launched with dual responsive `12.00s` · `60 fps` 3D isometric stacked multi-screen Hero Banner showreels (`assets/hero-showreel.mp4`, `assets/hero-showreel-mobile.mp4`) and Frame-0 `2560×1440` poster (`assets/hero-banner.png`) showcasing all 6 live projects.
+1. **Completed — Real Behance Imagery, Studio Mockups, Editorial Boards & `60 fps` Reels (`v0.9`–`v0.12.2`) + `v0.13` Mobile Boards & Lightbox (In Progress):**
+   - `v0.12`–`v0.12.2` completed the product-first human-voice bilingual copy overhaul, upgraded `03 GDF — CIC 2022` and `04 GDF — UnDF`, consolidated `05 Champion Volvo`, introduced Cover-First + Hover-to-Play video UX, re-rendered Light-Mode Sonar BSB `60 fps` reels, and unified all 5 active projects with `1920×1080` editorial boards.
+   - `v0.13` (committed on `main`, pending final mobile browser verification & `release-version.sh 0.13` snapshot) adds the `#galleryLightbox` fullscreen slide viewer with zoom/pan/swipe controls (`index.html`, `css/modal.css`, `js/components/portfolio.js`, `js/data/projects.js`), `15` responsive `1080×1350` (`4:5`) mobile portrait boards (`*-mobile.png`) across projects `01–05`, and re-rendered mobile `60 fps` reels for `gdf-cic`, `gdf-undf`, and `champion-volvo`.
+   - **Immediate Next Action:** Serve locally via `scripts/serve.ps1` (or `scripts/serve.sh`), finish verifying the `4:5` mobile boards, updated mobile reels, Lightbox zoom/swipe, and `1920×1080` desktop fallback at `http://localhost:4173/`, then cut `Versions/v0.13/` and tag `v0.13`.
 2. **Next Candidate (Portrait Asset):** Responsive `4:5` `#about` portrait layout (`index.html`, `css/components.css`) is staged with a dark architectural placeholder frame (pure high-contrast B&W candid workspace direction, sharp `0px` frame, no caption). Drop `assets/about-portrait.jpg` into place and swap out the placeholder when ready.
 3. **Optional `10 CAU/BR` Editorial Magazine Mockup:** If restoring `caubr-editorial` (`visible: true`), optionally swap `01-eleicoes-caubr.jpg` with a custom open-magazine spread mockup.
 4. **Custom Domain, Favicon & Social OG Image:** Add an SVG/PNG favicon and `og:image` meta tag inside [`index.html`](./index.html).

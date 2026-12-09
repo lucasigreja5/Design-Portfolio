@@ -115,6 +115,13 @@
           prevBtn: '← PREV PROJECT',
           nextBtn: 'NEXT PROJECT →',
           closeBtn: 'CLOSE [ESC]',
+          expandSlide: 'Expand slide fullscreen',
+          lightboxClose: 'Close fullscreen view',
+          zoomIn: 'Zoom in',
+          zoomOut: 'Zoom out',
+          zoomReset: 'Reset zoom',
+          lightboxHint: 'CLICK IMAGE TO ZOOM · DRAG TO PAN · ← / → NAVIGATE',
+          lightboxHintMobile: 'DOUBLE-TAP OR PINCH TO ZOOM · SWIPE TO NAVIGATE',
           evolutionTitle: 'CAREER EVOLUTION · 2013–2026',
           evolutionSubtitle: 'Over 12 years moving from print and institutional brand systems into end-to-end UI/UX and interactive product design.',
           experienceHeading: 'PROFESSIONAL EXPERIENCE',
@@ -228,6 +235,13 @@
           prevBtn: '← PROJETO ANTERIOR',
           nextBtn: 'PRÓXIMO PROJETO →',
           closeBtn: 'FECHAR [ESC]',
+          expandSlide: 'Ampliar slide em tela cheia',
+          lightboxClose: 'Fechar tela cheia',
+          zoomIn: 'Aumentar zoom',
+          zoomOut: 'Diminuir zoom',
+          zoomReset: 'Resetar zoom',
+          lightboxHint: 'CLIQUE NA IMAGEM PARA ZOOM · ARRASTE · ← / → NAVEGAR',
+          lightboxHintMobile: 'TOQUE DUPLO OU PINÇA PARA ZOOM · DESLIZE PARA NAVEGAR',
           evolutionTitle: 'EVOLUÇÃO PROFISSIONAL · 2013–2026',
           evolutionSubtitle: 'Mais de 12 anos passando por impresso e sistemas de marca institucionais até o design de produto e UI/UX ponta a ponta.',
           experienceHeading: 'EXPERIÊNCIA PROFISSIONAL',
@@ -272,16 +286,19 @@
           },
           {
             src: 'assets/projects/behance/sonar-bsb/board-01-onboarding-discovery.png',
+            mobileSrc: 'assets/projects/behance/sonar-bsb/board-01-onboarding-discovery-mobile.png',
             labelEn: '03 · Onboarding & Live Discovery',
             labelPt: '03 · Onboarding & Descoberta ao Vivo'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/board-02-event-checkout.png',
+            mobileSrc: 'assets/projects/behance/sonar-bsb/board-02-event-checkout-mobile.png',
             labelEn: '04 · Event Details & Checkout Flow',
             labelPt: '04 · Detalhes do Evento & Checkout'
           },
           {
             src: 'assets/projects/behance/sonar-bsb/board-03-etickets-system.png',
+            mobileSrc: 'assets/projects/behance/sonar-bsb/board-03-etickets-system-mobile.png',
             labelEn: '05 · Digital E-Tickets & UI System',
             labelPt: '05 · E-Tickets Digitais & Sistema Visual'
           }
@@ -344,16 +361,19 @@
           },
           {
             src: 'assets/projects/behance/olivias-coffee/board-01-storefront-catalog.png',
+            mobileSrc: 'assets/projects/behance/olivias-coffee/board-01-storefront-catalog-mobile.png',
             labelEn: '03 · Storefront Hero & Roast Catalog',
             labelPt: '03 · Hero da Loja & Catálogo de Torras'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/board-02-quiz-configurator.png',
+            mobileSrc: 'assets/projects/behance/olivias-coffee/board-02-quiz-configurator-mobile.png',
             labelEn: '04 · Barista Quiz & Bag Configurator',
             labelPt: '04 · Quiz de Café & Configurador'
           },
           {
             src: 'assets/projects/behance/olivias-coffee/board-03-responsive-checkout.png',
+            mobileSrc: 'assets/projects/behance/olivias-coffee/board-03-responsive-checkout-mobile.png',
             labelEn: '05 · Responsive Mobile & Live Checkout',
             labelPt: '05 · Experiência Mobile & Checkout'
           }
@@ -413,16 +433,19 @@
           },
           {
             src: 'assets/projects/behance/gdf-cic/02-concept-exploration.png',
+            mobileSrc: 'assets/projects/behance/gdf-cic/02-concept-exploration-mobile.png',
             labelEn: '03 · Concept Exploration — Cobogó vs. Athos Bulcão',
             labelPt: '03 · Exploração Conceitual — Cobogó vs. Athos Bulcão'
           },
           {
             src: 'assets/projects/behance/gdf-cic/03-brand-system-lockups.png',
+            mobileSrc: 'assets/projects/behance/gdf-cic/03-brand-system-lockups-mobile.png',
             labelEn: '04 · Official Brand System & Lockups',
             labelPt: '04 · Sistema Oficial e Assinaturas'
           },
           {
             src: 'assets/projects/behance/gdf-cic/04-cultural-applications.png',
+            mobileSrc: 'assets/projects/behance/gdf-cic/04-cultural-applications-mobile.png',
             labelEn: '05 · Pattern System & Cultural Rollout',
             labelPt: '05 · Padrão Gráfico e Aplicações Culturais'
           }
@@ -482,16 +505,19 @@
           },
           {
             src: 'assets/projects/behance/gdf-undf/02-evolution-board.png',
+            mobileSrc: 'assets/projects/behance/gdf-undf/02-evolution-board-mobile.png',
             labelEn: '03 · Brand Evolution (FUNAB → UnAD → UnDF)',
             labelPt: '03 · Evolução da Marca (FUNAB → UnAD → UnDF)'
           },
           {
             src: 'assets/projects/behance/gdf-undf/03-manual-guidelines.png',
+            mobileSrc: 'assets/projects/behance/gdf-undf/03-manual-guidelines-mobile.png',
             labelEn: '04 · Brand Manual — Grid, Palette & Typography',
             labelPt: '04 · Manual da Marca — Grid, Cores & Tipografia'
           },
           {
             src: 'assets/projects/behance/gdf-undf/04-merch-showcase.jpg',
+            mobileSrc: 'assets/projects/behance/gdf-undf/04-merch-showcase-mobile.png',
             labelEn: '05 · Institutional Apparel & Merchandise',
             labelPt: '05 · Vestuário & Produtos Institucionais'
           }
@@ -703,21 +729,25 @@
           },
           {
             src: 'assets/projects/behance/champion-volvo/01-xc60-ooh-board.png',
+            mobileSrc: 'assets/projects/behance/champion-volvo/01-xc60-ooh-board-mobile.png',
             labelEn: '03 · Novo XC60 — Launch Campaign & Monumental OOH',
             labelPt: '03 · Novo XC60 — Campanha de Lançamento & OOH'
           },
           {
             src: 'assets/projects/behance/volvo-xc60/01-ooh-campaign.png',
+            portraitMobile: true,
             labelEn: '04 · Novo XC60 — Full OOH Empena Artwork',
             labelPt: '04 · Novo XC60 — Peça OOH Monumental'
           },
           {
             src: 'assets/projects/behance/champion-volvo/02-selekt-front-spread.png',
+            mobileSrc: 'assets/projects/behance/champion-volvo/02-selekt-front-spread-mobile.png',
             labelEn: '05 · Volvo Selekt — Brasília Architectural Flyers',
             labelPt: '05 · Volvo Selekt — Panfletos Brasília Design'
           },
           {
             src: 'assets/projects/behance/champion-volvo/03-selekt-detail-verso.png',
+            mobileSrc: 'assets/projects/behance/champion-volvo/03-selekt-detail-verso-mobile.png',
             labelEn: '06 · Volvo Selekt — Print System & Certified Reverse',
             labelPt: '06 · Volvo Selekt — Sistema Impresso & Verso'
           }
