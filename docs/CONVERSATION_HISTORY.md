@@ -1,7 +1,7 @@
 # Conversation History & Design Decisions Log
 
 > **Project:** Lucas Igreja — Graphic Design & UI/UX Portfolio  
-> **Timeframe:** 2026-11-17 to 2026-12-09  
+> **Timeframe:** 2026-11-17 to 2026-12-12  
 > **Machine-Readable Log:** [`docs/history/conversation_log.json`](./history/conversation_log.json) (sanitized user & assistant turns)
 
 This document preserves the full chronological context, audits, user feedback, and architectural decisions that shaped the portfolio so work can resume seamlessly on any machine.
@@ -254,6 +254,20 @@ This document preserves the full chronological context, audits, user feedback, a
 ## Session 13 (2026-12-09 Evening, Windows) — Cross-Machine Handoff Sync
 
 - **Handoff Refresh (`HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, `docs/history/conversation_log.json`):** Updated `HANDOFF.md` (`VERSION` `1.0`, `?v=1.0`, `CNAME`, `assets/about-portrait.jpg`), documented the `CNAME` + DNS verification work, and re-exported the sanitized `docs/history/conversation_log.json` through the end of the `v1.0` / custom-domain session.
+
+---
+
+## Session 14 (2026-12-10, Windows) — Social Link Preview (`og:image` & Twitter Card)
+
+- **OpenGraph & Twitter Card Metadata (`index.html`, `fc06a45`):** Added `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `twitter:card` (`summary_large_image`), `twitter:title`, `twitter:description`, and `twitter:image` targeting `https://lucas-igreja.me/`.
+- **Lightweight `1200×630` Preview Image (`assets/og-image.jpg`, `index.html`, `068eab4`):** Cropped and exported a `1200×630` JPEG (`133,988` bytes / ~131 KB) from `assets/hero-banner.png` (replacing the heavy 2.2 MB PNG for fast chat/social link scraping), updated `og:image` and `twitter:image` to `https://lucas-igreja.me/assets/og-image.jpg?v=1.0.1`, verified via `scripts/check-sensitive.ps1`, and committed locally on `main`.
+
+---
+
+## Session 15 (2026-12-12, Windows) — Cross-Machine Handoff Sync
+
+- **Handoff Refresh (`HANDOFF.md`, `docs/CONVERSATION_HISTORY.md`, `docs/history/conversation_log.json`):** Updated `HANDOFF.md` (`assets/og-image.jpg`, `?v=1.0.1` link preview metadata), recorded the `2026-12-10` SEO/OG preview changes in `docs/CONVERSATION_HISTORY.md`, re-exported the sanitized `docs/history/conversation_log.json` through `2026-12-10`, verified `[PASS]` via `scripts/check-sensitive.ps1`, committed locally on `main`, and archived `DesignPortfolio-1.0-121226-<HHMM>.zip`.
+
 
 
 

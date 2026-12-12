@@ -40,7 +40,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 | File | Purpose |
 | :--- | :--- |
-| [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` (`?v=1.0` cache-bust, `#galleryLightbox` dialog, `#about` portrait) |
+| [`index.html`](./index.html) | Main bilingual portfolio page matching Figma `10:57` (`?v=1.0` cache-bust, `og:image`/`twitter:image` `?v=1.0.1` link previews, `#galleryLightbox` dialog, `#about` portrait) |
 | [`CNAME`](./CNAME) | GitHub Pages custom domain configuration (`lucas-igreja.me`) |
 | [`design-system.html`](./design-system.html) | Interactive Design System v2.0 specimen (color copy, Grid Overlay, motion playground) |
 | [`design.md`](./design.md) | Complete Design System v2.0 specification & Figma checklist |
@@ -58,6 +58,7 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 | [`assets/hero-showreel.mp4`](./assets/hero-showreel.mp4) | Desktop `1280×720` (`60fps`, `12.00s`, `4.00 MB`) 3D isometric stacked multi-screen Hero Banner showreel across all 6 live projects |
 | [`assets/hero-showreel-mobile.mp4`](./assets/hero-showreel-mobile.mp4) | Mobile `720×900` (`4:5`, `60fps`, `12.00s`, `2.95 MB`) 3D isometric stacked multi-screen Hero Banner showreel |
 | [`assets/hero-banner.png`](./assets/hero-banner.png) | `2560×1440` (`2.25 MB`) Frame-0 isometric multi-screen Hero poster (`prefers-reduced-motion` static fallback & `<video poster>`) |
+| [`assets/og-image.jpg`](./assets/og-image.jpg) | `1200×630` (`131 KB`) lightweight JPEG crop of `hero-banner.png` for OpenGraph & Twitter Card link previews (`?v=1.0.1`) |
 | [`assets/about-portrait.jpg`](./assets/about-portrait.jpg) | `4:5` candid high-contrast monochrome portrait integrated into `#about` |
 | [`assets/discipline-uiux.png`](./assets/discipline-uiux.png) | `2752×1536` atmospheric wireframe glass background (`01 UI/UX DESIGN`) |
 | [`assets/discipline-branding.png`](./assets/discipline-branding.png) | `2752×1536` sculptural obsidian monoliths background (`02 BRAND IDENTITY`) |
@@ -103,9 +104,9 @@ Do **not** deviate from these user-confirmed rules without explicit approval:
 
 ## Suggested Phase 3 Next Steps
 
-1. **Completed — Public Launch (`v1.0`):**
-   - `v0.12`–`v0.13.1` completed the human-voice bilingual copy overhaul, upgraded `03 GDF — CIC 2022` and `04 GDF — UnDF`, consolidated `05 Champion Volvo`, introduced Cover-First + Hover-to-Play video UX, added `#galleryLightbox` fullscreen zoom/pan/swipe + `15` responsive `4:5` mobile boards + mobile `60 fps` reels, refreshed the `60 fps` 3D isometric Hero showreels (`13/17` desktop / `12/16` mobile animated cards), switched positioning to `UI/UX DESIGN & VISUAL SYSTEMS` (`LUCAS-IGREJA.ME`), and integrated the `4:5` B&W `#about` portrait (`assets/about-portrait.jpg`) with `js/dev/viewport-toggle.js` removed for `v1.0`.
+1. **Completed — Public Launch (`v1.0`) & Link Previews:**
+   - `v0.12`–`v0.13.1` completed the human-voice bilingual copy overhaul, upgraded `03 GDF — CIC 2022` and `04 GDF — UnDF`, consolidated `05 Champion Volvo`, introduced Cover-First + Hover-to-Play video UX, added `#galleryLightbox` fullscreen zoom/pan/swipe + `15` responsive `4:5` mobile boards + mobile `60 fps` reels, refreshed the `60 fps` 3D isometric Hero showreels (`13/17` desktop / `12/16` mobile animated cards), switched positioning to `UI/UX DESIGN & VISUAL SYSTEMS` (`LUCAS-IGREJA.ME`), and integrated the `4:5` B&W `#about` portrait (`assets/about-portrait.jpg`) with `js/dev/viewport-toggle.js` removed for `v1.0`. Post-`v1.0` SEO updates added `CNAME` (`lucas-igreja.me`) and OpenGraph/Twitter Card preview metadata backed by `assets/og-image.jpg` (`1200×630`, `?v=1.0.1`).
 2. **Optional `10 CAU/BR` Editorial Magazine Mockup:** If restoring `caubr-editorial` (`visible: true`), optionally swap `01-eleicoes-caubr.jpg` with a custom open-magazine spread mockup.
-4. **Custom Domain, Favicon & Social OG Image:** Add an SVG/PNG favicon and `og:image` meta tag inside [`index.html`](./index.html).
+4. **Optional Favicon:** `CNAME` and `og:image` / Twitter Card previews are complete; optionally add an SVG/PNG favicon inside [`index.html`](./index.html).
 5. **Deploy Statically (`lucas-igreja.me`):** `CNAME` (`lucas-igreja.me`) is committed at the root and registrar DNS (`A` apex records to GitHub Pages IPs + `www` `CNAME` to `lucasigreja5.github.io`) is configured. Push `main --follow-tags` via **GitHub Desktop** to `https://github.com/lucasigreja5/Design-Portfolio.git` and enable **Enforce HTTPS** in GitHub Pages settings once DNS propagation completes.
 6. **Optional Contact Form:** Wire a lightweight form service (Formspree, Web3Forms, or Netlify Forms) inside the Closing CTA or a contact drawer alongside `mailto:` and WhatsApp.
